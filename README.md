@@ -1,16 +1,47 @@
-# INNA · Landing
+# INNA · Sitio web
 
-Landing page de **INNA** (desarrollo web, tiendas online y software a medida).
+Sitio de **INNA**: desarrollo web, sistemas de gestión y automatización.
 
 Es un sitio estático (HTML + CSS + JS, sin build ni backend). Todo vive en `public/`:
 
 ```
 public/
-├── index.html
+├── index.html              /
+├── servicios.html          /servicios
+├── quienes-somos.html      /quienes-somos
+├── como-trabajamos.html    /como-trabajamos
+├── contacto.html           /contacto
+├── 404.html
 ├── css/styles.css
-├── js/main.js
+├── js/
+│   ├── data/               WhatsApp y equipo: lo que se edita seguido
+│   ├── main.js             común a todas las páginas
+│   └── ejemplos.js         ejemplos interactivos de Inicio y Servicios
+├── fonts/
 └── img/
 ```
+
+## Correr en local
+
+Necesitás Node.js instalado:
+
+```bash
+npm run dev
+```
+
+y abrí la dirección que muestra la terminal (http://localhost:3000, u otra si ese puerto está ocupado).
+
+## Cambios frecuentes
+
+- **Número de WhatsApp y mensajes:** `public/js/data/contacto.js`. Todos los botones y el formulario los toman de ahí.
+- **Integrantes y fotos:** `public/js/data/equipo.js`.
+- **Colores, tipografía y medidas:** `:root`, al principio de `public/css/styles.css`. Las reglas para usarlos están en `DESIGN.md`.
+- **Encabezado y pie:** se repiten en los 6 HTML. Si cambiás uno, cambiá todos.
+- **Después de tocar CSS o JS:** subí el número de `?v=18` en todos los HTML, así nadie queda viendo la versión vieja.
+
+## Formulario de contacto
+
+No necesita backend: al enviarlo arma el mensaje y abre WhatsApp con el texto listo para mandar.
 
 ## Desplegar en Vercel
 
@@ -23,19 +54,3 @@ O desde la terminal:
 ```bash
 npm run deploy
 ```
-
-## Correr en local
-
-Necesitás Node.js instalado:
-
-```bash
-npm run dev
-```
-
-y abrí http://localhost:3000. También podés abrir `public/index.html` directo en el navegador.
-
-## Formulario de contacto
-
-El formulario no necesita backend: al enviarlo arma el mensaje y abre WhatsApp
-(`+54 249 437-1168`) con el texto listo para mandar. El número se cambia en
-`public/js/main.js` (`WHATSAPP`) y en los links `wa.me` de `public/index.html`.
