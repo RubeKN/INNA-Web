@@ -25,6 +25,8 @@
   <script>
     (function (d) {
       d.classList.add("js");
+      /* Si el fundido entre páginas se corta, por ejemplo al girar el celular, la página se muestra igual y sin errores */
+      addEventListener("pagereveal", function (e) { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); });
       try {
         if (!sessionStorage.getItem("inna-amanecer") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           sessionStorage.setItem("inna-amanecer", "1");
