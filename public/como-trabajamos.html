@@ -22,7 +22,11 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=18">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css?v=18">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    /* Si el fundido entre páginas se corta, por ejemplo al girar el celular, la página se muestra igual y sin errores */
+    addEventListener("pagereveal", function (e) { if (e.viewTransition) e.viewTransition.ready.catch(function () {}); });
+  </script>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body id="arriba">

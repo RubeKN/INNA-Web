@@ -17,7 +17,15 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 ## Publicación y respaldo
 - **Cómo se publica:** cada push a `main` se publica solo en `nyn-web.vercel.app`. Los push a otras ramas generan vistas previas.
 - **Respaldo de la landing anterior:** la etiqueta `landing-publicada-2026-12-02` es exactamente lo que estuvo en línea hasta el rediseño. La rama `respaldo-landing-anterior` suma tres cambios posteriores de logo y textos que nunca llegaron a `nyn-web.vercel.app`.
-- **Cómo volver atrás:** en Vercel, proyecto `nyn-web`, Deployments, elegir la publicación anterior y usar Instant Rollback. Desde git, revertir el merge del rediseño en `main`: `git revert -m 1 <commit del merge>`.
+- **Cómo volver a la landing anterior:** en `main`, traer la carpeta `public/` del respaldo, hacer commit y push. Los documentos y el resto del repo no cambian.
+
+  ```bash
+  git switch main
+  git restore --source=landing-publicada-2026-12-02 --staged --worktree public
+  git commit -m "Vuelve a la landing anterior"
+  git push
+  ```
+
 - **Límite de publicaciones:** hay cuatro proyectos de Vercel conectados a este repo (`nyn-web`, `ny-n-web`, `ny-n-web-xt1f` e `inna-web`), así que cada push cuenta cuatro veces. El 2026-12-02 se alcanzó el límite diario y `nyn-web` quedó tres commits atrás de `main` sin avisar. Después de publicar, comprobar que el cambio esté en línea.
 
 ## Skills de diseño instaladas (rutas exactas)
