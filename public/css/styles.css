@@ -739,15 +739,43 @@ main:focus-visible { outline: none; }
 .fondo-espejo img { transform: scaleX(-1); }
 .fondo-suave { --suave: rgb(34 42 53 / .42); }
 
-/* Arriba y abajo se funde con el granito: así las secciones empalman sin corte */
-.section .fondo::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(to bottom, var(--granito) 0, rgb(34 42 53 / 0) 90px, rgb(34 42 53 / 0) calc(100% - 90px), var(--granito));
+/* Fundido entre secciones: cada fondo se desvanece arriba y abajo hacia el granito de la página,
+   con una curva suave (no lineal), así no queda ninguna línea entre un fondo y el siguiente.
+   --fa y --fb son el largo del fundido arriba y abajo. */
+.fondo, .ondas {
+  --fa: min(220px, 28%);
+  --fb: min(220px, 28%);
+  --mascara: linear-gradient(to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / .03) calc(var(--fa) * .1),
+    rgb(0 0 0 / .1) calc(var(--fa) * .2),
+    rgb(0 0 0 / .22) calc(var(--fa) * .3),
+    rgb(0 0 0 / .35) calc(var(--fa) * .4),
+    rgb(0 0 0 / .5) calc(var(--fa) * .5),
+    rgb(0 0 0 / .65) calc(var(--fa) * .6),
+    rgb(0 0 0 / .78) calc(var(--fa) * .7),
+    rgb(0 0 0 / .9) calc(var(--fa) * .8),
+    rgb(0 0 0 / .97) calc(var(--fa) * .9),
+    #000 var(--fa),
+    #000 calc(100% - var(--fb)),
+    rgb(0 0 0 / .97) calc(100% - var(--fb) * .9),
+    rgb(0 0 0 / .9) calc(100% - var(--fb) * .8),
+    rgb(0 0 0 / .78) calc(100% - var(--fb) * .7),
+    rgb(0 0 0 / .65) calc(100% - var(--fb) * .6),
+    rgb(0 0 0 / .5) calc(100% - var(--fb) * .5),
+    rgb(0 0 0 / .35) calc(100% - var(--fb) * .4),
+    rgb(0 0 0 / .22) calc(100% - var(--fb) * .3),
+    rgb(0 0 0 / .1) calc(100% - var(--fb) * .2),
+    rgb(0 0 0 / .03) calc(100% - var(--fb) * .1),
+    rgb(0 0 0 / 0) 100%);
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
 }
-.tono-claro .fondo::before { display: none; }
+.hero .fondo, .hero .ondas { --fa: 0px; --fb: min(240px, 30%); }     /* la portada llega hasta arriba, debajo del encabezado */
+@media (max-width: 959.98px) { .hero .fondo, .hero .ondas { --fb: min(170px, 22%); } }
+.fondo-picos { --fb: 36px; }                                          /* las llamas se apoyan abajo */
+/* La sección clara hace el pasaje dentro de su propio margen: el texto nunca queda sobre el fundido */
+.section.tono-claro .fondo { --fa: calc(var(--seccion) * .92); --fb: calc(var(--seccion) * .92); }
 
 .fondo-corriente { --x: 78%; --velo: linear-gradient(to bottom, rgb(25 31 41 / .62), rgb(25 31 41 / .5) 55%, rgb(25 31 41 / .72)); }
 .fondo-isotermas { --x: 82%; --y: 18%; --velo: linear-gradient(to bottom, rgb(25 31 41 / .58), rgb(25 31 41 / .2) 45%, rgb(25 31 41 / .5)); }
@@ -811,7 +839,7 @@ main:focus-visible { outline: none; }
 .tono-claro .link span { background-image: linear-gradient(90deg, var(--violeta), var(--terracota)); }
 .tono-claro .member-photo { border-color: rgb(34 42 53 / .2); background: #b9b7bd; box-shadow: 0 18px 44px rgb(115 63 103 / .28); }
 .tono-claro .member figcaption small { color: #4a4450; }
-.tono-claro .hero-foot::before { background: rgb(34 42 53 / .28); }
+.tono-claro .hero-foot { color: var(--crema); }
 /* Con portada clara el encabezado lleva su placa desde arriba */
 .portada-clara .nav::before { opacity: 1; }
 
@@ -1558,7 +1586,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
   padding-block: 72px 56px;
   background:
     var(--grano-fuerte),
-    linear-gradient(to bottom, var(--granito) 0, #2a2236 18%, #3a2440 45%, #6a3348 78%, #8a3f45);
+    linear-gradient(to bottom, var(--granito) 0, #232834 6%, #262634 12%, #2c2538 19%, #342439 27%, #3e2641 36%, #522c45 50%, #64334a 63%, #6a3449 73%, #5a3146 82%, #432b40 89%, #2f2938 95%, var(--granito));
 }
 .closing-copy p { max-width: 40ch; margin-top: 18px; color: var(--papel); font-size: max(1.125rem, calc(23 * var(--u))); line-height: 1.45; }
 .closing-copy .link { margin-top: 18px; }
@@ -1573,6 +1601,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
   height: auto;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
 }
 .sun-link {                          /* el foco de la maqueta, convertido en botón */
   position: relative;
@@ -1705,6 +1735,13 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
     @keyframes calentar { from { transform: scaleY(0); } }
     .stage::after { animation: encender linear both; animation-timeline: view(); animation-range: entry 78% entry 112%; }
     @keyframes encender { from { opacity: 0; transform: scale(.5); } }
+  }
+
+  /* Profundidad: dentro de su sección, cada fondo se corre un 3% más lento que el texto.
+     Usa translate (no transform), así no pisa el espejo de .fondo-espejo */
+  @supports (animation-timeline: view()) {
+    .section .fondo:not(.fondo-picos) img { top: -5%; height: 110%; animation: profundidad linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes profundidad { from { translate: 0 -3%; } to { translate: 0 3%; } }
   }
 
   /* Amanecer: una sola vez por visita, en la portada */

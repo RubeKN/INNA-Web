@@ -108,9 +108,10 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Sesión 3 (2026-12-20, noche):** Fondos térmicos en todas las secciones de las 6 páginas, ondas lentas en la portada de Cómo trabajamos (sin foco ni lupa), destello en los cierres, sección clara de arena y retratos nuevos. Se actualizó `DESIGN.md` y se subió `?v=` a 19.
   - *Comprobado:* Chrome a 390, 844 acostado, 1024, 1440 y 2560 px en las cinco rutas y la de error: sin errores de consola, sin desbordes y sin imágenes rotas; las ondas se mueven sin puntero; los enlaces de WhatsApp tienen el número y el formulario deja el enlace a la vista.
   - *Sin comprobar:* Firefox, Safari y celulares reales.
+- **Sesión 3b (2026-12-20, noche):** Los fondos se veían cortados al bajar, como diapositivas. Ahora cada fondo se funde arriba y abajo con el granito (máscara con curva suave en lugar del velo de 90 px), la sección clara hace el pasaje dentro de su margen, el cierre arranca y termina en granito, el destello se desvanece antes de los bordes y los fondos tienen una profundidad leve atada al scroll (sólo en navegadores que la soportan y sin menos movimiento). `?v=` a 20.
 - **Para la próxima sesión:**
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
-  - Al tocar CSS o JS, subir `?v=19` en todos los HTML con buscar y reemplazar.
+  - Al tocar CSS o JS, subir `?v=20` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
   - Las imágenes térmicas, los fondos de `img/fondos/`, los retratos y las vistas previas se generaron con scripts que no están en el repo. Para cambiar un fondo, reemplazar la imagen con otro nombre (caché de 30 días). Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
 - **Próximo paso:** Probar en un iPhone y un Android reales, y definir el dominio propio.
