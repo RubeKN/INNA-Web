@@ -242,7 +242,9 @@ INNA no usa sombras grises para separar cosas: usa luz. Lo que está más cerca 
 - **Campo activo** (`0 0 0 1px` ámbar, `0 0 26px rgb(232 102 73 / .55)`): donde se está escribiendo.
 - **Sombra oscura** (de `0 10px 30px` a `0 24px 60px`, en `rgb(10 13 19)` a media fuerza): única excepción, para lo que flota sobre la página: el botón de WhatsApp y el menú del celular.
 
-**Fondos térmicos.** Cada sección tiene una imagen ya difuminada, sacada del moodboard y llevada a la paleta (ver Componentes). Encima van el velo de noche, que sostiene el contraste, y `--grano-fuerte`, un ruido visible hecho con un SVG. Las secciones oscuras se funden con el granito arriba y abajo, así empalman sin corte.
+**Fondos térmicos.** Cada sección tiene una imagen ya difuminada, sacada del moodboard y llevada a la paleta (ver Componentes). Encima van el velo de noche, que sostiene el contraste, y `--grano-fuerte`, un ruido visible hecho con un SVG.
+
+**Fundido entre secciones.** Ningún fondo termina en una línea: cada uno se desvanece arriba y abajo hacia el granito de la página con una máscara de curva suave (`--fa` y `--fb` fijan el largo, unos 220 px). Las portadas sólo se funden abajo; las llamas, casi nada, porque se apoyan en el borde. La sección clara hace el pasaje dentro de su propio margen, así el texto nunca queda sobre el fundido. El cierre arranca y termina en granito.
 
 **Paisaje en capas.** Las sierras (cuatro crestas sobre un cielo) quedaron fuera de las páginas desde el 2026-12-20. Los archivos siguen en `public/img/sierras/` por si se vuelven a usar.
 
@@ -330,6 +332,7 @@ El movimiento explica o responde. Nunca hace esperar.
 | Pulso por un cable | 340 a 460 ms | Contar qué provocó qué |
 | Amanecer de la portada | 2,3 s, una vez por visita | Primera impresión; el título se lee desde el primer cuadro |
 | Ondas de Cómo trabajamos | 13 y 19 s, ida y vuelta, sin fin | Que el fondo viva sin distraer. No siguen al puntero |
+| Profundidad de los fondos | atada al scroll, 3% hacia arriba y abajo | Que el fondo se corra apenas más lento que el texto y los cambios entre secciones se sientan continuos |
 
 - **Curvas:** `--ease-out` para lo que entra o responde, `--ease-in-out` para lo que se traslada. Nunca `ease-in`.
 - **Lo que sigue al puntero** usa resortes (en `public/js/main.js`), no una posición pegada al mouse. Hay un solo bucle y se apaga cuando todo queda quieto.
