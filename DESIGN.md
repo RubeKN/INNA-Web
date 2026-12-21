@@ -160,7 +160,7 @@ La paleta es una escala de temperatura. El color principal es el naranja; todo l
 
 ### Retratos
 
-- **Azul** (`#3f8cff`): sólo dentro del retrato térmico de Nico, para que los dos retratos no se vean iguales. No es un color de la interfaz: no va en texto, botones ni fondos.
+- **Azul** (`#3f8cff`): sólo dentro del retrato térmico de Nico, para que los dos retratos no se vean iguales. No es un color de la interfaz: no va en texto, botones ni fondos. Las fotos reales no usan este azul.
 
 ### Contraste
 
@@ -304,9 +304,9 @@ Reemplazan al foco de calor que seguía al puntero (cambio pedido el 2026-12-20)
 
 Una estrella de cuatro puntas (`destello.webp`) detrás del botón redondo de WhatsApp, sobre un cielo que va de la noche al terracota. El botón tiene su propio resplandor, así el texto se lee aunque la imagen no haya cargado. Con mouse, el destello crece un poco al acercarse, sin seguir al puntero.
 
-### Retratos térmicos
+### Retratos
 
-Siluetas de perfil, de medio torso, con borde caliente sobre gris: Nahuel en naranja, mirando a la derecha, y Nico en azul, mirando a la izquierda y un poco más abajo. Reemplazan a las fotos hasta que haya fotos aprobadas, que se cargan en `public/js/data/equipo.js` y ocupan el mismo marco.
+Fotos de Nahuel y Nico en `public/img/equipo/`, cargadas desde `public/js/data/equipo.js`. Ocupan el mismo marco de 10 px de radio que las siluetas: `object-fit: cover` y un `object-position` por persona para que la cara no se corte en celular ni en escritorio. Si `foto` queda vacía, se muestra la silueta térmica de perfil (Nahuel en naranja, Nico en azul).
 
 ### Formulario
 
