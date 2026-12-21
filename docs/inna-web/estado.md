@@ -79,18 +79,19 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Directrices propias en `DESIGN.md`:** La maqueta muestra cinco portadas de escritorio. Hacía falta escribir cómo se extiende a celular, estados, movimiento y páginas nuevas. Ahí también están las cosas que las skills marcan como error y que son parte de la identidad.
 - **Versión de celular sin maqueta:** Se diseñó con esas directrices. Conviene que el diseñador la mire.
 - **Velo oscuro detrás del texto en las portadas con paisaje:** En la maqueta algunas partes del texto no llegan al contraste mínimo.
-- **Siluetas térmicas en lugar de fotos del equipo:** No hay fotos aprobadas. Ocupan el mismo marco, así que las fotos entran sin tocar el diseño.
+- **Siluetas térmicas en lugar de fotos del equipo:** No había fotos aprobadas. Ocupan el mismo marco, así que las fotos entran sin tocar el diseño.
+- **Fotos reales de Nahuel y Nico (2026-12-21):** Nahuel las mandó para reemplazar las siluetas en `/quienes-somos`. Se cargan desde `public/js/data/equipo.js` y también aparecen en el bloque de equipo de Inicio, porque las dos páginas leen el mismo archivo. Las siluetas quedan de respaldo si `foto` queda vacía.
 - **Tipografía servida desde el repo y no desde Google Fonts:** Carga más rápido y no depende de otro servicio.
 - **Fondos térmicos en todas las secciones (pedido el 2026-12-20):** La web se veía con demasiado granito liso. Se armaron siete fondos a partir de un moodboard (cintas, estrella térmica, agua, llamas, arena y humo), llevados a la paleta. Son imágenes ya difuminadas, sin `filter: blur()`, con velo y grano encima. Reemplazan a las sierras y a las brasas.
 - **Una sección clara (arena):** El equipo en Inicio y la portada de Quiénes somos. Cambia la regla de "un solo tema oscuro" de `DESIGN.md`, que ya se actualizó.
 - **Ondas en lugar del foco que seguía al puntero en Cómo trabajamos (pedido el 2026-12-20):** El foco grande cambiaba demasiado el fondo al mover el mouse. Las ondas se mueven solas, despacio, y no reaccionan al puntero. Se sacó la lupa y su código de `main.js`.
 - **Destello en el cierre:** Reemplaza a los discos de calor y a las sierras del cierre. El botón de WhatsApp sigue siendo el único punto de calor fuerte.
-- **Retratos de perfil de medio torso:** Nahuel en naranja y Nico en azul, en posiciones distintas. El azul es sólo para el retrato, no es un color de la interfaz.
+- **Retratos de perfil de medio torso:** Nahuel en naranja y Nico en azul, en posiciones distintas. El azul es sólo para el retrato, no es un color de la interfaz. El 2026-12-21 se reemplazaron por las fotos reales; las siluetas siguen en el repo como respaldo.
 
 ## Pendientes para confirmar con Nahuel
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
 - **Tercer integrante:** nombre y si se publica. El lugar está preparado en `public/js/data/equipo.js`; ahí se listan los textos que dicen "Nahuel y Nico" y que habría que cambiar.
-- **Fotos del equipo:** cuáles se aprueban. Verticales, de 600 × 720 px o más.
+- **Fotos del equipo:** Nahuel y Nico ya tienen foto. Si más adelante hay verticales de 600 × 720 px o más, conviene reemplazarlas con otro nombre de archivo.
 - **Lista de servicios:** confirmar que INNA ofrece todo lo que se menciona en `/servicios` (turnos y agenda, reportes, avisos, planillas y mensajes automáticos).
 - **Diseñador:** pedirle que revise la versión de celular y, cuando haya casos, las pantallas de Proyectos y Clientes.
 - **Dominio propio:** cuál se apunta en Vercel. Al definirlo, reemplazar `nyn-web.vercel.app` en los HTML (10 apariciones, en las vistas previas para compartir).
@@ -109,9 +110,11 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
   - *Comprobado:* Chrome a 390, 844 acostado, 1024, 1440 y 2560 px en las cinco rutas y la de error: sin errores de consola, sin desbordes y sin imágenes rotas; las ondas se mueven sin puntero; los enlaces de WhatsApp tienen el número y el formulario deja el enlace a la vista.
   - *Sin comprobar:* Firefox, Safari y celulares reales.
 - **Sesión 3b (2026-12-20, noche):** Los fondos se veían cortados al bajar, como diapositivas. Ahora cada fondo se funde arriba y abajo con el granito (máscara con curva suave en lugar del velo de 90 px), la sección clara hace el pasaje dentro de su margen, el cierre arranca y termina en granito, el destello se desvanece antes de los bordes y los fondos tienen una profundidad leve atada al scroll (sólo en navegadores que la soportan y sin menos movimiento). `?v=` a 20.
+- **Sesión 4 (2026-12-21):** Fotos reales de Nahuel y Nico en `/img/equipo/nahuel.jpg` y `/img/equipo/nico.jpg`, cargadas desde `equipo.js`. El marco, el radio y el recorte `object-fit: cover` se mantienen; cada foto tiene su `object-position` para no cortar la cara. `?v=` a 21.
+  - *Comprobado:* Chrome a 1440 y 390 en `/quienes-somos` y en el bloque de equipo de Inicio: caras enteras, textos alternativos correctos, sin siluetas ni errores de consola. El formulario de Contacto sigue abriendo WhatsApp con el mensaje armado.
 - **Para la próxima sesión:**
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
-  - Al tocar CSS o JS, subir `?v=20` en todos los HTML con buscar y reemplazar.
+  - Al tocar CSS o JS, subir `?v=21` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
   - Las imágenes térmicas, los fondos de `img/fondos/`, los retratos y las vistas previas se generaron con scripts que no están en el repo. Para cambiar un fondo, reemplazar la imagen con otro nombre (caché de 30 días). Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
 - **Próximo paso:** Probar en un iPhone y un Android reales, y definir el dominio propio.

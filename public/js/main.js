@@ -91,9 +91,10 @@
       ficha.className = "member";
       marco.className = "member-photo";
       imagen.src = persona.foto || persona.silueta;
-      imagen.alt = persona.foto ? "Foto de " + persona.nombre : "";
-      imagen.width = 640;
-      imagen.height = 760;
+      imagen.alt = persona.foto ? (persona.alt || persona.nombre + ", cofundador de INNA") : "";
+      imagen.width = persona.ancho || 640;
+      imagen.height = persona.alto || 760;
+      if (persona.encuadre) imagen.style.objectPosition = persona.encuadre;
       nombre.textContent = persona.nombre;
       if (persona.rol) {
         const rol = document.createElement("small");
