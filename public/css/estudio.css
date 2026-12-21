@@ -103,8 +103,15 @@ html { scrollbar-color: #4a4552 var(--honda); }
 
 /* ---------- 3. Encabezado ---------- */
 
-.nav::before { background: rgb(15 18 24 / .86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
-.nav-inner::after { background: var(--hilo); }
+/* Al bajar, el encabezado no pone una placa con borde: es un velo que se desvanece hacia abajo,
+   así la página sigue leyéndose como una sola pieza */
+.nav::before {
+  bottom: -28px;
+  background: linear-gradient(to bottom, rgb(15 18 24 / .94) 0, rgb(15 18 24 / .86) 45%, rgb(15 18 24 / .5) 72%, rgb(15 18 24 / .16) 88%, rgb(15 18 24 / 0));
+}
+.nav-inner::after { background: var(--hilo); transition: opacity var(--medio) ease, transform var(--medio) var(--ease-out); }
+.nav.is-scrolled .nav-inner::after { opacity: 0; }
+.portada-clara .nav:not(.is-scrolled)::before { opacity: 1; }
 
 @media (min-width: 960px) {
   .nav-links { gap: calc(46 * var(--u)); }
@@ -234,6 +241,14 @@ html { scrollbar-color: #4a4552 var(--honda); }
 /* Los fondos térmicos bajan la voz en el medio de la página.
    La portada y el cierre conservan todo el calor. */
 .section > .fondo img { opacity: .5; }
+
+/* Las llamas se disuelven en un tramo largo en vez de cortarse contra el borde */
+.fondo-picos { --fb: min(240px, 42%); }
+.fondo-picos img {                     /* la imagen de las llamas también se funde arriba: sin rectángulo */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / .25) 18%, rgb(0 0 0 / .7) 38%, #000 58%);
+  mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / .25) 18%, rgb(0 0 0 / .7) 38%, #000 58%);
+}
+@media (min-width: 960px) { .fondo-picos { --fb: calc(240 * var(--u)); } }
 .section.tono-claro > .fondo img { opacity: 1; }
 
 .section-head { margin-bottom: 52px; }
@@ -270,12 +285,18 @@ html { scrollbar-color: #4a4552 var(--honda); }
 
 /* ---------- 7. Sección clara: servicios de Inicio en papel ---------- */
 
+/* El papel entra y sale con un fundido suave dentro del margen de la sección (como el equipo) */
 .section-services {
   color: var(--tinta);
-  background: var(--papel);
   --hilo: var(--hilo-tinta);
 }
-.section-services > .fondo { background: var(--papel); }
+.section-services { --pasaje: max(150px, calc(190 * var(--u))); padding-block: calc(var(--pasaje) + 40px); }
+.section-services > .fondo {
+  --fa: var(--pasaje);
+  --fb: var(--pasaje);
+  /* en los bordes el papel toma la arena cálida de INNA: el pasaje al oscuro va por el calor, no por el gris */
+  background: linear-gradient(to bottom, #e9a86a 0, #f3c995 calc(var(--pasaje) * .5), var(--papel) var(--pasaje), var(--papel) calc(100% - var(--pasaje)), #f3c995 calc(100% - var(--pasaje) * .5), #e9a86a 100%);
+}
 .section-services > .fondo img { opacity: .1; mix-blend-mode: multiply; filter: saturate(.7); }
 .section-services > .fondo::after { background: var(--grano-fuerte); opacity: .35; }
 .section-services .h2 { color: var(--tinta); }

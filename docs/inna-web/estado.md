@@ -95,6 +95,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Markup:** en los 6 HTML los títulos llevan `<span class="tono">` en la continuación y `<span class="punto">` en el punto final; el texto es el mismo de `main`. El pie lleva la frase en dos tonos. `?v=` a 24.
 - **No cambia:** JavaScript, datos, número de WhatsApp, logo ni `vercel.json`. `main` no se tocó.
 - *Comprobado:* Chrome a 1440 y 390 en las 5 rutas y la de error, sin errores de consola ni desbordes; menú de celular, compra de prueba, enlaces de WhatsApp y formulario de Contacto funcionando.
+- **Pasajes suaves (mismo día):** el encabezado al bajar es un velo que se desvanece (sin placa con borde ni desenfoque); la imagen de las llamas se funde arriba y abajo; el papel de Servicios entra y sale por la arena cálida en un tramo largo. `?v=` a 25.
 
 ## Pendientes para confirmar con Nahuel
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
