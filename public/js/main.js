@@ -8,7 +8,6 @@
   const $$ = (selector, base = document) => [...base.querySelectorAll(selector)];
   const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
   const conMouse = matchMedia("(hover: hover) and (pointer: fine)");
-  const escritorio = matchMedia("(min-width: 960px)");
 
 
   /* ---------- WhatsApp ----------
@@ -202,115 +201,24 @@
       portada.addEventListener("pointerleave", () => { visible = false; sol.classList.remove("is-on"); });
     });
 
-    /* Cierre: el sol se agranda a medida que te acercás */
+    /* Cierre: el destello se agranda a medida que te acercás. No sigue al puntero */
     $$(".closing").forEach(cierre => {
-      const calor = $(".heat", cierre);
+      const calor = $(".destello", cierre);
       if (!calor) return;
       const r = resorte(90, 15);
       const actor = dt => {
         const sigue = r.avanzar(dt);
-        calor.style.transform = `scale(${(1 + r.x / 1000).toFixed(4)})`;
+        calor.style.transform = `translate(-50%, -50%) scale(${(1 + r.x / 1000).toFixed(4)})`;
         return sigue;
       };
       const ir = n => { r.ir(n, 0); animar(actor); };
       cierre.addEventListener("pointermove", e => {
         const caja = calor.getBoundingClientRect();
-        const lejos = Math.hypot(e.clientX - caja.left, e.clientY - caja.top) / (innerWidth * .5);
+        const lejos = Math.hypot(e.clientX - (caja.left + caja.width / 2), e.clientY - (caja.top + caja.height / 2)) / (innerWidth * .5);
         ir(limitar(1 - lejos, 0, 1) * 160);
       });
       cierre.addEventListener("pointerleave", () => ir(0));
     });
-  }
-
-
-  /* ---------- Foco de "Cómo trabajamos" ----------
-     Es la interacción que propone la maqueta: un revelado cromático al mover el cursor.
-     El foco sigue al puntero y, dentro del anillo, el texto cambia a granito para leerse
-     sobre el calor. Con pantalla táctil o menos movimiento, queda quieto como en el diseño. */
-  const proceso = $(".hero-process");
-  if (proceso) {
-    const calor = $(".heat", proceso);
-    const discos = $$("i[class^='heat-']:not(.heat-ring)", calor);
-    const anillo = $(".heat-ring", calor);
-    const flecha = $(".heat-arrow", calor);
-    /* Lugar de cada pieza en la maqueta, sobre 1440 x 900: violeta, terracota, ámbar y anillo */
-    const casa = [[1230, 340], [1219, 346], [1232.5, 332.5], [1230, 330]];
-    const resortes = [resorte(34, 10.5), resorte(70, 15), resorte(150, 22), resorte(190, 25)];
-    let lupa, pagina, copias, flechaLupa, u = 1, corrimiento = 0;
-
-    const pintar = () => {
-      resortes.slice(0, 3).forEach((r, i) => mover(discos[i], r.x, r.y));
-      const centro = resortes[3];
-      if (!lupa) { mover(anillo, centro.x, centro.y); mover(flecha, centro.x, centro.y); return; }
-      const radio = 140 * u, x = centro.x - radio, y = centro.y - radio;
-      mover(lupa, x, y);
-      mover(pagina, -x, -y);
-      resortes.slice(0, 3).forEach((r, i) => mover(copias[i], r.x - x, r.y - y));
-      const lejos = Math.hypot(centro.x - casa[3][0] * u - corrimiento, centro.y - casa[3][1] * u);
-      flechaLupa.style.opacity = limitar(1 - lejos / (70 * u), 0, 1).toFixed(3);
-    };
-    const actor = dt => {
-      const siguen = resortes.map(r => r.avanzar(dt));
-      pintar();
-      return siguen.some(Boolean);
-    };
-    const enCasa = (metodo) => resortes.forEach((r, i) => r[metodo](casa[i][0] * u + corrimiento, casa[i][1] * u));
-
-    const armarLupa = () => {
-      lupa = document.createElement("div");
-      lupa.className = "lens";
-      lupa.setAttribute("aria-hidden", "true");
-      lupa.inert = true;
-      const adentro = calor.cloneNode(true);
-      adentro.removeAttribute("style");
-      $$(".heat-ring", adentro).forEach(n => n.remove());
-      copias = $$("i", adentro);
-      flechaLupa = $(".heat-arrow", adentro);
-      flechaLupa.style.left = flechaLupa.style.top = "calc(140 * var(--u))";
-      pagina = document.createElement("div");
-      pagina.className = "lens-page";
-      [$(".hero-inner", proceso), $(".hero-foot", proceso)].forEach(n => pagina.append(n.cloneNode(true)));
-      $$("[id]", pagina).forEach(n => n.removeAttribute("id"));
-      $$(".heat-space", pagina).forEach(n => n.remove());
-      lupa.append(adentro, pagina);
-      proceso.append(lupa);
-      proceso.classList.add("has-lens");
-      flecha.remove();
-    };
-
-    const medir = () => {
-      if (!escritorio.matches) {
-        [...discos, anillo, flecha].forEach(n => { n.style.transform = ""; });
-        calor.style.left = calor.style.top = "";
-        return;
-      }
-      calor.style.left = calor.style.top = "0";
-      u = (lupa || anillo).offsetWidth / 280 || u;
-      const interior = $(".hero-inner", proceso);
-      const estilo = getComputedStyle(interior);
-      const derecha = interior.getBoundingClientRect().right - proceso.getBoundingClientRect().left - parseFloat(estilo.paddingRight);
-      corrimiento = derecha - 1368 * u;      /* 1368 es el borde derecho del contenido en la maqueta */
-      if (lupa) {
-        pagina.style.width = proceso.clientWidth + "px";
-        pagina.style.height = proceso.clientHeight + "px";
-      }
-      enCasa("saltar");
-      pintar();
-    };
-
-    if (conMouse.matches && !menosMovimiento.matches && escritorio.matches) {
-      armarLupa();
-      proceso.addEventListener("pointermove", e => {
-        const [x, y] = puntoEn(proceso, e);
-        const [cx, cy] = casa[3];
-        resortes.forEach((r, i) => r.ir(x + (casa[i][0] - cx) * u, y + (casa[i][1] - cy) * u));
-        animar(actor);
-      });
-      proceso.addEventListener("pointerleave", () => { enCasa("ir"); animar(actor); });
-    }
-    medir();
-    new ResizeObserver(medir).observe(proceso);
-    if (document.fonts) document.fonts.ready.then(medir);
   }
 
 
