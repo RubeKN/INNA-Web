@@ -1412,14 +1412,14 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .colaborador-foto {
   overflow: hidden;
   border-radius: 10px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   background: #343441;
 }
 .colaborador-foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 52% 18%;
+  object-position: center;
 }
 .colaborador-copy { display: grid; align-content: center; gap: 10px; }
 .colaborador h3 {
@@ -1453,7 +1453,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
     align-items: center;
   }
   .colaboradores:has(> :only-child) .colaborador-foto {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     min-height: 0;
   }
   .colaboradores:has(> :nth-child(2)) {

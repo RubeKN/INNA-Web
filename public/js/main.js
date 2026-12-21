@@ -129,7 +129,7 @@
       imagen.src = persona.foto;
       imagen.alt = persona.alt || persona.nombre;
       imagen.width = persona.ancho || 1001;
-      imagen.height = persona.alto || 755;
+      imagen.height = persona.alto || 988;
       imagen.loading = "lazy";
       imagen.decoding = "async";
       if (persona.encuadre) imagen.style.objectPosition = persona.encuadre;

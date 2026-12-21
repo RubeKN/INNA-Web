@@ -82,6 +82,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Siluetas térmicas en lugar de fotos del equipo:** No había fotos aprobadas. Ocupan el mismo marco, así que las fotos entran sin tocar el diseño.
 - **Fotos reales de Nahuel y Nico (2026-12-21):** Nahuel las mandó para reemplazar las siluetas en `/quienes-somos`. Se cargan desde `public/js/data/equipo.js` y también aparecen en el bloque de equipo de Inicio, porque las dos páginas leen el mismo archivo. Las siluetas quedan de respaldo si `foto` queda vacía.
 - **Benjamín en Quiénes somos, no en Inicio (2026-12-21):** Nahuel pidió sumarlo como diseñador gráfico. Inicio sigue mostrando solo a Nahuel y Nico. En `/quienes-somos` hay una sección de equipo ampliado. Los fundadores viven en `equipo` y los colaboradores en `colaboradores`, así se suma gente nueva agregando un objeto al array.
+- **Foto cuadrada de Benjamín, sin recorte (2026-12-21):** La foto anterior era 1001 × 742 y el marco 4:3 cortaba la cabeza. Se reemplazó `benjamin.jpg` por la foto original 1001 × 988, el marco de la ficha pasó a `aspect-ratio: 1 / 1` y `encuadre` quedó en `50% 50%`.
 - **Tipografía servida desde el repo y no desde Google Fonts:** Carga más rápido y no depende de otro servicio.
 - **Fondos térmicos en todas las secciones (pedido el 2026-12-20):** La web se veía con demasiado granito liso. Se armaron siete fondos a partir de un moodboard (cintas, estrella térmica, agua, llamas, arena y humo), llevados a la paleta. Son imágenes ya difuminadas, sin `filter: blur()`, con velo y grano encima. Reemplazan a las sierras y a las brasas.
 - **Una sección clara (arena):** El equipo en Inicio y la portada de Quiénes somos. Cambia la regla de "un solo tema oscuro" de `DESIGN.md`, que ya se actualizó.
@@ -115,9 +116,11 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
   - *Comprobado:* Chrome a 1440 y 390 en `/quienes-somos` y en el bloque de equipo de Inicio: caras enteras, textos alternativos correctos, sin siluetas ni errores de consola. El formulario de Contacto sigue abriendo WhatsApp con el mensaje armado.
 - **Sesión 5 (2026-12-21):** Sección de equipo ampliado en `/quienes-somos` con Benjamín (Diseño Gráfico). Foto recortada en `public/img/equipo/benjamin.jpg`. Inicio sigue con Nahuel y Nico. `?v=` a 22.
   - *Comprobado:* `node --check` en `main.js` y `equipo.js`. Chrome headless a 1440 y 390 en `/` y `/quienes-somos`: Inicio muestra solo Nahuel y Nico; Quiénes somos muestra a los dos y la ficha de Benjamín con `alt` correcto, sin errores de consola ni desborde. El formulario de Contacto sigue abriendo WhatsApp con el mensaje armado.
+- **Sesión 6 (2026-12-21):** Foto original de Benjamín (1001 × 988) en `public/img/equipo/benjamin.jpg`, marco 1:1 en la ficha de `/quienes-somos` y `encuadre: "50% 50%"`. `?v=` a 23. La URL de la foto lleva `?v=23` para no servir el recorte anterior.
+  - *Comprobado:* Chrome headless a 1440 y 390 en `/quienes-somos`: marco cuadrado, foto 1001 × 988, cabeza, pelo, anteojos, manos y notebook a la vista, sin errores de consola ni desborde. Las cinco rutas cargan. El formulario de Contacto sigue abriendo WhatsApp con el mensaje armado.
 - **Para la próxima sesión:**
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
-  - Al tocar CSS o JS, subir `?v=22` en todos los HTML con buscar y reemplazar.
+  - Al tocar CSS o JS, subir `?v=23` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
   - Las imágenes térmicas, los fondos de `img/fondos/`, los retratos y las vistas previas se generaron con scripts que no están en el repo. Para cambiar un fondo, reemplazar la imagen con otro nombre (caché de 30 días). Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
 - **Próximo paso:** Probar en un iPhone y un Android reales, y definir el dominio propio.
