@@ -90,6 +90,12 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Destello en el cierre:** Reemplaza a los discos de calor y a las sierras del cierre. El botón de WhatsApp sigue siendo el único punto de calor fuerte.
 - **Retratos de perfil de medio torso:** Nahuel en naranja y Nico en azul, en posiciones distintas. El azul es sólo para el retrato, no es un color de la interfaz. El 2026-12-21 se reemplazaron por las fotos reales; las siluetas siguen en el repo como respaldo.
 
+## Rama `steampunk`: variante "Estudio" (2026-12-21)
+- **Qué es:** pedido de Nahuel. `steampunk` vuelve a tener todo lo de `main` (contenido, código, fondos, logo) y le suma una capa visual nueva en `public/css/estudio.css`, cargada después de `styles.css`. Toma conceptos de un estudio de referencia (no sus piezas): la letra como protagonista, títulos en dos tonos, el punto final como punto de calor, líneas finas de columna, ritmo claro y oscuro, llamados a la acción subrayados y un pie con presencia.
+- **Markup:** en los 6 HTML los títulos llevan `<span class="tono">` en la continuación y `<span class="punto">` en el punto final; el texto es el mismo de `main`. El pie lleva la frase en dos tonos. `?v=` a 24.
+- **No cambia:** JavaScript, datos, número de WhatsApp, logo ni `vercel.json`. `main` no se tocó.
+- *Comprobado:* Chrome a 1440 y 390 en las 5 rutas y la de error, sin errores de consola ni desbordes; menú de celular, compra de prueba, enlaces de WhatsApp y formulario de Contacto funcionando.
+
 ## Pendientes para confirmar con Nahuel
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
 - **Tercer integrante en la portada:** el lugar de la maqueta sigue preparado en `equipo` (`Integrante 03`, `publicado: false`). Benjamín entra como colaborador en `/quienes-somos`, no como fundador de Inicio.

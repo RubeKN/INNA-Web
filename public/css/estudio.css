@@ -1,0 +1,406 @@
+/* ==========================================================================
+   INNA · variante "Estudio" (rama steampunk)
+
+   Capa que va después de styles.css. Conserva todo lo de main (contenido,
+   paleta térmica, monograma, movimiento) y le cambia el carácter:
+
+   - La letra es la protagonista: títulos enormes, ajustados, de peso medio.
+   - Cada título se lee en dos tonos: la afirmación en marfil y la continuación
+     apagada (.tono). El punto final es el punto de calor de la pantalla (.punto).
+   - Estructura serena: líneas finas de columna, mucho aire, fondos térmicos
+     contenidos salvo en la portada y en el cierre.
+   - Ritmo claro / oscuro: los servicios de Inicio pasan a papel.
+   - Llamados a la acción editoriales: texto subrayado en naranja.
+
+    1. Tokens            5. Secciones y líneas     9. Preguntas
+    2. Títulos           6. Tarjetas              10. Cierre y pie
+    3. Encabezado        7. Sección clara         11. Celular
+    4. Portadas y CTA    8. Pasos y equipo
+   ========================================================================== */
+
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  --honda: #0f1218;                         /* fondo de página: granito casi negro */
+  --marfil: #fff1dc;                        /* títulos */
+  --humo: rgb(255 229 183 / .4);            /* continuación de los títulos */
+  --tinta: #161b24;                         /* texto sobre papel */
+  --humo-tinta: rgb(22 27 36 / .4);
+  --hilo: rgb(255 229 183 / .07);           /* líneas de columna */
+  --hilo-tinta: rgb(22 27 36 / .07);
+
+  --t-portada: clamp(3.1rem, 13.4vw, 5.25rem);
+  --t-titulo: clamp(2.7rem, 12vw, 4.75rem);
+  --t-seccion: clamp(2.25rem, 9.6vw, 3.4rem);
+  --peso-display: 500;
+  --track-display: -.058em;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --t-portada: clamp(6rem, 10.4vw, 11.5rem);
+    --t-titulo: clamp(4.6rem, 7.6vw, 8.5rem);
+    --t-seccion: clamp(3.2rem, 4.9vw, 5.5rem);
+  }
+}
+
+html, body { background: var(--honda); }
+html { scrollbar-color: #4a4552 var(--honda); }
+.fondo { background: var(--honda); }
+
+
+/* ---------- 2. Títulos en dos tonos ---------- */
+
+.hero h1,
+.h2,
+.closing-copy h2,
+.form h2 {
+  color: var(--marfil);
+  font-weight: var(--peso-display);
+  letter-spacing: var(--track-display);
+}
+.hero h1 { line-height: .96; }
+.h2 { line-height: 1; }
+
+.tono { color: var(--humo); }
+
+/* El punto final es el punto de calor: naranja, con un brillo apenas visible */
+.punto {
+  color: var(--naranja);
+  text-shadow: 0 0 .35em rgb(255 182 83 / .55), 0 0 .9em rgb(232 102 73 / .35);
+}
+
+.tono-claro :is(h1, .h2),
+.tono-claro.hero h1 { color: var(--tinta); }
+.tono-claro .lead,
+.tono-claro.hero .lead { color: #343b49; }
+.tono-claro .tono { color: var(--humo-tinta); }
+.tono-claro .punto { color: #e0582f; text-shadow: none; }
+
+/* Rótulo: frase chica con un punto de calor delante, sin mayúsculas forzadas */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  color: rgb(255 229 183 / .72);
+  font-size: max(.9375rem, calc(16 * var(--u)));
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 10px 1px rgb(255 182 83 / .6);
+}
+.tono-claro .eyebrow { color: rgb(22 27 36 / .7); }
+.tono-claro .eyebrow::before { background: #e0582f; box-shadow: none; }
+
+
+/* ---------- 3. Encabezado ---------- */
+
+.nav::before { background: rgb(15 18 24 / .86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.nav-inner::after { background: var(--hilo); }
+
+@media (min-width: 960px) {
+  .nav-links { gap: calc(46 * var(--u)); }
+  .nav-links a:not(.btn) {
+    font-size: max(.8125rem, calc(14 * var(--u)));
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: rgb(255 229 183 / .78);
+    transition: color 160ms ease;
+  }
+  .nav-links a:not(.btn)[aria-current] { color: var(--marfil); }
+  .nav-links a:not(.btn)::after { height: 1px; inset: auto 0 4px; background: var(--naranja); }
+}
+
+/* "Contacto" deja de ser píldora: palabra en mayúscula, subrayada en naranja */
+.nav-cta.btn,
+.nav-cta.btn:is(:hover, :active) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--marfil);
+  gap: .55em;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nav-cta.btn::before { content: none; }
+.nav-cta.btn { background: linear-gradient(var(--naranja), var(--naranja)) 0 calc(100% - 8px) / calc(100% - 1.15em) 2px no-repeat; }
+@media (min-width: 960px) {
+  .nav-cta.btn { min-height: max(44px, calc(54 * var(--u))); font-size: max(.875rem, calc(15 * var(--u))); }
+}
+
+
+/* ---------- 4. Portadas y llamados a la acción ---------- */
+
+/* Llamado editorial: texto en mayúscula, subrayado en naranja y flecha */
+.hero .btn,
+.btn-line {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--marfil);
+  gap: .6em;
+  font-size: max(1rem, calc(19 * var(--u)));
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hero .btn::before,
+.btn-line::before { content: none; }
+.hero .btn,
+.btn-line {
+  background-image: linear-gradient(var(--naranja), var(--naranja));
+  background-position: 0 calc(100% - 6px);
+  background-size: calc(100% - 1.3em) 2px;
+  background-repeat: no-repeat;
+}
+.btn-line { background-image: linear-gradient(rgb(255 229 183 / .5), rgb(255 229 183 / .5)); }
+.hero .btn .icon-arrow,
+.btn-line .icon-arrow { margin-top: 0; }
+.hero .btn,
+.btn-line { justify-content: flex-start; }
+.hero-actions { gap: 14px 40px; }
+
+/* Los botones que hacen algo (comprar, enviar) siguen siendo botones, más sobrios */
+.btn-amber:not(.nav-cta, .hero .btn) { box-shadow: inset 0 0 0 1px rgb(255 241 214 / .35); }
+
+.link span { background: linear-gradient(var(--naranja), var(--naranja)) 0 100% / 100% 2px no-repeat; }
+.link { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: max(.9375rem, calc(17 * var(--u))); }
+.tono-claro .link span { background-image: linear-gradient(#e0582f, #e0582f); }
+
+/* Portada de Inicio: centrada, con la frase como objeto principal */
+.hero-home .hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-home h1 { margin-top: 22px; }
+.hero-home .lead br { display: none; }
+.hero-home .lead { max-width: 30ch; margin-top: 28px; color: rgb(255 241 220 / .86); }
+.hero-home .hero-actions { justify-content: center; margin-top: 40px; }
+.hero-home .fondo-corriente { --velo: radial-gradient(ellipse 70% 62% at 50% 46%, rgb(15 18 24 / .66), rgb(15 18 24 / .28) 70%, rgb(15 18 24 / .5)); }
+
+.hero .lead { color: rgb(255 241 220 / .84); }
+.hero-foot { color: rgb(255 229 183 / .66); letter-spacing: .08em; }
+.hero-foot::before { background: var(--hilo); }
+
+@media (min-width: 960px) {
+  .hero h1 { margin-top: calc(22 * var(--u)); }
+  .hero .lead { margin-top: calc(30 * var(--u)); }
+  .hero-home h1 { line-height: .92; }
+  .hero-home .lead { font-size: max(1.25rem, calc(28 * var(--u))); }
+}
+
+
+/* ---------- 5. Secciones y líneas de columna ---------- */
+
+/* Seis columnas de hilo fino: estructura que se nota sin verse.
+   Van dentro del fondo térmico (encima de la imagen) o, si la sección no tiene fondo, detrás del contenido. */
+:root { --col: calc((min(100vw, var(--ancho) + 2 * var(--margen)) - 2 * var(--margen)) / 6); }
+.fondo::before,
+.section:not(:has(> .fondo))::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--hilo) 0 1px, transparent 1px var(--col))
+    calc(50% - var(--col) * 3) 0 / calc(var(--col) * 6 + 1px) 100% no-repeat;
+}
+.section:not(:has(> .fondo))::before {
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.tono-claro .fondo::before,
+.tono-claro.section::before { --hilo: var(--hilo-tinta); }
+
+/* Los fondos térmicos bajan la voz en el medio de la página.
+   La portada y el cierre conservan todo el calor. */
+.section > .fondo img { opacity: .5; }
+.section.tono-claro > .fondo img { opacity: 1; }
+
+.section-head { margin-bottom: 52px; }
+.section-head p { color: rgb(255 241 220 / .78); }
+@media (min-width: 960px) {
+  .section-head { max-width: calc(1120 * var(--u)); margin-bottom: calc(84 * var(--u)); }
+  .section-head-wide .h2 { max-width: calc(1000 * var(--u)); }
+  .section { padding-block: max(112px, calc(150 * var(--u))); }
+}
+
+
+/* ---------- 6. Tarjetas ---------- */
+
+/* Sin halos de neón: una placa sobria con borde fino. El calor aparece al pasar el puntero. */
+.card {
+  --borde: rgb(255 229 183 / .16);
+  border-color: var(--borde);
+  border-radius: calc(var(--r-tarjeta) * .7);
+  background: linear-gradient(180deg, #1a1f29, #141820);
+}
+.card:nth-child(2) { --borde: rgb(255 229 183 / .16); }
+.card::before { box-shadow: none; }
+.card::after { box-shadow: 0 0 0 1px var(--naranja), 0 24px 60px -24px rgb(232 102 73 / .7); }
+.card-num { color: var(--humo); }
+.card :is(h2, h3) { color: var(--marfil); font-weight: 500; letter-spacing: -.035em; font-size: max(1.5rem, calc(36 * var(--u))); }
+.card p { color: rgb(255 241 220 / .74); }
+.card-foot { border-top-style: dotted; border-top-color: rgb(255 229 183 / .28); }
+.card-arrow { color: var(--naranja); }
+
+@media (min-width: 960px) {
+  .card { min-height: calc(320 * var(--u)); }
+}
+
+
+/* ---------- 7. Sección clara: servicios de Inicio en papel ---------- */
+
+.section-services {
+  color: var(--tinta);
+  background: var(--papel);
+  --hilo: var(--hilo-tinta);
+}
+.section-services > .fondo { background: var(--papel); }
+.section-services > .fondo img { opacity: .1; mix-blend-mode: multiply; filter: saturate(.7); }
+.section-services > .fondo::after { background: var(--grano-fuerte); opacity: .35; }
+.section-services .h2 { color: var(--tinta); }
+.section-services .tono { color: var(--humo-tinta); }
+.section-services .punto { color: #e0582f; text-shadow: none; }
+.section-services :focus-visible { outline-color: var(--tinta); }
+.section-services .card {
+  --borde: rgb(22 27 36 / .14);
+  background: #fffaf2;
+  color: var(--tinta);
+  box-shadow: 0 1px 0 rgb(22 27 36 / .04);
+}
+.section-services .card:nth-child(2) { --borde: rgb(22 27 36 / .14); }
+.section-services .card::after { box-shadow: 0 0 0 1px #e0582f, 0 28px 60px -30px rgb(232 102 73 / .75); }
+.section-services .card :is(h2, h3) { color: var(--tinta); }
+.section-services .card p { color: #3a404c; }
+.section-services .card-num { color: var(--humo-tinta); }
+.section-services .card-arrow { color: #e0582f; }
+.section-services .card-foot { color: #5a5f6a; border-top-color: rgb(22 27 36 / .2); }
+.section-services .warm i { background: radial-gradient(closest-side, rgb(255 182 83 / .35), rgb(232 102 73 / .12) 50%, rgb(232 102 73 / 0)); }
+
+
+/* ---------- 8. Pasos y equipo ---------- */
+
+.step-num,
+.steps .step-num { color: var(--humo); font-weight: 500; }
+.step :is(h2, h3) { color: var(--marfil); font-weight: 500; letter-spacing: -.035em; }
+.step p { color: rgb(255 241 220 / .62); }
+@media (min-width: 960px) {
+  .step :is(h2, h3) { font-size: max(1.5rem, calc(34 * var(--u))); }
+}
+
+.stage h3 { color: var(--marfil); font-weight: 500; }
+.stage-gets strong { color: var(--naranja); }
+
+/* Equipo: nombre en mayúscula fuerte y una línea corta debajo */
+.member figcaption { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: max(.9375rem, calc(16 * var(--u))); }
+.member figcaption small { margin-top: .35em; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: max(1rem, calc(18 * var(--u))); }
+.member-photo { border-radius: calc(var(--r-tarjeta) * .55); }
+
+
+/* ---------- 9. Preguntas ---------- */
+
+.faq { border-bottom: 1px dotted rgb(255 229 183 / .3); }
+.faq details { border-top: 1px dotted rgb(255 229 183 / .3); }
+.faq summary { min-height: 84px; color: rgb(255 241 220 / .66); font-weight: 400; transition: color 160ms ease; }
+.faq details[open] summary,
+.faq summary:hover { color: var(--marfil); }
+.faq summary svg { color: rgb(255 229 183 / .6); }
+.faq details[open] summary svg { color: var(--naranja); }
+
+
+/* ---------- 10. Cierre y pie ---------- */
+
+.closing-copy h2 { line-height: .98; }
+/* El cielo del cierre arranca y termina en el fondo de página, sin franja */
+.closing {
+  background:
+    var(--grano-fuerte),
+    linear-gradient(to bottom, var(--honda) 0, #171a24 8%, #221f2d 16%, #2c2538 24%, #3e2641 36%, #522c45 50%, #64334a 63%, #6a3449 73%, #5a3146 82%, #3a263a 90%, #1d1a24 96%, var(--honda));
+}
+@media (min-width: 960px) {
+  .closing-copy h2 { font-size: clamp(4.25rem, 6vw, 6.75rem); }
+}
+
+/* Pie: el monograma grande y la frase de INNA como titular */
+.footer { padding-top: 72px; background: var(--honda); }
+.footer::before { content: ""; position: absolute; inset: 0 var(--margen) auto; height: 1px; background: var(--hilo); }
+.footer-brand img { width: clamp(150px, 44vw, 230px); }
+.footer-brand p {
+  max-width: 18ch;
+  margin-top: 28px;
+  color: var(--marfil);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.footer-title { margin-bottom: 10px; color: var(--marfil); font-weight: 700; font-size: max(.9375rem, calc(17 * var(--u))); }
+.footer-links a {
+  color: rgb(255 229 183 / .62);
+  font-size: max(.875rem, calc(15 * var(--u)));
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+.footer-links a:hover,
+.footer-links a:focus-visible { color: var(--marfil); }
+.footer-bottom { color: rgb(255 229 183 / .5); }
+.footer-bottom::before { background: var(--hilo); }
+
+@media (min-width: 960px) {
+  .footer { padding-top: max(96px, calc(130 * var(--u))); }
+  .footer-inner { grid-template-columns: 2.4fr 1fr 1fr; gap: calc(64 * var(--u)); }
+  .footer-brand img { width: max(220px, calc(320 * var(--u))); }
+  .footer-brand p { margin-top: calc(40 * var(--u)); font-size: clamp(2.5rem, 3.6vw, 4.2rem); }
+  .footer-bottom { margin-top: calc(96 * var(--u)); }
+}
+
+.to-top-btn { background: rgb(15 18 24 / .88); }
+
+
+/* ---------- 11. Celular ---------- */
+
+@media (max-width: 959.98px) {
+  .nav-links { border-color: var(--hilo); border-radius: 18px; background: #151922; }
+  .nav-links a:not(.btn) { font-size: 1.5rem; letter-spacing: -.03em; }
+  .nav-links a:not(.btn)[aria-current] { color: var(--naranja); }
+  .nav-cta.btn { justify-content: flex-start; padding-inline: 14px; font-size: 1rem; background-position: 14px calc(100% - 8px); background-size: 5.4em 2px; }
+
+  .hero-home .hero-inner { justify-content: center; }
+  .hero-actions { gap: 6px 32px; }
+  .card :is(h2, h3) { font-size: 1.625rem; }
+}
+
+@media (max-width: 359.98px) {
+  .hero-home h1 { font-size: 2.75rem; }
+}
+
+/* Al pasar el puntero, la línea del llamado secundario se calienta */
+@media (hover: hover) and (pointer: fine) {
+  .btn-line { transition: background-image 160ms ease; }
+  .btn-line:hover { background-image: linear-gradient(var(--naranja), var(--naranja)); }
+  .hero .btn:hover .icon-arrow,
+  .btn-line:hover .icon-arrow,
+  .nav-cta.btn:hover .icon-arrow { transform: translate(2px, -2px); }
+}
