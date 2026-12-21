@@ -48,11 +48,11 @@ window.INNA.colaboradores = [
   {
     nombre: "Benjamín",
     rol: "Diseño Gráfico",
-    foto: "/img/equipo/benjamin.jpg",
+    foto: "/img/equipo/benjamin.jpg?v=23",
     alt: "Benjamín, diseñador gráfico en INNA",
-    encuadre: "52% 18%",
+    encuadre: "50% 50%",
     ancho: 1001,
-    alto: 742,
+    alto: 988,
     texto: "También estudia Diseño Gráfico. Se ocupa de la identidad visual, el criterio gráfico y los detalles, para que cada proyecto funcione bien por dentro y se sienta claro, coherente y propio de cada negocio.",
     publicado: true
   }

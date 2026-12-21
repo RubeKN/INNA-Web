@@ -308,7 +308,7 @@ Una estrella de cuatro puntas (`destello.webp`) detrás del botón redondo de Wh
 
 Fotos de Nahuel y Nico en `public/img/equipo/`, cargadas desde `public/js/data/equipo.js`. Ocupan el mismo marco de 10 px de radio que las siluetas: `object-fit: cover` y un `object-position` por persona para que la cara no se corte en celular ni en escritorio. Si `foto` queda vacía, se muestra la silueta térmica de perfil (Nahuel en naranja, Nico en azul).
 
-En `/quienes-somos` hay además una sección de equipo ampliado. Los colaboradores viven en `colaboradores` dentro del mismo archivo de datos: Inicio sigue mostrando solo a Nahuel y Nico. Con una persona la ficha es horizontal (foto y texto); al sumar más, pasa a grilla.
+En `/quienes-somos` hay además una sección de equipo ampliado. Los colaboradores viven en `colaboradores` dentro del mismo archivo de datos: Inicio sigue mostrando solo a Nahuel y Nico. Con una persona la ficha es horizontal (foto y texto); al sumar más, pasa a grilla. La foto de Benjamín es cuadrada y el marco de la ficha es 1:1, centrado, para que se vea entera.
 
 ### Formulario
 
