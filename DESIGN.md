@@ -112,7 +112,8 @@ La identidad la define la maqueta del diseñador, guardada en `docs/design-refs/
 
 **Key Characteristics:**
 
-- Un solo tema, oscuro, sobre granito. No hay versión clara.
+- Un solo tema oscuro sobre granito. La única excepción es la arena: una sección clara para el equipo (en Inicio) y la portada de Quiénes somos.
+- Ninguna sección queda en granito liso: cada una lleva su fondo térmico, distinto del de la sección anterior.
 - Un degradado continuo: violeta, terracota, naranja, ámbar. Siempre difuminado.
 - Una sola letra: Space Grotesk.
 - Títulos grandes, cortos y alineados a la izquierda.
@@ -156,6 +157,10 @@ La paleta es una escala de temperatura. El color principal es el naranja; todo l
 - **Crema** (`#ffe5b7`): títulos, navegación y texto principal.
 - **Papel** (`#f8f1e6`): párrafos.
 - **Ceniza** (`#c4b9bd`): texto secundario.
+
+### Retratos
+
+- **Azul** (`#3f8cff`): sólo dentro del retrato térmico de Nico, para que los dos retratos no se vean iguales. No es un color de la interfaz: no va en texto, botones ni fondos.
 
 ### Contraste
 
@@ -221,7 +226,7 @@ No hay maqueta de celular. Estas son las decisiones tomadas:
 - El paisaje se acerca a la cumbre de la derecha y se apoya abajo. El texto queda sobre el cielo.
 - Todo lo que se toca mide 44 px o más.
 - Las tarjetas, los pasos y los paneles se apilan. Los cables del circuito pasan de horizontales a verticales.
-- El foco de calor de Cómo trabajamos queda quieto entre la bajada y los pasos.
+- Las ondas de Cómo trabajamos quedan detrás de todo el texto, con más velo que en escritorio.
 - El menú se abre como una placa bajo el encabezado, no como pantalla completa.
 - "Volver arriba" aparece sólo cuando la persona sube. El botón de WhatsApp se esconde en la portada y en el cierre, que ya ofrecen escribir.
 
@@ -237,9 +242,11 @@ INNA no usa sombras grises para separar cosas: usa luz. Lo que está más cerca 
 - **Campo activo** (`0 0 0 1px` ámbar, `0 0 26px rgb(232 102 73 / .55)`): donde se está escribiendo.
 - **Sombra oscura** (de `0 10px 30px` a `0 24px 60px`, en `rgb(10 13 19)` a media fuerza): única excepción, para lo que flota sobre la página: el botón de WhatsApp y el menú del celular.
 
-**Paisaje en capas.** Las sierras son cuatro crestas (ámbar, terracota, violeta, granito) sobre un cielo. Al bajar se separan un poco: cuanto más lejos, menos se mueven.
+**Fondos térmicos.** Cada sección tiene una imagen ya difuminada, sacada del moodboard y llevada a la paleta (ver Componentes). Encima van el velo de noche, que sostiene el contraste, y `--grano-fuerte`, un ruido visible hecho con un SVG. Las secciones oscuras se funden con el granito arriba y abajo, así empalman sin corte.
 
-**Halos sin desenfoque.** Los focos de calor son degradados radiales (`--disco-violeta`, `--disco-terracota`, `--disco-ambar`), no `filter: blur()`. Se ven igual y no traban el celular. `grano.webp` agrega un ruido apenas visible que evita las franjas en los degradados oscuros.
+**Paisaje en capas.** Las sierras (cuatro crestas sobre un cielo) quedaron fuera de las páginas desde el 2026-12-20. Los archivos siguen en `public/img/sierras/` por si se vuelven a usar.
+
+**Halos sin desenfoque.** Los halos que se dibujan en vivo (tarjetas, botón de WhatsApp) son degradados radiales (`--disco-violeta`, `--disco-terracota`, `--disco-ambar`), no `filter: blur()`. Se ven igual y no traban el celular. `grano.webp` agrega un ruido apenas visible que evita las franjas en los degradados oscuros.
 
 ## Shapes
 
@@ -270,18 +277,34 @@ Número arriba, flecha en la esquina, título, una frase y una línea con ejempl
 
 Cuatro columnas con una línea arriba. La línea va de violeta a ámbar a lo largo de los cuatro pasos, así el proceso entero se lee como un solo degradado que se calienta.
 
-### Foco de calor
+### Fondos térmicos
 
-Tres discos (violeta, terracota, ámbar) y un anillo. Es la interacción que pidió el diseñador: el foco sigue al puntero y, dentro del anillo, el texto pasa a granito para leerse. Se usa sólo en Cómo trabajamos. En el cierre de cada página el mismo foco es el botón de WhatsApp.
+Imágenes en `public/img/fondos/`, con la clase `.fondo` y una variante por imagen. Cada una tiene su velo para escritorio y para celular en `styles.css`.
 
-### Paisaje y brasas
+| Fondo | Qué es | Dónde va |
+| :--- | :--- | :--- |
+| Corriente (`.fondo-corriente`) | Cintas líquidas con un borde caliente | Portada de Inicio, página de error y, suave y en espejo, Automatización |
+| Isotermas (`.fondo-isotermas`) | Estrella térmica recortada contra el borde | Qué hacemos (Inicio), portada de Servicios y, suave, Equipo chico |
+| Reflejo (`.fondo-reflejo`) | Agua de noche con brillos | Compra de prueba (Inicio) y Sistemas de gestión |
+| Picos (`.fondo-picos`) | Cuatro llamas que crecen, una por paso | Debajo de los pasos: Inicio, Cómo trabajamos y Contacto. La sección deja lugar abajo para que las llamas no toquen el texto |
+| Arena (`.fondo-arena`) | El único fondo claro | Equipo (Inicio) y portada de Quiénes somos, con `.tono-claro` |
+| Remolino (`.fondo-remolino`) | Humo líquido suave | Portada de Contacto, Desarrollo web, la historia de Quiénes somos y las preguntas |
 
-- **Paisaje** (`.sierras`): portadas que hablan de quiénes somos. Inicio, Quiénes somos y la página de error.
-- **Brasas** (`.embers`): manchas grandes y tenues, para portadas donde hay que leer o completar algo. Servicios y Contacto. También acompañan alguna sección, como mucho una de cada dos.
+- `.fondo-suave` agrega velo para secciones con mucho contenido. `.fondo-espejo` da vuelta la imagen.
+- `.tono-claro` pasa el texto a granito y el rótulo a un violeta oscuro (`#5b2d52`). En Quiénes somos, `body.portada-clara` deja la placa del encabezado puesta desde arriba.
+- Isotermas usa otra imagen en el celular (`isotermas-movil.webp`).
+
+### Ondas (Cómo trabajamos)
+
+Reemplazan al foco de calor que seguía al puntero (cambio pedido el 2026-12-20). Son dos capas, la base y los brillos, que se desplazan muy despacio por su cuenta. No reaccionan al puntero y el fondo no cambia de golpe.
+
+### Destello del cierre
+
+Una estrella de cuatro puntas (`destello.webp`) detrás del botón redondo de WhatsApp, sobre un cielo que va de la noche al terracota. El botón tiene su propio resplandor, así el texto se lee aunque la imagen no haya cargado. Con mouse, el destello crece un poco al acercarse, sin seguir al puntero.
 
 ### Retratos térmicos
 
-Siluetas con mapa de calor en lugar de fotos. Cuando haya fotos aprobadas se cargan en `public/js/data/equipo.js` y ocupan el mismo marco.
+Siluetas de perfil, de medio torso, con borde caliente sobre gris: Nahuel en naranja, mirando a la derecha, y Nico en azul, mirando a la izquierda y un poco más abajo. Reemplazan a las fotos hasta que haya fotos aprobadas, que se cargan en `public/js/data/equipo.js` y ocupan el mismo marco.
 
 ### Formulario
 
@@ -306,10 +329,11 @@ El movimiento explica o responde. Nunca hace esperar.
 | Dato que cambia | se enciende al instante, se enfría en 900 ms | Señalar qué cambió |
 | Pulso por un cable | 340 a 460 ms | Contar qué provocó qué |
 | Amanecer de la portada | 2,3 s, una vez por visita | Primera impresión; el título se lee desde el primer cuadro |
+| Ondas de Cómo trabajamos | 13 y 19 s, ida y vuelta, sin fin | Que el fondo viva sin distraer. No siguen al puntero |
 
 - **Curvas:** `--ease-out` para lo que entra o responde, `--ease-in-out` para lo que se traslada. Nunca `ease-in`.
 - **Lo que sigue al puntero** usa resortes (en `public/js/main.js`), no una posición pegada al mouse. Hay un solo bucle y se apaga cuando todo queda quieto.
-- **Qué se anima:** `transform`, `opacity` y color. Hay dos excepciones: la altura de las preguntas y el recorte que dibuja las curvas de nivel en el amanecer.
+- **Qué se anima:** `transform`, `opacity` y color. Con menos movimiento, las ondas quedan quietas. Hay dos excepciones: la altura de las preguntas y el recorte que dibuja las curvas de nivel en el amanecer.
 - **Efectos de puntero:** sólo con mouse (`hover: hover` y `pointer: fine`). En el celular no hay nada que dependa de pasar por encima.
 - **Menos movimiento:** si la persona lo pidió en su sistema, se van los desplazamientos y quedan los cambios de color. Todo tiene que entenderse igual.
 
@@ -327,6 +351,8 @@ El movimiento explica o responde. Nunca hace esperar.
 ### Don't:
 
 - **Don't** usar bloques planos de naranja, terracota o violeta. El color siempre llega difuminado; la excepción es el botón.
+- **Don't** dejar una sección en granito liso ni repetir el fondo de la sección anterior.
+- **Don't** hacer que un fondo siga al puntero.
 - **Don't** poner texto en terracota, lila o violeta.
 - **Don't** agregar una segunda letra, un modo claro o sombras grises para separar tarjetas.
 - **Don't** sumar `filter: blur()`, video de fondo, librerías de animación ni 3D.
@@ -339,7 +365,7 @@ El movimiento explica o responde. Nunca hace esperar.
 1. Copiar `public/quienes-somos.html`, que tiene todas las partes.
 2. Cambiar título, descripción y los datos de vista previa del `<head>`, y hacer su imagen de 1200 × 630 en `public/img/og/`.
 3. Sumar el enlace al encabezado y al pie en todos los HTML. `aria-current="page"` va sólo en la página propia.
-4. Elegir la portada: paisaje si habla de INNA, brasas si hay que leer o completar.
+4. Elegir el fondo de cada sección en la tabla de Fondos térmicos, sin repetir el de la sección anterior. Si hay mucho para leer, sumar `.fondo-suave`.
 5. Una idea por sección, cada una con su `<h2 class="h2">`. Alternar secciones quietas con alguna que tenga brasas.
 6. Cerrar con `.closing` y una pregunta propia de esa página.
 7. Lo que se vaya a editar seguido va en `public/js/data/`, no en el HTML.

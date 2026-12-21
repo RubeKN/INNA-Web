@@ -12,8 +12,8 @@
 window.INNA = window.INNA || {};
 
 window.INNA.equipo = [
-  { nombre: "Nahuel", foto: "", silueta: "/img/termicas/retrato-1.webp", publicado: true },
-  { nombre: "Nico", foto: "", silueta: "/img/termicas/retrato-2.webp", publicado: true },
+  { nombre: "Nahuel", foto: "", silueta: "/img/termicas/retrato-nahuel.webp", publicado: true },
+  { nombre: "Nico", foto: "", silueta: "/img/termicas/retrato-nico.webp", publicado: true },
   // Tercer lugar de la maqueta. Completar el nombre y pasar publicado a true.
   { nombre: "Integrante 03", foto: "", silueta: "/img/termicas/retrato-3.webp", publicado: false }
 ];

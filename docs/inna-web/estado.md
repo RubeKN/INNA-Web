@@ -4,14 +4,15 @@
 
 ## Fase actual
 **Rediseño aprobado por Nahuel y publicado en `nyn-web.vercel.app` el 2026-12-20.** Las fases 0, 1, 2 y 4 se hicieron juntas porque Nahuel lo pidió así el 2026-12-19; la regla de una fase por vez sigue valiendo para lo que viene.
+El 2026-12-20 a la noche se sumaron los fondos térmicos en todas las secciones, las ondas de Cómo trabajamos y los retratos nuevos, y se publicó (sesión 3).
 Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Clientes) espera casos reales. De la fase 5 falta el dominio propio.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
 - 5 páginas (`/`, `/servicios`, `/quienes-somos`, `/como-trabajamos`, `/contacto`) más `404.html`, según la maqueta de Figma en escritorio y con versión propia de celular.
-- Estética: degradados térmicos sobre granito, naranja como color principal, Space Grotesk servida desde el repo y logo ámbar. Todo explicado en `DESIGN.md`.
+- Estética: degradados térmicos sobre granito, naranja como color principal, Space Grotesk servida desde el repo y logo ámbar. Cada sección tiene un fondo térmico de `public/img/fondos/` y hay una sola sección clara (arena). Todo explicado en `DESIGN.md`.
 - WhatsApp: `+54 249 437-1168`, definido solo en `public/js/data/contacto.js`. El formulario de contacto abre WhatsApp con el mensaje armado.
-- Peso medido en la primera visita: Inicio 167 KB, Servicios 100 KB, Contacto 54 KB.
+- Peso medido en la primera visita (antes de los fondos nuevos): Inicio 167 KB, Servicios 100 KB, Contacto 54 KB. Los fondos nuevos pesan entre 18 y 77 KB cada uno y se cargan al bajar, salvo el de la portada.
 - Ramas: `rediseno-inna` es la principal del rediseño y `rediseno-pruebas` es donde se desarrolla y se prueba. `main` es lo publicado. `respaldo-landing-anterior` guarda la landing vieja; `benja` y `claude/great-davinci-6x4ap0` son idénticas a ese respaldo. `estilo-dev` y `steampunk` son pruebas de estilo no mergeadas. `Nahue`, `NahueNicoo`, `nicorm` y `santukaPGR` son versiones viejas con servidor Go.
 
 ## Publicación y respaldo
@@ -80,6 +81,11 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Velo oscuro detrás del texto en las portadas con paisaje:** En la maqueta algunas partes del texto no llegan al contraste mínimo.
 - **Siluetas térmicas en lugar de fotos del equipo:** No hay fotos aprobadas. Ocupan el mismo marco, así que las fotos entran sin tocar el diseño.
 - **Tipografía servida desde el repo y no desde Google Fonts:** Carga más rápido y no depende de otro servicio.
+- **Fondos térmicos en todas las secciones (pedido el 2026-12-20):** La web se veía con demasiado granito liso. Se armaron siete fondos a partir de un moodboard (cintas, estrella térmica, agua, llamas, arena y humo), llevados a la paleta. Son imágenes ya difuminadas, sin `filter: blur()`, con velo y grano encima. Reemplazan a las sierras y a las brasas.
+- **Una sección clara (arena):** El equipo en Inicio y la portada de Quiénes somos. Cambia la regla de "un solo tema oscuro" de `DESIGN.md`, que ya se actualizó.
+- **Ondas en lugar del foco que seguía al puntero en Cómo trabajamos (pedido el 2026-12-20):** El foco grande cambiaba demasiado el fondo al mover el mouse. Las ondas se mueven solas, despacio, y no reaccionan al puntero. Se sacó la lupa y su código de `main.js`.
+- **Destello en el cierre:** Reemplaza a los discos de calor y a las sierras del cierre. El botón de WhatsApp sigue siendo el único punto de calor fuerte.
+- **Retratos de perfil de medio torso:** Nahuel en naranja y Nico en azul, en posiciones distintas. El azul es sólo para el retrato, no es un color de la interfaz.
 
 ## Pendientes para confirmar con Nahuel
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
@@ -89,7 +95,8 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Diseñador:** pedirle que revise la versión de celular y, cuando haya casos, las pantallas de Proyectos y Clientes.
 - **Dominio propio:** cuál se apunta en Vercel. Al definirlo, reemplazar `nyn-web.vercel.app` en los HTML (10 apariciones, en las vistas previas para compartir).
 - **`vercel.json`:** sumar `/fonts/` a la caché larga, como ya está `/img/`. No se tocó por ser archivo crítico.
-- **Imágenes sin uso:** decidir si se borran `equipo.jpg`, `inicio-fondo.jpg`, `inicio-fondo.svg`, `nosotros-1.jpg` y `nosotros-2.jpg` de `public/img/`.
+- **Diseñador:** mostrarle los fondos nuevos y los retratos. Hay una página "Fondos cálidos (propuesta)" en el archivo de Figma de la maqueta con los fondos redibujados como capas editables.
+- **Imágenes sin uso:** decidir si se borran las sierras (`public/img/sierras/`), `retrato-1.webp` y `retrato-2.webp` y, de antes, `equipo.jpg`, `inicio-fondo.jpg`, `inicio-fondo.svg`, `nosotros-1.jpg` y `nosotros-2.jpg` de `public/img/`.
 
 ## Notas de sesión
 - **Sesión 0 (2026-12-18):** Se definieron `CLAUDE.md`, `especificacion.md` y `docs/inna-web/estado.md` sin haber visto el repo (asumían Next.js + TypeScript + Tailwind y `src/data/*.ts`).
@@ -98,9 +105,12 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Sesión 2 (2026-12-20):** Se implementó la maqueta de Figma completa en `rediseno-pruebas`: 5 páginas y `404.html`, versión de celular, logo nuevo, ejemplos interactivos, movimiento, vistas previas para compartir y `DESIGN.md`. Se guardaron las capturas de la maqueta en `docs/design-refs/`. Nahuel la aprobó y se publicó el mismo día, con respaldo de la landing anterior.
   - *Comprobado:* Chromium de 320 a 2560 px de ancho y Firefox a 1440 y 390, sin errores de consola ni desbordes; contraste medido sobre capturas; teclado, menos movimiento y sin JavaScript; formulario y todos los enlaces de WhatsApp con su número y mensaje.
   - *Sin comprobar:* iPhone con Safari y celulares reales.
+- **Sesión 3 (2026-12-20, noche):** Fondos térmicos en todas las secciones de las 6 páginas, ondas lentas en la portada de Cómo trabajamos (sin foco ni lupa), destello en los cierres, sección clara de arena y retratos nuevos. Se actualizó `DESIGN.md` y se subió `?v=` a 19.
+  - *Comprobado:* Chrome a 390, 844 acostado, 1024, 1440 y 2560 px en las cinco rutas y la de error: sin errores de consola, sin desbordes y sin imágenes rotas; las ondas se mueven sin puntero; los enlaces de WhatsApp tienen el número y el formulario deja el enlace a la vista.
+  - *Sin comprobar:* Firefox, Safari y celulares reales.
 - **Para la próxima sesión:**
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
-  - Al tocar CSS o JS, subir `?v=18` en todos los HTML con buscar y reemplazar.
+  - Al tocar CSS o JS, subir `?v=19` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
-  - Las imágenes térmicas y las vistas previas se generaron con scripts que no están en el repo. Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
+  - Las imágenes térmicas, los fondos de `img/fondos/`, los retratos y las vistas previas se generaron con scripts que no están en el repo. Para cambiar un fondo, reemplazar la imagen con otro nombre (caché de 30 días). Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
 - **Próximo paso:** Probar en un iPhone y un Android reales, y definir el dominio propio.
