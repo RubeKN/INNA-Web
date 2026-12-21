@@ -107,6 +107,51 @@
     }));
   });
 
+  /* ---------- Colaboradores ----------
+     Equipo ampliado de /quienes-somos. Sale de data/equipo.js (colaboradores).
+     Inicio no lee esta lista: ahí siguen solo los fundadores. */
+  $$("[data-colaboradores]").forEach(lugar => {
+    const visibles = (datos.colaboradores || []).filter(p => p.publicado);
+    const seccion = lugar.closest("section");
+    if (!visibles.length) {
+      if (seccion) seccion.hidden = true;
+      return;
+    }
+    lugar.replaceChildren(...visibles.map(persona => {
+      const ficha = document.createElement("article");
+      const marco = document.createElement("div");
+      const imagen = new Image();
+      const copy = document.createElement("div");
+      const nombre = document.createElement("h3");
+      ficha.className = "colaborador";
+      marco.className = "colaborador-foto";
+      copy.className = "colaborador-copy";
+      imagen.src = persona.foto;
+      imagen.alt = persona.alt || persona.nombre;
+      imagen.width = persona.ancho || 1001;
+      imagen.height = persona.alto || 755;
+      imagen.loading = "lazy";
+      imagen.decoding = "async";
+      if (persona.encuadre) imagen.style.objectPosition = persona.encuadre;
+      nombre.textContent = persona.nombre;
+      copy.append(nombre);
+      if (persona.rol) {
+        const rol = document.createElement("p");
+        rol.className = "colaborador-rol";
+        rol.textContent = persona.rol;
+        copy.append(rol);
+      }
+      if (persona.texto) {
+        const texto = document.createElement("p");
+        texto.textContent = persona.texto;
+        copy.append(texto);
+      }
+      marco.append(imagen);
+      ficha.append(marco, copy);
+      return ficha;
+    }));
+  });
+
 
   /* ---------- Apariciones al bajar ---------- */
   const apariciones = $$(".reveal, [data-heat]");
