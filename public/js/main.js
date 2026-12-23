@@ -10,19 +10,49 @@
   const conMouse = matchMedia("(hover: hover) and (pointer: fine)");
 
 
-  /* ---------- WhatsApp ----------
+  /* ---------- WhatsApp y datos de contacto ----------
      Los enlaces llevan data-wa="clave" y toman número y mensaje de data/contacto.js.
-     Sin JavaScript siguen funcionando: el HTML los manda a /contacto. */
-  const enlaceWhatsApp = texto =>
-    "https://wa.me/" + contacto.whatsapp + (texto ? "?text=" + encodeURIComponent(texto) : "");
+     data-wa-linea="0|1" elige cuál de los dos teléfonos. Sin JavaScript el HTML ya trae los enlaces. */
+  const telefonos = contacto && contacto.telefonos && contacto.telefonos.length
+    ? contacto.telefonos
+    : contacto ? [{ whatsapp: contacto.whatsapp, tel: "+" + contacto.whatsapp, visible: contacto.whatsappVisible }] : [];
+
+  const lineaWhatsApp = indice => telefonos[indice] || telefonos[0];
+
+  const enlaceWhatsApp = (texto, indice = 0) => {
+    const linea = lineaWhatsApp(indice);
+    return "https://wa.me/" + linea.whatsapp + (texto ? "?text=" + encodeURIComponent(texto) : "");
+  };
 
   if (contacto) {
     $$("[data-wa]").forEach(a => {
-      a.href = enlaceWhatsApp(contacto.mensajes[a.dataset.wa]);
+      const indice = a.dataset.waLinea != null ? Number(a.dataset.waLinea) : 0;
+      a.href = enlaceWhatsApp(contacto.mensajes[a.dataset.wa], indice);
       a.target = "_blank";
-      a.rel = "noopener";
+      a.rel = "noopener noreferrer";
     });
-    $$("[data-wa-numero]").forEach(el => { el.textContent = contacto.whatsappVisible; });
+    $$("[data-wa-numero]").forEach(el => {
+      const indice = el.dataset.waLinea != null ? Number(el.dataset.waLinea) : 0;
+      const linea = lineaWhatsApp(indice);
+      if (linea) el.textContent = linea.visible;
+    });
+    $$("[data-tel]").forEach(a => {
+      const indice = a.dataset.tel != null && a.dataset.tel !== "" ? Number(a.dataset.tel) : 0;
+      const linea = lineaWhatsApp(indice);
+      if (!linea) return;
+      a.href = "tel:" + linea.tel;
+      if (a.hasAttribute("data-tel-visible")) a.textContent = linea.visible;
+    });
+    $$("[data-email]").forEach(a => {
+      a.href = "mailto:" + contacto.email;
+      if (a.hasAttribute("data-email-visible")) a.textContent = contacto.email;
+    });
+    $$("[data-instagram]").forEach(a => {
+      a.href = contacto.instagram.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      if (a.hasAttribute("data-instagram-visible")) a.textContent = contacto.instagram.usuario;
+    });
   }
 
 
@@ -308,7 +338,8 @@
         (servicio ? "Necesito: " + servicio + ".\n\n" : "\n") +
         campos.get("proyecto").trim();
 
-      const enlace = enlaceWhatsApp(texto);
+      const elegido = formulario.elements.wa ? Number(formulario.elements.wa.value) : 1;
+      const enlace = enlaceWhatsApp(texto, elegido);
       window.open(enlace, "_blank", "noopener");
       $("a", estado).href = enlace;
       estado.hidden = false;

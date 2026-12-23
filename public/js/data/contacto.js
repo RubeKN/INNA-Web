@@ -1,10 +1,33 @@
 /* Datos de contacto de INNA.
-   El número de WhatsApp vive SOLO acá: todos los botones y el formulario lo leen de este archivo. */
+   Email, teléfonos, WhatsApp e Instagram viven SOLO acá: botones, pie y formulario los leen de este archivo. */
 window.INNA = window.INNA || {};
 
 window.INNA.contacto = {
-  whatsapp: "542494371168",              // formato internacional, sin +, espacios ni guiones
-  whatsappVisible: "+54 249 437-1168",   // como se lee en la página
+  email: "INNA.tandil@gmail.com",
+
+  instagram: {
+    usuario: "@estudio.inna",
+    url: "https://instagram.com/estudio.inna"
+  },
+
+  /* El primero es el WhatsApp de los CTA y del botón flotante.
+     El formulario arranca en el segundo (+54 9 2267 63-4181) y deja elegir el otro. */
+  telefonos: [
+    {
+      whatsapp: "5492494371168",
+      tel: "+5492494371168",
+      visible: "+54 9 249 437-1168"
+    },
+    {
+      whatsapp: "5492267634181",
+      tel: "+5492267634181",
+      visible: "+54 9 2267 63-4181"
+    }
+  ],
+
+  // Compatibilidad con el resto del sitio: el número principal, sin +, espacios ni guiones.
+  whatsapp: "5492494371168",
+  whatsappVisible: "+54 9 249 437-1168",
 
   // Mensajes que aparecen escritos al abrir WhatsApp. Se usan con data-wa="clave" en el HTML.
   mensajes: {
