@@ -9,12 +9,12 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 
 ## Rama `hero-recuadro` (2026-12-23, sin subir)
 Pedido de Nahuel: probar en Inicio una portada como la de una referencia que mandó, sobre la base de `main`.
-- La portada en recuadro azul noche quedó descartada el mismo día (está en el historial de la rama, commit `ce63323`). La reemplazó una portada pedida a partir de otra referencia:
-- Título enorme y centrado sobre el negro de la página, cruzado por el anillo del isotipo hecho de alambre (`img/anillo.svg`).
-- Debajo, una malla en perspectiva que se levanta bajo las letras (`img/malla.svg`) y líneas finas de estructura (`img/lineas.svg`), generadas con un script y en la paleta.
-- Bajada larga, un solo llamado ("Conocé los servicios") y una fila con los tres servicios y "Hablemos". La referencia ahí tenía logos de clientes; no se ponen hasta tener clientes reales.
-- Estilos en la sección 12 de `css/estudio.css`, aplicados solo a `.hero-impacto`. Versión de estilos: `?v=27`.
-- Probado en las cinco rutas, a 1440 y 390 de ancho, sin errores en la consola.
+- Se probaron y descartaron dos portadas (recuadro azul noche y título sobre malla con anillo); siguen en el historial de la rama.
+- **Tema "Papel" en Inicio (elegido por Nahuel el 2026-12-23 entre varias maquetas):** la información va en negro sobre papel, el azul noche queda como parte gráfica (tarjeta de Sistemas de gestión y paneles de la compra de prueba) y el fuego aparece en dos corrientes de gas que se trenzan, se mueven solas y se corren con el mouse (`js/corrientes.js`, en la portada y en el cierre). El cierre es un recuadro en negro puro.
+- Botones: texto en mayúscula y negro, sin línea ni flecha; al pasar el mouse se sombrean con naranja suave (elección de Nahuel entre cinco colores).
+- Está solo en Inicio: `<html class="tema-papel">` y `css/papel.css`. Las otras páginas siguen con el tema oscuro hasta pasarlas al mismo estilo. Logo sobre papel: `img/logo-tinta.svg`, copia del logo con las letras en negro y la N oscura (el logo original no se tocó).
+- En pantallas verticales las corrientes son más finas para no tapar el texto. Con `prefers-reduced-motion` se dibujan quietas.
+- Versión de estilos: `?v=28`. Probado en las cinco rutas y en 404, a 1440 y 390 de ancho, sin errores en la consola.
 - Pie nuevo (pedido el mismo día, con otra referencia): marca con una frase corta y tres columnas, INNA, Servicios y Contacto (WhatsApp, número y formulario), más la línea legal y "Volver arriba". Es igual en los 6 HTML y sus estilos están en la sección 13 de `css/estudio.css`. Se sacó la frase grande "Desde las sierras. Conectamos ideas y negocios." del pie. No se agregaron mail ni redes porque INNA todavía no tiene datos para publicar.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)
