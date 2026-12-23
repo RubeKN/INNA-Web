@@ -138,7 +138,7 @@ html.tema-papel,
    y la bajada con los botones van chicos al pie, como una firma */
 .hero-papel { min-height: max(100svh, 40rem); padding-top: var(--nav-h); }
 .hero-papel .hero-inner { flex: 1; justify-content: flex-start; padding-block: clamp(48px, 13vh, 150px) 0; }
-.hero-papel h1 { margin: 0; font-size: clamp(3.4rem, 17vw, 6rem); line-height: .9; letter-spacing: -.062em; }
+.hero-papel h1 { margin: 0; font-size: clamp(3rem, 13.5vw, 4.6rem); line-height: .9; letter-spacing: -.062em; }
 .hero-pie {
   display: grid;
   gap: 18px;
@@ -147,12 +147,11 @@ html.tema-papel,
 }
 .hero-pie .eyebrow { justify-content: flex-start; }
 .hero-pie .lead { max-width: 30ch; margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; text-align: left; }
-.hero-papel .hero-pie .hero-actions { margin-top: 0; justify-content: flex-start; }
+.hero-papel .hero-inner .hero-actions { justify-content: center; margin-top: clamp(24px, 4vh, 44px); }
 @media (min-width: 960px) {
-  .hero-papel h1 { font-size: clamp(7rem, 12.4vw, 14.5rem); line-height: .88; }
-  .hero-pie { grid-template-columns: 1fr auto; padding-bottom: calc(48 * var(--u)); }
+  .hero-papel h1 { font-size: clamp(5.5rem, 9vw, 10.5rem); line-height: .9; }
+  .hero-pie { padding-bottom: calc(48 * var(--u)); }
   .hero-pie .lead { font-size: max(1.0625rem, calc(20 * var(--u))); }
-  .hero-papel .hero-pie .hero-actions { justify-content: flex-end; }
 }
 @media (max-width: 959.98px) {
   .corrientes canvas { filter: blur(12px); }
