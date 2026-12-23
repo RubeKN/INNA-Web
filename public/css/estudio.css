@@ -425,3 +425,93 @@ html { scrollbar-color: #4a4552 var(--honda); }
   .btn-line:hover .icon-arrow,
   .nav-cta.btn:hover .icon-arrow { transform: translate(2px, -2px); }
 }
+
+
+/* ---------- 12. Portada de Inicio en recuadro ---------- */
+
+/* Arriba, el encabezado sobre negro. Abajo, un recuadro azul noche de color liso
+   con el título a la izquierda y la corriente de puntos a la derecha.
+   El naranja queda como color de acento: el botón principal va lleno. */
+
+:root { --azul-noche: #121a2b; }
+
+.hero-recuadro {
+  min-height: 0;
+  padding: var(--nav-h) 10px 10px;
+  overflow: visible;
+}
+.recuadro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-h) - 10px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--azul-noche);
+  box-shadow: inset 0 0 0 1px rgb(255 229 183 / .06);
+}
+.recuadro-arte {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  pointer-events: none;
+}
+.recuadro-arte img { display: block; width: 100%; height: auto; }
+
+.hero-recuadro .hero-inner {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  padding-block: 44px 300px;
+}
+.hero-recuadro h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
+.hero-recuadro .lead { max-width: 30ch; margin-top: 22px; }
+.hero-recuadro .hero-actions { justify-content: flex-start; gap: 12px; margin-top: 32px; }
+.hero-recuadro .hero-foot { display: none; }
+.hero-recuadro .punto { text-shadow: none; }     /* sobre color liso, el punto no necesita halo */
+
+/* Botones llenos, como botones: el naranja es el acento de la página */
+.hero-recuadro .btn {
+  min-height: 54px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background-image: none;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--rapido, 160ms) ease, transform var(--rapido, 160ms) ease;
+}
+.hero-recuadro .btn-amber { background-color: var(--naranja); color: var(--tinta); }
+.hero-recuadro .btn-line { background-color: var(--papel); color: var(--tinta); }
+.hero-recuadro .btn:active { transform: scale(.97); }
+@media (hover: hover) {
+  .hero-recuadro .btn-amber:hover { background-color: var(--ambar); }
+  .hero-recuadro .btn-line:hover { background-color: #fff; }
+}
+.hero-recuadro .btn:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+
+@media (min-width: 960px) {
+  .hero-recuadro { padding: var(--nav-h) calc(18 * var(--u)) calc(18 * var(--u)); }
+  .recuadro {
+    min-height: calc(100svh - var(--nav-h) - calc(18 * var(--u)));
+    border-radius: calc(40 * var(--u));
+  }
+  .recuadro-arte { inset: auto 0 0 auto; width: 76%; }
+  .hero-recuadro .hero-inner { justify-content: center; padding-block: calc(70 * var(--u)) calc(110 * var(--u)); }
+  .hero-recuadro h1 {
+    margin: calc(20 * var(--u)) 0 0 calc(-4 * var(--u));
+    font-size: clamp(5rem, 7.6vw, 8.75rem);
+    line-height: .94;
+  }
+  .hero-recuadro .lead { max-width: 26ch; margin-top: calc(30 * var(--u)); font-size: max(1.25rem, calc(26 * var(--u))); }
+  .hero-recuadro .hero-actions { gap: calc(14 * var(--u)); margin-top: calc(42 * var(--u)); }
+  .hero-recuadro .btn { min-height: max(52px, calc(62 * var(--u))); padding: 0 calc(26 * var(--u)); border-radius: calc(14 * var(--u)); font-size: max(1.0625rem, calc(19 * var(--u))); }
+  .hero-recuadro .hero-actions .btn:first-child,
+  .hero-recuadro .hero-actions .btn:last-child { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .amanece .recuadro-arte img { animation: entrar-arte 1400ms var(--ease-out) backwards; }
+}
+@keyframes entrar-arte { from { opacity: 0; transform: translate(4%, 4%); } }

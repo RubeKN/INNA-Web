@@ -7,6 +7,14 @@
 El 2026-12-20 a la noche se sumaron los fondos térmicos en todas las secciones, las ondas de Cómo trabajamos y los retratos nuevos, y se publicó (sesión 3).
 Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Clientes) espera casos reales. De la fase 5 falta el dominio propio.
 
+## Rama `hero-recuadro` (2026-12-23, sin subir)
+Pedido de Nahuel: probar en Inicio una portada como la de una referencia que mandó, sobre la base de `main`.
+- El encabezado queda sobre negro y la portada pasa a un recuadro azul noche (`--azul-noche: #121a2b`) de color liso, con bordes redondeados.
+- Título, bajada y botones a la izquierda. A la derecha va `img/fondos/punteado.webp` (y `punteado-movil.webp`), una corriente de puntos dibujada con la paleta térmica en colores lisos.
+- El naranja es el acento: el botón principal va lleno en naranja y el segundo en papel.
+- Todo está en la sección 12 de `css/estudio.css`, aplicado solo a `.hero-recuadro`. Las otras páginas no cambian. Versión de estilos: `?v=26`.
+- Probado en las cinco rutas, a 1440 y 390 de ancho, sin errores en la consola.
+
 ## Estado real del repo (`RubeKN/INNA-Web`)
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
 - 5 páginas (`/`, `/servicios`, `/quienes-somos`, `/como-trabajamos`, `/contacto`) más `404.html`, según la maqueta de Figma en escritorio y con versión propia de celular.
