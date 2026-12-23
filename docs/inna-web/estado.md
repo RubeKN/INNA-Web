@@ -14,6 +14,7 @@ Pedido de Nahuel: probar en Inicio una portada como la de una referencia que man
 - El naranja es el acento: el botón principal va lleno en naranja y el segundo en papel.
 - Todo está en la sección 12 de `css/estudio.css`, aplicado solo a `.hero-recuadro`. Las otras páginas no cambian. Versión de estilos: `?v=26`.
 - Probado en las cinco rutas, a 1440 y 390 de ancho, sin errores en la consola.
+- Pie nuevo (pedido el mismo día, con otra referencia): marca con una frase corta y tres columnas, INNA, Servicios y Contacto (WhatsApp, número y formulario), más la línea legal y "Volver arriba". Es igual en los 6 HTML y sus estilos están en la sección 13 de `css/estudio.css`. Se sacó la frase grande "Desde las sierras. Conectamos ideas y negocios." del pie. No se agregaron mail ni redes porque INNA todavía no tiene datos para publicar.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.

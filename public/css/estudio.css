@@ -515,3 +515,45 @@ html { scrollbar-color: #4a4552 var(--honda); }
   .amanece .recuadro-arte img { animation: entrar-arte 1400ms var(--ease-out) backwards; }
 }
 @keyframes entrar-arte { from { opacity: 0; transform: translate(4%, 4%); } }
+
+
+/* ---------- 13. Pie en columnas ---------- */
+
+/* Marca con una frase corta, tres columnas de enlaces y la línea legal abajo.
+   Los enlaces van en minúscula normal: el pie se lee, no se grita. */
+
+.footer-brand img { width: 150px; }
+.footer-brand p {
+  max-width: 34ch;
+  margin-top: 20px;
+  color: rgb(255 241 220 / .78);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.footer-title { margin-bottom: 6px; }
+.footer-links a {
+  gap: .7em;
+  color: rgb(255 229 183 / .68);
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.footer-contacto .icon { flex: none; width: 1.1em; height: 1.1em; color: var(--naranja); }
+.footer-bottom { font-size: .9375rem; }
+
+@media (min-width: 960px) {
+  .footer { padding-top: max(80px, calc(96 * var(--u))); }
+  .footer-inner { grid-template-columns: 1.7fr 1fr 1.1fr 1.3fr; gap: calc(48 * var(--u)); }
+  .footer-brand img { width: max(150px, calc(170 * var(--u))); }
+  .footer-brand p { margin-top: calc(26 * var(--u)); font-size: max(1.0625rem, calc(19 * var(--u))); }
+  .footer-title { font-size: max(1rem, calc(19 * var(--u))); margin-bottom: calc(10 * var(--u)); }
+  .footer-links a { font-size: max(1rem, calc(18 * var(--u))); min-height: max(44px, calc(50 * var(--u))); }
+  .footer-bottom { margin-top: calc(80 * var(--u)); }
+}
+@media (max-width: 959.98px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 20px; }
+  .footer-brand, .footer-contacto { grid-column: 1 / -1; }
+}
