@@ -66,6 +66,27 @@ html.tema-papel,
 .tema-papel .hero-papel .eyebrow::before { background: var(--terracota); box-shadow: none; }
 .tema-papel .hero-papel .lead { color: var(--texto-suave); }
 .tema-papel .hero-foot { display: none; }
+
+/* Proporciones de la portada: el título enorme manda arriba, el fuego ocupa la mitad de abajo
+   y la bajada con los botones van chicos al pie, como una firma */
+.hero-papel { min-height: max(100svh, 40rem); padding-top: var(--nav-h); }
+.hero-papel .hero-inner { flex: 1; justify-content: flex-start; padding-block: clamp(48px, 13vh, 150px) 0; }
+.hero-papel h1 { margin: 0; font-size: clamp(3.4rem, 17vw, 6rem); line-height: .9; letter-spacing: -.062em; }
+.hero-pie {
+  display: grid;
+  gap: 18px;
+  align-items: end;
+  padding-block: 24px clamp(28px, 5vh, 56px);
+}
+.hero-pie .eyebrow { justify-content: flex-start; }
+.hero-pie .lead { max-width: 30ch; margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; text-align: left; }
+.hero-papel .hero-pie .hero-actions { margin-top: 0; justify-content: flex-start; }
+@media (min-width: 960px) {
+  .hero-papel h1 { font-size: clamp(7rem, 12.4vw, 14.5rem); line-height: .88; }
+  .hero-pie { grid-template-columns: 1fr auto; padding-bottom: calc(48 * var(--u)); }
+  .hero-pie .lead { font-size: max(1.0625rem, calc(20 * var(--u))); }
+  .hero-papel .hero-pie .hero-actions { justify-content: flex-end; }
+}
 @media (max-width: 959.98px) {
   .corrientes canvas { filter: blur(12px); }
 }

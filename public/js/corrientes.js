@@ -12,7 +12,7 @@
     fuego: [[115, 63, 103], [148, 90, 140], [232, 102, 73], [255, 182, 83], [255, 205, 134]]
   };
   const LUGARES = {
-    portada: { y0: .8, inc: .5, r: [.06, .055], h: [.26, .4], A: .075, f: 1.35, alfa: 205 },
+    portada: { y0: .76, inc: .3, r: [.06, .055], h: [.26, .4], A: .075, f: 1.35, alfa: 205 },
     cierre: { y0: 1.05, inc: .55, r: [.07, .06], h: [.28, .42], A: .07, f: 1.2, alfa: 225 }
   };
 
@@ -30,7 +30,7 @@
     const base = LUGARES[lienzo.dataset.lugar] || LUGARES.portada;
     // En pantallas verticales (celular) la corriente es más fina y menos empinada, para no tapar el texto
     const lug = zona.clientWidth < zona.clientHeight
-      ? Object.assign({}, base, { r: base.r.map(r => r * .55), A: base.A * .6, inc: base.inc * .45, y0: base.y0 - .08 })
+      ? Object.assign({}, base, { r: base.r.map(r => r * .55), A: base.A * .6, inc: base.inc * .5, y0: base.y0 - .12 })
       : base;
     const gotas = hilo(42, lug, 0).concat(hilo(42, lug, 1));
     const cx = lienzo.getContext("2d");
