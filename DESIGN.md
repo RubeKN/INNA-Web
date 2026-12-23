@@ -385,5 +385,6 @@ Variante clara elegida por Nahuel para Inicio. Vive en `public/css/papel.css` y 
 
 - **Colores:** fondo `--papel` (#f8f1e6), texto en negro puro (#000) y continuación de títulos en negro al 45 %. El azul noche (#121a2b) es parte gráfica: tarjeta destacada y paneles de ejemplo. El fuego (violeta, terracota, naranja y ámbar) sólo aparece en las corrientes.
 - **Corrientes:** `public/js/corrientes.js` dibuja dos hilos de gas en un `<canvas data-corrientes>`. `data-paleta="papel"` (azul noche a naranja, para fondo claro) o `"fuego"` (para fondo negro). Se mueven solas, el puntero las sopla y arrastra, y vuelven a su lugar.
-- **Botones:** texto en mayúscula, negro, sin línea ni flecha. Al pasar el mouse o tocar, fondo naranja suave (`rgb(255 182 83 / .35)`) con bordes de 10 px. Sobre negro, el texto es crema y el sombreado más tenue.
+- **Botones:** píldoras con flecha (→), letra normal de peso medio. Sobre papel, la principal es negra con letra crema y la secundaria lleva borde negro; sobre negro o azul, la principal es crema (#f3eee4) con letra negra. Al pasar el mouse la flecha avanza un poco.
+- **Encabezado:** arriba de todo, sin línea ni placa. Al bajar, barra oscura redondeada (22 px) con borde de 1 px blanco al 9 % y la píldora clara de Contacto; sobre secciones negras la barra se aclara.
 - **Cierre:** recuadro negro puro con bordes redondeados y la corriente de fuego abajo, lejos del texto.

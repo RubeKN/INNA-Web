@@ -61,31 +61,37 @@ html.tema-papel,
 .tema-papel .nav-links a:not(.btn)[aria-current] { color: var(--negro); }
 .tema-papel .nav-links a:not(.btn)::after { background: var(--terracota); }
 .tema-papel .nav-toggle span { background: var(--negro); transition: background-color 450ms ease; }
-.tema-papel .nav-cta.btn { min-height: 40px; padding-inline: 12px; margin-right: -12px; font-size: .8125rem; transition: background-color 200ms ease, color 450ms ease; }
+.tema-papel .nav-cta.btn { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
 
-/* Recuadro al bajar */
+/* Al bajar: una barra oscura redondeada, con borde suave y la píldora clara de Contacto */
 .tema-papel .nav.is-scrolled .nav-inner {
-  height: 56px;
-  margin-top: 8px;
-  padding-inline: 22px;
-  background: #000;
-  box-shadow: 0 10px 30px rgb(0 0 0 / .22);
+  height: 64px;
+  margin-top: 10px;
+  padding-inline: 12px 10px 10px;
+  padding-left: 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #1d1c1a, #121110);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09), 0 12px 32px rgb(0 0 0 / .22);
 }
 .tema-papel .nav.is-scrolled .logo-tinta { display: none; }
 .tema-papel .nav.is-scrolled .logo-claro { display: block; }
-.tema-papel .nav.is-scrolled .nav-links a:not(.btn),
-.tema-papel .nav.is-scrolled .nav-cta.btn { color: var(--crema); }
+.tema-papel .nav.is-scrolled .nav-links a:not(.btn) { color: rgb(255 241 220 / .72); }
+.tema-papel .nav.is-scrolled .nav-links a:not(.btn)[aria-current] { color: var(--crema); }
+.tema-papel .nav.is-scrolled .nav-cta.btn { background: #f3eee4; color: #000; }
 .tema-papel .nav.is-scrolled .nav-toggle span { background: var(--crema); }
-@media (hover: hover) { .tema-papel .nav.is-scrolled .nav-cta.btn:hover { background-color: rgb(255 182 83 / .25); color: var(--crema); } }
+@media (hover: hover) {
+  .tema-papel .nav.is-scrolled .nav-links a:not(.btn):hover { color: var(--crema); }
+  .tema-papel .nav.is-scrolled .nav-cta.btn:hover { background: #fff; color: #000; }
+}
 
-/* Sobre una sección negra, el recuadro se aclara */
-.tema-papel .nav.is-scrolled.sobre-negro .nav-inner { background: var(--papel); box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+/* Sobre una sección negra, la barra se aclara */
+.tema-papel .nav.is-scrolled.sobre-negro .nav-inner { background: linear-gradient(180deg, #fbf7f0, #f1eadd); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08), 0 12px 32px rgb(0 0 0 / .45); }
 .tema-papel .nav.is-scrolled.sobre-negro .logo-claro { display: none; }
 .tema-papel .nav.is-scrolled.sobre-negro .logo-tinta { display: block; }
-.tema-papel .nav.is-scrolled.sobre-negro .nav-links a:not(.btn),
-.tema-papel .nav.is-scrolled.sobre-negro .nav-cta.btn { color: var(--negro); }
+.tema-papel .nav.is-scrolled.sobre-negro .nav-links a:not(.btn) { color: rgb(0 0 0 / .65); }
+.tema-papel .nav.is-scrolled.sobre-negro .nav-links a:not(.btn)[aria-current] { color: #000; }
+.tema-papel .nav.is-scrolled.sobre-negro .nav-cta.btn { background: #000; color: var(--crema); }
 .tema-papel .nav.is-scrolled.sobre-negro .nav-toggle span { background: var(--negro); }
-@media (hover: hover) { .tema-papel .nav.is-scrolled.sobre-negro .nav-cta.btn:hover { background-color: var(--sombreado); color: var(--negro); } }
 
 @media (min-width: 960px) {
   .tema-papel { --nav-h: 76px; }
@@ -94,15 +100,16 @@ html.tema-papel,
   /* Logo a la izquierda, enlaces al medio de la página y Contacto a la derecha */
   .tema-papel .nav-inner { display: grid; grid-template-columns: 1fr auto auto auto auto 1fr; column-gap: 40px; }
   .tema-papel .nav-links { display: contents; }
-  .tema-papel .nav-links a:not(.btn) { padding: 10px 0; font-size: .8125rem; letter-spacing: .08em; }
+  .tema-papel .nav-links a:not(.btn) { padding: 10px 0; font-size: .9375rem; letter-spacing: 0; text-transform: none; }
+  .tema-papel .nav-links a:not(.btn)::after { content: none; }
   .tema-papel .nav-cta.btn { justify-self: end; }
-  .tema-papel .nav.is-scrolled .nav-inner { max-width: min(1080px, calc(100% - 2 * var(--margen))); }
+  .tema-papel .nav.is-scrolled .nav-inner { max-width: min(1240px, calc(100% - 2 * var(--margen))); }
 }
 @media (max-width: 959.98px) {
   .tema-papel .nav-links { border-color: var(--linea-papel); background: #fffaf2; box-shadow: 0 24px 60px rgb(0 0 0 / .14); }
   .tema-papel .nav-links a:not(.btn) { color: var(--negro) !important; }
   .tema-papel .nav-links a:not(.btn):active { background: var(--sombreado); }
-  .tema-papel .nav-links .nav-cta.btn { color: var(--negro) !important; }
+  .tema-papel .nav-links .nav-cta.btn { justify-content: center; margin-top: 10px; background: #000 !important; color: var(--crema) !important; }
   .tema-papel .nav.is-scrolled .nav-inner { width: auto; max-width: none; margin-inline: 10px; padding-inline: 16px 10px; }
 }
 
@@ -158,33 +165,42 @@ html.tema-papel,
 }
 
 
-/* ---------- 4. Botones: texto que se sombrea ---------- */
+/* ---------- 4. Botones: píldoras con flecha ----------
+   Sobre papel, la principal es negra con letra crema y la secundaria lleva borde.
+   Sobre negro o azul, la principal es crema con letra negra. */
 
-.tema-papel :is(.btn, .link, .nav-cta.btn) {
-  min-height: 48px;
-  margin-inline: -16px;
-  padding: 0 16px;
+.tema-papel :is(.btn, .link) {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 26px;
   border: 0;
-  border-radius: 10px;
-  background: transparent;
+  border-radius: 999px;
+  background: #000;
   background-image: none;
   box-shadow: none;
-  color: var(--negro);
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  transition: background-color 200ms ease, color 200ms ease;
+  color: var(--crema);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-transform: none;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 120ms ease;
 }
 .tema-papel :is(.btn, .link)::before { content: none; }
-.tema-papel :is(.btn, .link, .nav-cta) .icon-arrow { display: none; }
+.tema-papel :is(.btn, .link)::after { content: "→"; display: inline-block; transition: transform 200ms var(--ease-out); }
+.tema-papel :is(.btn, .link) .icon-arrow { display: none; }
 .tema-papel .link span { background: none; }
-.tema-papel .nav-cta.btn { margin-inline: 0; }
-.tema-papel :is(.btn, .link):focus-visible { outline: 2px solid var(--terracota); outline-offset: 2px; }
-.tema-papel :is(.btn, .link):active { background-color: var(--sombreado); }
+.tema-papel :is(.btn-line, .link) { background: transparent; color: var(--negro); box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .8); }
+.tema-papel :is(.btn, .link):active { transform: scale(.97); }
+.tema-papel :is(.btn, .link):focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; }
 @media (hover: hover) {
-  .tema-papel :is(.btn, .link):hover { background-color: var(--sombreado); color: var(--negro); }
+  .tema-papel :is(.btn, .link):hover::after { transform: translateX(3px); }
+  .tema-papel .btn:not(.btn-line):hover { background: #262626; color: var(--crema); }
+  .tema-papel :is(.btn-line, .link):hover { background: #000; color: var(--crema); }
 }
-.tema-papel .hero-actions { gap: 8px 36px; }
+.tema-papel .hero-actions { gap: 12px; }
 .tema-papel .hero-actions .btn:first-child,
 .tema-papel .hero-actions .btn:last-child { min-width: 0; }
 
@@ -220,8 +236,8 @@ html.tema-papel,
 .tema-papel .circuit .panel :is(dd, output, .product-name) { color: var(--crema); }
 .tema-papel .circuit .notice { background: var(--azul-noche-2); color: var(--crema); }
 .tema-papel .circuit .wire { opacity: .5; }
-.tema-papel .circuit .panel .btn { margin-inline: 0; background: var(--naranja); color: var(--negro); }
-@media (hover: hover) { .tema-papel .circuit .panel .btn:hover { background: var(--ambar); } }
+.tema-papel .circuit .panel .btn { justify-content: center; background: #f3eee4; color: var(--negro); }
+@media (hover: hover) { .tema-papel .circuit .panel .btn:hover { background: #fff; color: var(--negro); } }
 .tema-papel .text-btn { color: var(--negro); }
 
 
@@ -249,9 +265,12 @@ html.tema-papel,
 .closing-papel .closing-copy h2 .punto { color: var(--naranja); }
 .closing-papel .closing-copy p { max-width: 36ch; margin-top: 24px; color: rgb(255 241 220 / .78); }
 .closing-papel .hero-actions { margin-top: 36px; justify-content: flex-start; }
-.tema-papel .closing-papel .btn { color: var(--crema); }
-.tema-papel .closing-papel .btn:active { background-color: rgb(255 182 83 / .22); }
-@media (hover: hover) { .tema-papel .closing-papel .btn:hover { background-color: rgb(255 182 83 / .22); color: var(--crema); } }
+.tema-papel .closing-papel .btn { background: #f3eee4; color: #000; }
+.tema-papel .closing-papel .btn-line { background: transparent; color: var(--crema); box-shadow: inset 0 0 0 1.5px rgb(255 241 220 / .55); }
+@media (hover: hover) {
+  .tema-papel .closing-papel .btn:not(.btn-line):hover { background: #fff; color: #000; }
+  .tema-papel .closing-papel .btn-line:hover { background: #f3eee4; color: #000; }
+}
 
 
 /* ---------- 9. Pie ---------- */
