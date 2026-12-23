@@ -386,12 +386,14 @@ html { scrollbar-color: #4a4552 var(--honda); }
 }
 .footer-links a:hover,
 .footer-links a:focus-visible { color: var(--marfil); }
+.footer-contacto a { text-transform: none; letter-spacing: .02em; }
+.footer-contacto .footer-wa { color: var(--naranja); letter-spacing: .02em; text-transform: none; }
 .footer-bottom { color: rgb(255 229 183 / .5); }
 .footer-bottom::before { background: var(--hilo); }
 
 @media (min-width: 960px) {
   .footer { padding-top: max(96px, calc(130 * var(--u))); }
-  .footer-inner { grid-template-columns: 2.4fr 1fr 1fr; gap: calc(64 * var(--u)); }
+  .footer-inner { grid-template-columns: 2.2fr .9fr 1.2fr; gap: calc(64 * var(--u)); }
   .footer-brand img { width: max(220px, calc(320 * var(--u))); }
   .footer-brand p { margin-top: calc(40 * var(--u)); font-size: clamp(2.5rem, 3.6vw, 4.2rem); }
   .footer-bottom { margin-top: calc(96 * var(--u)); }

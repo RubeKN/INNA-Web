@@ -33,11 +33,11 @@ y abrí la dirección que muestra la terminal (http://localhost:3000, u otra si 
 
 ## Cambios frecuentes
 
-- **Número de WhatsApp y mensajes:** `public/js/data/contacto.js`. Todos los botones y el formulario los toman de ahí.
+- **Email, teléfonos, WhatsApp, Instagram y mensajes:** `public/js/data/contacto.js`. Todos los botones, el pie y el formulario los toman de ahí.
 - **Integrantes y fotos:** `public/js/data/equipo.js`.
 - **Colores, tipografía y medidas:** `:root`, al principio de `public/css/styles.css`. Las reglas para usarlos están en `DESIGN.md`.
 - **Encabezado y pie:** se repiten en los 6 HTML. Si cambiás uno, cambiá todos.
-- **Después de tocar CSS o JS:** subí el número de `?v=18` en todos los HTML, así nadie queda viendo la versión vieja.
+- **Después de tocar CSS o JS:** subí el número de `?v=` en todos los HTML, así nadie queda viendo la versión vieja.
 
 ## Formulario de contacto
 

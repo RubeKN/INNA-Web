@@ -17,12 +17,29 @@
   <meta property="og:image:alt" content="Hablemos de tu proyecto. Contacto de INNA">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/img/favicon.png?v=25" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=25" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=25">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "INNA",
+    "url": "https://nyn-web.vercel.app/",
+    "email": "INNA.tandil@gmail.com",
+    "telephone": ["+5492494371168", "+5492267634181"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tandil",
+      "addressRegion": "Buenos Aires",
+      "addressCountry": "AR"
+    },
+    "sameAs": ["https://instagram.com/estudio.inna"]
+  }
+  </script>
+  <link rel="icon" href="/img/favicon.png?v=26" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=26" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=26">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=25">
-  <link rel="stylesheet" href="/css/estudio.css?v=25">
+  <link rel="stylesheet" href="/css/styles.css?v=26">
+  <link rel="stylesheet" href="/css/estudio.css?v=26">
   <script>
     document.documentElement.classList.add("js");
     /* Si el fundido entre páginas se corta, por ejemplo al girar el celular, la página se muestra igual y sin errores */
@@ -36,14 +53,14 @@
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=25" width="132" height="42" alt=""></a>
+      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=26" width="132" height="42" alt=""></a>
       <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
         <a href="/">Inicio</a>
         <a href="/servicios">Servicios</a>
         <a href="/quienes-somos">Quiénes somos</a>
         <a href="/como-trabajamos">Cómo trabajamos</a>
-        <a class="btn btn-amber nav-cta" href="/contacto" aria-current="page">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=25#flecha"/></svg></a>
+        <a class="btn btn-amber nav-cta" href="/contacto" aria-current="page">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=26#flecha"/></svg></a>
       </nav>
     </div>
   </header>
@@ -60,19 +77,42 @@
             <h1>Hablemos<br> de tu proyecto<span class="punto">.</span></h1>
             <p class="lead">Contanos qué necesitás.<br> Busquemos una solución juntos.</p>
             <div class="direct">
-              <p class="direct-title"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=25#whatsapp"/></svg> O escribinos directo por WhatsApp</p>
+              <p class="direct-title"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=26#whatsapp"/></svg> O escribinos directo por WhatsApp</p>
               <ul>
                 <li><a class="pill" href="/contacto" data-wa="demo">Quiero ver una demo</a></li>
                 <li><a class="pill" href="/contacto" data-wa="problema">Tengo un problema en mi negocio</a></li>
                 <li><a class="pill" href="/contacto" data-wa="consulta">Consulta general</a></li>
               </ul>
             </div>
+            <dl class="contact-datos">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:INNA.tandil@gmail.com" data-email data-email-visible>INNA.tandil@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>Teléfono / WhatsApp</dt>
+                <dd>
+                  <span class="contact-linea">
+                    <a href="tel:+5492494371168" data-tel="0" data-tel-visible>+54 9 249 437-1168</a>
+                    <a class="contact-accion" href="https://wa.me/5492494371168" data-wa="general" data-wa-linea="0">WhatsApp</a>
+                  </span>
+                  <span class="contact-linea">
+                    <a href="tel:+5492267634181" data-tel="1" data-tel-visible>+54 9 2267 63-4181</a>
+                    <a class="contact-accion" href="https://wa.me/5492267634181" data-wa="general" data-wa-linea="1">WhatsApp</a>
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd><a href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram data-instagram-visible>@estudio.inna</a></dd>
+              </div>
+            </dl>
             <p class="eyebrow place">Tandil · Buenos Aires</p>
           </div>
 
           <form class="form" id="form-contacto" novalidate>
             <h2>Empecemos<span class="punto">.</span></h2>
-            <p class="form-topic" hidden><span></span><button type="button" aria-label="Quitar el tema de la consulta"><svg class="" aria-hidden="true"><use href="/img/iconos.svg?v=25#cerrar"/></svg></button></p>
+            <p class="form-topic" hidden><span></span><button type="button" aria-label="Quitar el tema de la consulta"><svg class="" aria-hidden="true"><use href="/img/iconos.svg?v=26#cerrar"/></svg></button></p>
             <div class="field">
               <label for="nombre">Nombre</label>
               <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" aria-describedby="e-nombre" required>
@@ -88,16 +128,23 @@
               <textarea id="proyecto" name="proyecto" rows="4" placeholder="Contanos sobre tu idea..." aria-describedby="e-proyecto" required></textarea>
               <p class="field-error" id="e-proyecto">Contanos en una línea qué necesitás.</p>
             </div>
-            <button type="submit" class="btn btn-amber btn-block">Enviar consulta <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=25#flecha"/></svg></button>
+            <fieldset class="form-wa">
+              <legend>¿A qué WhatsApp lo mandamos?</legend>
+              <div class="form-wa-opciones">
+                <label><input type="radio" name="wa" value="0" checked> <span data-wa-numero data-wa-linea="0">+54 9 249 437-1168</span></label>
+                <label><input type="radio" name="wa" value="1"> <span data-wa-numero data-wa-linea="1">+54 9 2267 63-4181</span></label>
+              </div>
+            </fieldset>
+            <button type="submit" class="btn btn-amber btn-block">Enviar consulta <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=26#flecha"/></svg></button>
             <p class="form-note">Al enviar se abre WhatsApp con tu mensaje listo para mandar.</p>
-            <noscript><p class="form-note">Para enviar la consulta activá JavaScript en tu navegador.</p></noscript>
-            <p class="form-status" role="status" hidden>Abrimos WhatsApp con tu mensaje. Si no se abrió, <a href="/contacto" target="_blank" rel="noopener">abrilo desde acá</a>.</p>
+            <noscript><p class="form-note">Para enviar la consulta activá JavaScript en tu navegador. También podés escribirnos a <a href="mailto:INNA.tandil@gmail.com">INNA.tandil@gmail.com</a>.</p></noscript>
+            <p class="form-status" role="status" hidden>Abrimos WhatsApp con tu mensaje. Si no se abrió, <a href="/contacto" target="_blank" rel="noopener noreferrer">abrilo desde acá</a>.</p>
           </form>
         </div>
       </div>
       <div class="container hero-foot">
         <span>Tandil, Argentina<b>&nbsp; /&nbsp; INNA</b></span>
-        <a href="#despues">Qué pasa después <svg class="icon icon-down" aria-hidden="true"><use href="/img/iconos.svg?v=25#abajo"/></svg></a>
+        <a href="#despues">Qué pasa después <svg class="icon icon-down" aria-hidden="true"><use href="/img/iconos.svg?v=26#abajo"/></svg></a>
       </div>
     </section>
 
@@ -134,7 +181,7 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=25" width="132" height="42" alt=""></a>
+          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=26" width="132" height="42" alt=""></a>
           <p>Desde las sierras<span class="punto">.</span><span class="tono"> Conectamos ideas y negocios.</span></p>
         </div>
         <nav class="footer-links" aria-label="Pie de página">
@@ -145,23 +192,32 @@
           <a href="/como-trabajamos">Cómo trabajamos</a>
           <a href="/contacto">Contacto</a>
         </nav>
-        <div class="footer-links">
-          <span class="footer-title">WhatsApp</span>
-          <a href="/contacto" data-wa="general" data-wa-numero>Escribinos</a>
+        <div class="footer-links footer-contacto">
+          <span class="footer-title">Contacto</span>
+          <a href="mailto:INNA.tandil@gmail.com" data-email data-email-visible>INNA.tandil@gmail.com</a>
+          <div class="footer-phone">
+            <a href="tel:+5492494371168" data-tel="0" data-tel-visible>+54 9 249 437-1168</a>
+            <a class="footer-wa" href="https://wa.me/5492494371168" data-wa="general" data-wa-linea="0">WhatsApp</a>
+          </div>
+          <div class="footer-phone">
+            <a href="tel:+5492267634181" data-tel="1" data-tel-visible>+54 9 2267 63-4181</a>
+            <a class="footer-wa" href="https://wa.me/5492267634181" data-wa="general" data-wa-linea="1">WhatsApp</a>
+          </div>
+          <a href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram data-instagram-visible>@estudio.inna</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
-        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=25#arriba"/></svg></a>
+        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=26#arriba"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=25#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=25#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=26#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=26#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=25" defer></script>
-  <script src="/js/data/equipo.js?v=25" defer></script>
-  <script src="/js/main.js?v=25" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/data/contacto.js?v=26" defer></script>
+  <script src="/js/data/equipo.js?v=26" defer></script>
+  <script src="/js/main.js?v=26" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
