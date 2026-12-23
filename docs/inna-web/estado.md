@@ -16,8 +16,9 @@ Pedido de Nahuel: probar en Inicio una portada como la de una referencia que man
 - Proporciones de la portada (pedido de Nahuel con una referencia): el título grande manda la primera pantalla, con los dos botones centrados debajo; el fuego cruza la mitad inferior; la bajada va chica al pie, a la izquierda.
 - Encabezado de Inicio (aprobado por Nahuel el 2026-12-23): sin línea, más chico, logo a la izquierda, enlaces al medio y Contacto a la derecha. Al bajar se vuelve una barra oscura redondeada con borde suave y la píldora clara de Contacto; sobre las secciones `.seccion-negra` (`js/papel.js`) se aclara, con un pasaje gradual. Los enlaces van en minúscula normal.
 - La compra de prueba es la primera sección negra: pasa de papel a negro con un degradado y vuelve al papel en la sección siguiente.
+- Movimiento revisado con la skill de Emil Kowalski (sección 10 de `css/papel.css`): entrada de la portada en secuencia una vez por visita (título, botones, fuego que se enciende, firma del pie), barra del encabezado que se asienta, apretón de .97 en botones, tarjetas que se levantan 3 px, hovers sólo con mouse y movimiento reducido respetado. Sin cambios de color ni tipografía.
 - En pantallas verticales las corrientes son más finas para no tapar el texto. Con `prefers-reduced-motion` se dibujan quietas.
-- Versión de estilos: `?v=32`. Probado en las cinco rutas y en 404, a 1440 y 390 de ancho, sin errores en la consola.
+- Versión de estilos: `?v=33`. Probado en las cinco rutas y en 404, a 1440 y 390 de ancho, sin errores en la consola.
 - Pie nuevo (pedido el mismo día, con otra referencia): marca con una frase corta y tres columnas, INNA, Servicios y Contacto (WhatsApp, número y formulario), más la línea legal y "Volver arriba". Es igual en los 6 HTML y sus estilos están en la sección 13 de `css/estudio.css`. Se sacó la frase grande "Desde las sierras. Conectamos ideas y negocios." del pie. No se agregaron mail ni redes porque INNA todavía no tiene datos para publicar.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)

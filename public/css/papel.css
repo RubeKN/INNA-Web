@@ -54,13 +54,13 @@ html.tema-papel,
 .tema-papel .logo img { width: 86px; }
 .tema-papel .logo .logo-claro { display: none; }
 .tema-papel .nav-inner {
-  transition: background-color 450ms ease, box-shadow 450ms ease, color 450ms ease, max-width 450ms var(--ease-out), padding 450ms var(--ease-out), height 450ms var(--ease-out), margin 450ms var(--ease-out);
+  transition: background-color 300ms ease, box-shadow 300ms ease, color 300ms ease, max-width 320ms var(--ease-out), padding 320ms var(--ease-out), height 320ms var(--ease-out), margin 320ms var(--ease-out);
   border-radius: 14px;
 }
-.tema-papel .nav-links a:not(.btn) { color: var(--negro); transition: color 450ms ease; }
+.tema-papel .nav-links a:not(.btn) { color: var(--negro); transition: color 200ms ease; }
 .tema-papel .nav-links a:not(.btn)[aria-current] { color: var(--negro); }
 .tema-papel .nav-links a:not(.btn)::after { background: var(--terracota); }
-.tema-papel .nav-toggle span { background: var(--negro); transition: background-color 450ms ease; }
+.tema-papel .nav-toggle span { background: var(--negro); transition: background-color 300ms ease, transform 200ms var(--ease-out); }
 .tema-papel .nav-cta.btn { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
 
 /* Al bajar: una barra oscura redondeada, con borde suave y la píldora clara de Contacto */
@@ -186,7 +186,7 @@ html.tema-papel,
   font-weight: 500;
   letter-spacing: -.01em;
   text-transform: none;
-  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 120ms ease;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out);
 }
 .tema-papel :is(.btn, .link)::before { content: none; }
 .tema-papel :is(.btn, .link)::after { content: "→"; display: inline-block; transition: transform 200ms var(--ease-out); }
@@ -195,7 +195,7 @@ html.tema-papel,
 .tema-papel :is(.btn-line, .link) { background: transparent; color: var(--negro); box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .8); }
 .tema-papel :is(.btn, .link):active { transform: scale(.97); }
 .tema-papel :is(.btn, .link):focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .tema-papel :is(.btn, .link):hover::after { transform: translateX(3px); }
   .tema-papel .btn:not(.btn-line):hover { background: #262626; color: var(--crema); }
   .tema-papel :is(.btn-line, .link):hover { background: #000; color: var(--crema); }
@@ -287,3 +287,47 @@ html.tema-papel,
 .tema-papel .footer-bottom::before { background: var(--linea-papel); }
 .tema-papel .footer-bottom a { margin: 0; padding: 0; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .tema-papel .to-top-btn { background: rgb(248 241 230 / .9); color: var(--negro); box-shadow: inset 0 0 0 1px var(--linea-papel); }
+
+
+/* ---------- 10. Movimiento (criterio de Emil Kowalski: sólo lo que explica o responde) ----------
+   - Lo que entra sale rápido de arriba y frena suave (ease-out fuerte); nada aparece de cero.
+   - Lo que se toca responde al instante: apretón de .97 en 160 ms.
+   - Los hover sólo con mouse de verdad, para que en el celular no queden pegados.
+   - La entrada de la portada pasa una sola vez por visita (clase .amanece). */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Portada: el título se lee desde el primer cuadro, los botones llegan apenas después,
+     el fuego se enciende de a poco y la firma del pie cierra la secuencia */
+  .amanece .hero-papel .corrientes { animation: encender-fuego 1400ms var(--ease-out) 120ms backwards; }
+  .amanece .hero-papel .hero-actions { animation: entrar 600ms var(--ease-out) 180ms backwards; }
+  .amanece .hero-papel .hero-pie > * { animation: entrar 600ms var(--ease-out) 340ms backwards; }
+  @keyframes encender-fuego { from { opacity: 0; transform: scale(.97); } }
+
+  /* La barra del encabezado aparece con un leve desplazamiento, no de golpe */
+  .tema-papel .nav.is-scrolled .nav-inner { animation: asentar 320ms var(--ease-out); }
+  @keyframes asentar { from { transform: translateY(-6px); } }
+}
+
+/* Tarjetas de servicios: se levantan apenas y la flecha marca hacia dónde lleva */
+.tema-papel .card { transition: transform 200ms var(--ease-out), border-color 200ms ease, background-color 200ms ease; }
+.tema-papel .card-arrow { transition: transform 200ms var(--ease-out); }
+.tema-papel .card:active { transform: scale(.985); }
+@media (hover: hover) and (pointer: fine) {
+  .tema-papel .card:hover { transform: translateY(-3px); }
+  .tema-papel .card:hover .card-arrow { transform: translate(2px, -2px); }
+}
+
+/* Enlaces del pie y del menú: el color cambia rápido, sin movimiento */
+.tema-papel .footer-links a { transition: color 150ms ease; }
+
+/* Botones dentro de los paneles (Comprar, más y menos): el mismo apretón */
+.tema-papel .circuit :is(button, .btn) { transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+.tema-papel .circuit :is(button, .btn):active { transform: scale(.97); }
+
+/* Con movimiento reducido: los cambios de color quedan, los desplazamientos no */
+@media (prefers-reduced-motion: reduce) {
+  .tema-papel .card:hover,
+  .tema-papel .card:active,
+  .tema-papel :is(.btn, .link):active { transform: none; }
+  .tema-papel :is(.btn, .link):hover::after { transform: none; }
+}
