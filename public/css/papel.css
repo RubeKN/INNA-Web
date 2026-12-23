@@ -43,18 +43,85 @@ html.tema-papel,
 .tema-papel .prose strong { color: var(--negro); }
 
 
-/* ---------- 2. Encabezado ---------- */
+/* ---------- 2. Encabezado compacto y flotante ----------
+   Arriba de todo: sin línea ni placa, logo chico, enlaces al medio y Contacto al costado.
+   Al bajar: un recuadro con sombra. Sobre papel es negro; sobre una sección negra se vuelve claro. */
 
-.tema-papel .nav::before { background: var(--papel); box-shadow: 0 1px 0 var(--linea-papel); }
-.tema-papel .nav-inner::after { background: var(--linea-papel); }
-.tema-papel .nav-links a:not(.btn) { color: var(--negro); }
+.tema-papel { --nav-h: 68px; }
+.tema-papel .nav { transform: none !important; }
+.tema-papel .nav::before { content: none; }
+.tema-papel .nav-inner::after { content: none; }
+.tema-papel .logo img { width: 86px; }
+.tema-papel .logo .logo-claro { display: none; }
+.tema-papel .nav-inner {
+  transition: background-color 450ms ease, box-shadow 450ms ease, color 450ms ease, max-width 450ms var(--ease-out), padding 450ms var(--ease-out), height 450ms var(--ease-out), margin 450ms var(--ease-out);
+  border-radius: 14px;
+}
+.tema-papel .nav-links a:not(.btn) { color: var(--negro); transition: color 450ms ease; }
 .tema-papel .nav-links a:not(.btn)[aria-current] { color: var(--negro); }
 .tema-papel .nav-links a:not(.btn)::after { background: var(--terracota); }
-.tema-papel .nav-toggle span { background: var(--negro); }
+.tema-papel .nav-toggle span { background: var(--negro); transition: background-color 450ms ease; }
+.tema-papel .nav-cta.btn { min-height: 40px; padding-inline: 12px; margin-right: -12px; font-size: .8125rem; transition: background-color 200ms ease, color 450ms ease; }
+
+/* Recuadro al bajar */
+.tema-papel .nav.is-scrolled .nav-inner {
+  height: 56px;
+  margin-top: 8px;
+  padding-inline: 22px;
+  background: #000;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .22);
+}
+.tema-papel .nav.is-scrolled .logo-tinta { display: none; }
+.tema-papel .nav.is-scrolled .logo-claro { display: block; }
+.tema-papel .nav.is-scrolled .nav-links a:not(.btn),
+.tema-papel .nav.is-scrolled .nav-cta.btn { color: var(--crema); }
+.tema-papel .nav.is-scrolled .nav-toggle span { background: var(--crema); }
+@media (hover: hover) { .tema-papel .nav.is-scrolled .nav-cta.btn:hover { background-color: rgb(255 182 83 / .25); color: var(--crema); } }
+
+/* Sobre una sección negra, el recuadro se aclara */
+.tema-papel .nav.is-scrolled.sobre-negro .nav-inner { background: var(--papel); box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+.tema-papel .nav.is-scrolled.sobre-negro .logo-claro { display: none; }
+.tema-papel .nav.is-scrolled.sobre-negro .logo-tinta { display: block; }
+.tema-papel .nav.is-scrolled.sobre-negro .nav-links a:not(.btn),
+.tema-papel .nav.is-scrolled.sobre-negro .nav-cta.btn { color: var(--negro); }
+.tema-papel .nav.is-scrolled.sobre-negro .nav-toggle span { background: var(--negro); }
+@media (hover: hover) { .tema-papel .nav.is-scrolled.sobre-negro .nav-cta.btn:hover { background-color: var(--sombreado); color: var(--negro); } }
+
+@media (min-width: 960px) {
+  .tema-papel { --nav-h: 76px; }
+  .tema-papel .nav-inner { padding-top: 0; }
+  .tema-papel .logo img { width: 92px; }
+  /* Logo a la izquierda, enlaces al medio de la página y Contacto a la derecha */
+  .tema-papel .nav-inner { display: grid; grid-template-columns: 1fr auto auto auto auto 1fr; column-gap: 40px; }
+  .tema-papel .nav-links { display: contents; }
+  .tema-papel .nav-links a:not(.btn) { padding: 10px 0; font-size: .8125rem; letter-spacing: .08em; }
+  .tema-papel .nav-cta.btn { justify-self: end; }
+  .tema-papel .nav.is-scrolled .nav-inner { max-width: min(1080px, calc(100% - 2 * var(--margen))); }
+}
 @media (max-width: 959.98px) {
   .tema-papel .nav-links { border-color: var(--linea-papel); background: #fffaf2; box-shadow: 0 24px 60px rgb(0 0 0 / .14); }
+  .tema-papel .nav-links a:not(.btn) { color: var(--negro) !important; }
   .tema-papel .nav-links a:not(.btn):active { background: var(--sombreado); }
+  .tema-papel .nav-links .nav-cta.btn { color: var(--negro) !important; }
+  .tema-papel .nav.is-scrolled .nav-inner { width: auto; max-width: none; margin-inline: 10px; padding-inline: 16px 10px; }
 }
+
+
+/* ---------- Sección negra: la compra de prueba pasa de papel a negro ---------- */
+
+.tema-papel .seccion-negra {
+  background: linear-gradient(var(--papel), #000 clamp(140px, 18vw, 260px));
+  border-top: 0 !important;
+  padding-top: clamp(180px, 22vw, 300px);
+}
+.tema-papel .seccion-negra + .section { border-top: 0; }
+.tema-papel .seccion-negra :is(.h2) { color: var(--crema); }
+.tema-papel .seccion-negra .tono { color: rgb(255 241 220 / .45); }
+.tema-papel .seccion-negra .punto { color: var(--naranja); }
+.tema-papel .seccion-negra .section-head p { color: rgb(255 241 220 / .7); }
+.tema-papel .seccion-negra .circuit .panel { border-color: #1f2a40; }
+.tema-papel .seccion-negra .text-btn { color: var(--crema); }
+.tema-papel .seccion-negra + .section { background: linear-gradient(#000, var(--papel) clamp(140px, 18vw, 260px)); padding-top: clamp(180px, 22vw, 300px); }
 
 
 /* ---------- 3. Portada ---------- */
