@@ -338,7 +338,7 @@
         (servicio ? "Necesito: " + servicio + ".\n\n" : "\n") +
         campos.get("proyecto").trim();
 
-      const elegido = formulario.elements.wa ? Number(formulario.elements.wa.value) : 0;
+      const elegido = formulario.elements.wa ? Number(formulario.elements.wa.value) : 1;
       const enlace = enlaceWhatsApp(texto, elegido);
       window.open(enlace, "_blank", "noopener");
       $("a", estado).href = enlace;

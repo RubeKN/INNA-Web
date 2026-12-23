@@ -10,7 +10,8 @@ window.INNA.contacto = {
     url: "https://instagram.com/estudio.inna"
   },
 
-  /* El primero es el WhatsApp principal: lo usan el formulario, el botón flotante y los CTA. */
+  /* El primero es el WhatsApp de los CTA y del botón flotante.
+     El formulario arranca en el segundo (+54 9 2267 63-4181) y deja elegir el otro. */
   telefonos: [
     {
       whatsapp: "5492494371168",

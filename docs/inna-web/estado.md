@@ -11,7 +11,7 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
 - 5 páginas (`/`, `/servicios`, `/quienes-somos`, `/como-trabajamos`, `/contacto`) más `404.html`, según la maqueta de Figma en escritorio y con versión propia de celular.
 - Estética: degradados térmicos sobre granito, naranja como color principal, Space Grotesk servida desde el repo y logo ámbar. Cada sección tiene un fondo térmico de `public/img/fondos/` y hay una sola sección clara (arena). Todo explicado en `DESIGN.md`.
-- Contacto oficial, definido solo en `public/js/data/contacto.js`: email `INNA.tandil@gmail.com`, WhatsApp/teléfono `+54 9 249 437-1168` y `+54 9 2267 63-4181`, Instagram `@estudio.inna`. El formulario de contacto abre WhatsApp con el mensaje armado y deja elegir a cuál de los dos números.
+- Contacto oficial, definido solo en `public/js/data/contacto.js`: email `INNA.tandil@gmail.com`, WhatsApp/teléfono `+54 9 249 437-1168` y `+54 9 2267 63-4181`, Instagram `@estudio.inna`. El formulario de contacto abre WhatsApp con el mensaje armado; por defecto manda a `+54 9 2267 63-4181` y deja elegir `+54 9 249 437-1168`.
 - Peso medido en la primera visita (antes de los fondos nuevos): Inicio 167 KB, Servicios 100 KB, Contacto 54 KB. Los fondos nuevos pesan entre 18 y 77 KB cada uno y se cargan al bajar, salvo el de la portada.
 - Ramas: `rediseno-inna` es la principal del rediseño y `rediseno-pruebas` es donde se desarrolla y se prueba. `main` es lo publicado. `respaldo-landing-anterior` guarda la landing vieja; `benja` y `claude/great-davinci-6x4ap0` son idénticas a ese respaldo. `estilo-dev` y `steampunk` son pruebas de estilo no mergeadas. `Nahue`, `NahueNicoo`, `nicorm` y `santukaPGR` son versiones viejas con servidor Go.
 
@@ -128,9 +128,11 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Sesión 7 (2026-12-23):** Nahuel pidió aplicar los datos de contacto oficiales. Quedaron visibles en `/contacto` y en el pie de las 6 páginas: `INNA.tandil@gmail.com`, los dos teléfonos con enlace para llamar y para WhatsApp, e Instagram `@estudio.inna`. El primer número de WhatsApp pasó a incluir el 9 (`5492494371168`). El formulario deja elegir a cuál de los dos WhatsApp mandar. Se sumó JSON-LD de `ProfessionalService` en todas las páginas. `?v=` a 26.
   - *Motivo:* un solo archivo de datos (`contacto.js`) sigue siendo la fuente; el HTML trae los enlaces reales para que se vean sin JavaScript y el JS los reescribe desde ahí.
   - *Comprobado:* Chrome headless a 1440 y 390 en `/contacto` y en el pie de Inicio y Servicios: email, los dos teléfonos, WhatsApp e Instagram visibles, sin desborde ni errores de consola. El formulario abre WhatsApp al número elegido y deja el enlace a la vista. Las cinco rutas y la de error cargan.
+- **Sesión 7b (2026-12-23):** Antes de mergear, Nahuel pidió que el formulario mande por defecto a `+54 9 2267 63-4181`. Esa opción queda marcada y primera; `+54 9 249 437-1168` sigue disponible. Los CTA y el botón flotante siguen en el 249. `?v=` a 27.
+  - *Comprobado:* Chrome headless en `/contacto`: el envío por defecto abre `wa.me/5492267634181`; al elegir el otro número abre `wa.me/5492494371168`. El enlace de respaldo coincide. Sin errores de consola.
 - **Para la próxima sesión:**
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
-  - Al tocar CSS o JS, subir `?v=26` en todos los HTML con buscar y reemplazar.
+  - Al tocar CSS o JS, subir `?v=27` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
   - Las imágenes térmicas, los fondos de `img/fondos/`, los retratos y las vistas previas se generaron con scripts que no están en el repo. Para cambiar un fondo, reemplazar la imagen con otro nombre (caché de 30 días). Si cambia el título de una portada, hay que rehacer su imagen en `public/img/og/`.
 - **Próximo paso:** Probar en un iPhone y un Android reales, y definir el dominio propio.
