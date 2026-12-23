@@ -427,94 +427,76 @@ html { scrollbar-color: #4a4552 var(--honda); }
 }
 
 
-/* ---------- 12. Portada de Inicio en recuadro ---------- */
+/* ---------- 12. Portada de Inicio: título sobre una malla ---------- */
 
-/* Arriba, el encabezado sobre negro. Abajo, un recuadro azul noche de color liso
-   con el título a la izquierda y la corriente de puntos a la derecha.
-   El naranja queda como color de acento: el botón principal va lleno. */
+/* Título enorme y centrado, con el anillo del isotipo hecho de alambre cruzándolo.
+   Abajo, una malla en perspectiva que se levanta bajo las letras, y unas líneas
+   finas de estructura en el fondo. Todo sobre el negro de la página. */
 
-:root { --azul-noche: #121a2b; }
-
-.hero-recuadro {
-  min-height: 0;
-  padding: var(--nav-h) 10px 10px;
-  overflow: visible;
-}
-.recuadro {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - var(--nav-h) - 10px);
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--azul-noche);
-  box-shadow: inset 0 0 0 1px rgb(255 229 183 / .06);
-}
-.recuadro-arte {
+.hero-impacto { min-height: max(100svh, 46rem); }
+.impacto-fondo { position: absolute; z-index: -1; inset: 0; pointer-events: none; overflow: hidden; }
+.impacto-lineas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.impacto-malla {
   position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
+  left: 50%;
+  top: 34%;
+  width: max(900px, 118%);
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 45%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 60% at 50% 45%, #000 40%, transparent 100%);
+}
+
+.hero-impacto .hero-inner { padding-block: 110px 40px; }
+.hero-impacto h1 { position: relative; isolation: isolate; margin-top: 0; }
+.impacto-titulo { position: relative; z-index: 1; }
+.impacto-anillo {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: 2.2em;
+  height: 2.2em;
+  transform: translate(-46%, -50%) rotate(-62deg);
   pointer-events: none;
 }
-.recuadro-arte img { display: block; width: 100%; height: auto; }
+.hero-impacto .punto { color: var(--naranja); text-shadow: none; }
+.hero-impacto .lead { max-width: 46ch; margin-top: 36px; font-size: 1.0625rem; line-height: 1.5; }
+.hero-impacto .hero-actions { margin-top: 36px; }
 
-.hero-recuadro .hero-inner {
-  align-items: flex-start;
-  justify-content: flex-start;
-  text-align: left;
-  padding-block: 44px 300px;
+.impacto-pie {
+  display: grid;
+  gap: 18px;
+  padding-block: 8px 40px;
+  color: rgb(255 229 183 / .66);
 }
-.hero-recuadro h1 { font-size: clamp(3rem, 13vw, 4.5rem); }
-.hero-recuadro .lead { max-width: 30ch; margin-top: 22px; }
-.hero-recuadro .hero-actions { justify-content: flex-start; gap: 12px; margin-top: 32px; }
-.hero-recuadro .hero-foot { display: none; }
-.hero-recuadro .punto { text-shadow: none; }     /* sobre color liso, el punto no necesita halo */
-
-/* Botones llenos, como botones: el naranja es el acento de la página */
-.hero-recuadro .btn {
-  min-height: 54px;
-  padding: 0 22px;
-  border-radius: 12px;
-  background-image: none;
-  font-size: 1.0625rem;
-  letter-spacing: 0;
-  text-transform: none;
-  transition: background-color var(--rapido, 160ms) ease, transform var(--rapido, 160ms) ease;
-}
-.hero-recuadro .btn-amber { background-color: var(--naranja); color: var(--tinta); }
-.hero-recuadro .btn-line { background-color: var(--papel); color: var(--tinta); }
-.hero-recuadro .btn:active { transform: scale(.97); }
-@media (hover: hover) {
-  .hero-recuadro .btn-amber:hover { background-color: var(--ambar); }
-  .hero-recuadro .btn-line:hover { background-color: #fff; }
-}
-.hero-recuadro .btn:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+.impacto-pie p { max-width: 24ch; }
+.impacto-pie .punto { margin-right: .3em; }
+.impacto-pie ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.impacto-pie a { display: inline-flex; align-items: center; min-height: 44px; color: var(--marfil); font-weight: 500; text-decoration: none; transition: color 160ms ease; }
+.impacto-pie a:hover { color: var(--naranja); }
 
 @media (min-width: 960px) {
-  .hero-recuadro { padding: var(--nav-h) calc(18 * var(--u)) calc(18 * var(--u)); }
-  .recuadro {
-    min-height: calc(100svh - var(--nav-h) - calc(18 * var(--u)));
-    border-radius: calc(40 * var(--u));
+  .impacto-malla { top: 36%; width: 92%; }
+  .hero-impacto .hero-inner { padding-block: calc(150 * var(--u)) calc(40 * var(--u)); }
+  .hero-impacto h1 { font-size: clamp(5.5rem, 9.4vw, 10.25rem); line-height: .98; }
+  .hero-impacto .lead { max-width: 52ch; margin-top: calc(56 * var(--u)); font-size: max(1.125rem, calc(21 * var(--u))); }
+  .hero-impacto .hero-actions { margin-top: calc(48 * var(--u)); }
+  .impacto-pie {
+    grid-template-columns: 1fr 3fr;
+    align-items: center;
+    padding-block: calc(20 * var(--u)) calc(56 * var(--u));
   }
-  .recuadro-arte { inset: auto 0 0 auto; width: 76%; }
-  .hero-recuadro .hero-inner { justify-content: center; padding-block: calc(70 * var(--u)) calc(110 * var(--u)); }
-  .hero-recuadro h1 {
-    margin: calc(20 * var(--u)) 0 0 calc(-4 * var(--u));
-    font-size: clamp(5rem, 7.6vw, 8.75rem);
-    line-height: .94;
-  }
-  .hero-recuadro .lead { max-width: 26ch; margin-top: calc(30 * var(--u)); font-size: max(1.25rem, calc(26 * var(--u))); }
-  .hero-recuadro .hero-actions { gap: calc(14 * var(--u)); margin-top: calc(42 * var(--u)); }
-  .hero-recuadro .btn { min-height: max(52px, calc(62 * var(--u))); padding: 0 calc(26 * var(--u)); border-radius: calc(14 * var(--u)); font-size: max(1.0625rem, calc(19 * var(--u))); }
-  .hero-recuadro .hero-actions .btn:first-child,
-  .hero-recuadro .hero-actions .btn:last-child { min-width: 0; }
+  .impacto-pie ul { justify-content: space-between; }
+  .impacto-pie a { font-size: max(1.0625rem, calc(20 * var(--u))); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .amanece .recuadro-arte img { animation: entrar-arte 1400ms var(--ease-out) backwards; }
+  .impacto-anillo { animation: flotar-anillo 6s var(--ease-in-out) infinite alternate; }
+  .amanece .impacto-malla { animation: subir-malla 1600ms var(--ease-out) backwards; }
 }
-@keyframes entrar-arte { from { opacity: 0; transform: translate(4%, 4%); } }
+@keyframes flotar-anillo { to { transform: translate(-46%, -53%) rotate(-66deg); } }
+@keyframes subir-malla { from { opacity: 0; transform: translate(-50%, 8%); } }
 
 
 /* ---------- 13. Pie en columnas ---------- */

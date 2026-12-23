@@ -9,10 +9,11 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 
 ## Rama `hero-recuadro` (2026-12-23, sin subir)
 Pedido de Nahuel: probar en Inicio una portada como la de una referencia que mandó, sobre la base de `main`.
-- El encabezado queda sobre negro y la portada pasa a un recuadro azul noche (`--azul-noche: #121a2b`) de color liso, con bordes redondeados.
-- Título, bajada y botones a la izquierda. A la derecha va `img/fondos/punteado.webp` (y `punteado-movil.webp`), una corriente de puntos dibujada con la paleta térmica en colores lisos.
-- El naranja es el acento: el botón principal va lleno en naranja y el segundo en papel.
-- Todo está en la sección 12 de `css/estudio.css`, aplicado solo a `.hero-recuadro`. Las otras páginas no cambian. Versión de estilos: `?v=26`.
+- La portada en recuadro azul noche quedó descartada el mismo día (está en el historial de la rama, commit `ce63323`). La reemplazó una portada pedida a partir de otra referencia:
+- Título enorme y centrado sobre el negro de la página, cruzado por el anillo del isotipo hecho de alambre (`img/anillo.svg`).
+- Debajo, una malla en perspectiva que se levanta bajo las letras (`img/malla.svg`) y líneas finas de estructura (`img/lineas.svg`), generadas con un script y en la paleta.
+- Bajada larga, un solo llamado ("Conocé los servicios") y una fila con los tres servicios y "Hablemos". La referencia ahí tenía logos de clientes; no se ponen hasta tener clientes reales.
+- Estilos en la sección 12 de `css/estudio.css`, aplicados solo a `.hero-impacto`. Versión de estilos: `?v=27`.
 - Probado en las cinco rutas, a 1440 y 390 de ancho, sin errores en la consola.
 - Pie nuevo (pedido el mismo día, con otra referencia): marca con una frase corta y tres columnas, INNA, Servicios y Contacto (WhatsApp, número y formulario), más la línea legal y "Volver arriba". Es igual en los 6 HTML y sus estilos están en la sección 13 de `css/estudio.css`. Se sacó la frase grande "Desde las sierras. Conectamos ideas y negocios." del pie. No se agregaron mail ni redes porque INNA todavía no tiene datos para publicar.
 
