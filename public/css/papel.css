@@ -1,5 +1,6 @@
 /* ==========================================================================
    INNA · tema "Papel" (por ahora solo en Inicio: <html class="tema-papel">)
+   Desde el 2026-12-24 el fondo es negro: la sección 11, al final, invierte fondo y tinta.
 
    Capa que va después de estudio.css. La información va en negro sobre papel;
    el azul noche queda como parte gráfica (tarjeta destacada y paneles de la
@@ -341,3 +342,73 @@ html.tema-papel,
   .tema-papel :is(.btn, .link):active { transform: none; }
   .tema-papel :is(.btn, .link):hover::after { transform: none; }
 }
+
+
+/* ---------- 11. Fondo negro (pedido de Nahuel, 2026-12-24) ----------
+   Todo el diseño de arriba se mantiene; acá sólo se invierten fondo y tinta.
+   --negro pasa a ser la tinta (crema) para que las reglas de arriba que lo usan como color de
+   texto o de línea sigan funcionando. Los fondos se fijan en negro puro. */
+
+.tema-papel {
+  color-scheme: dark;
+  --negro: #f3eee4;
+  --texto-suave: rgb(243 238 228 / .7);
+  --texto-tenue: rgb(243 238 228 / .46);
+  --linea-papel: rgb(243 238 228 / .13);
+  scrollbar-color: #3b3733 #000;
+}
+html.tema-papel,
+.tema-papel body,
+.tema-papel .section,
+.tema-papel .hero-papel,
+.tema-papel .footer,
+.closing-papel { background: #000; }
+
+/* Las secciones negras ya no necesitan el pasaje desde el papel */
+.tema-papel .seccion-negra { background: #000; }
+.tema-papel .seccion-negra + .section { background: #000; padding-top: var(--seccion); border-top: 1px solid var(--linea-papel); }
+
+/* Encabezado: logo claro arriba; al bajar, la barra clara (la que antes iba sobre las secciones negras) */
+.tema-papel .logo .logo-tinta { display: none; }
+.tema-papel .logo .logo-claro { display: block; }
+.tema-papel .nav-cta.btn { background: #f3eee4; color: #000; }
+.tema-papel .nav.is-scrolled .nav-inner { background: linear-gradient(180deg, #fbf7f0, #f1eadd); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08), 0 12px 32px rgb(0 0 0 / .45); }
+.tema-papel .nav.is-scrolled .logo-claro { display: none; }
+.tema-papel .nav.is-scrolled .logo-tinta { display: block; }
+.tema-papel .nav.is-scrolled .nav-links a:not(.btn) { color: rgb(0 0 0 / .65); }
+.tema-papel .nav.is-scrolled .nav-links a:not(.btn)[aria-current] { color: #000; }
+.tema-papel .nav.is-scrolled .nav-cta.btn { background: #000; color: var(--crema); }
+.tema-papel .nav.is-scrolled .nav-toggle span { background: #000; }
+@media (hover: hover) {
+  .tema-papel .nav.is-scrolled .nav-links a:not(.btn):hover { color: #000; }
+  .tema-papel .nav.is-scrolled .nav-cta.btn:hover { background: #262626; color: var(--crema); }
+}
+@media (max-width: 959.98px) {
+  .tema-papel .nav-links { background: #111; box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
+  .tema-papel .nav-links a:not(.btn) { color: var(--crema) !important; }
+  .tema-papel .nav-links .nav-cta.btn { background: #f3eee4 !important; color: #000 !important; }
+  .tema-papel .nav.is-scrolled .nav-links a:not(.btn) { color: var(--crema) !important; }
+}
+
+/* Botones: la principal crema con letra negra, la secundaria con borde crema */
+.tema-papel :is(.btn, .link) { background: #f3eee4; color: #000; }
+.tema-papel :is(.btn-line, .link) { background: transparent; color: var(--crema); box-shadow: inset 0 0 0 1.5px rgb(243 238 228 / .6); }
+.tema-papel :is(.btn, .link):focus-visible { outline-color: var(--naranja); }
+@media (hover: hover) and (pointer: fine) {
+  .tema-papel .btn:not(.btn-line):hover { background: #fff; color: #000; }
+  .tema-papel :is(.btn-line, .link):hover { background: #f3eee4; color: #000; }
+}
+
+/* Tarjetas y pasos: fondo negro con borde fino; la del medio sigue en azul noche */
+.tema-papel .card { background: #0b0b0b; }
+.tema-papel .card:nth-child(2) { background: var(--azul-noche); }
+.tema-papel .steps::before,
+.tema-papel .step::before { background-color: rgb(243 238 228 / .35); }
+
+/* Cierre: el recuadro se separa del fondo con un azul noche muy oscuro y un borde fino */
+.cierre-recuadro { background: #0a0f19; box-shadow: inset 0 0 0 1px rgb(243 238 228 / .1); }
+
+/* Botón volver arriba */
+.tema-papel .to-top-btn { background: rgb(20 20 20 / .9); color: var(--crema); box-shadow: inset 0 0 0 1px var(--linea-papel); }
+.tema-papel .circuit .panel .btn { color: #000; }
+@media (hover: hover) { .tema-papel .circuit .panel .btn:hover { color: #000; } }
