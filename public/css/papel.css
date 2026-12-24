@@ -164,6 +164,16 @@ html.tema-papel,
   .corrientes canvas { filter: blur(12px); }
 }
 
+/* Columnas al pie de la portada: la imagen de las llamas en columnas, sin cielo, como torres
+   sobre el papel. El contenido de cada torre se mueve en pasos de un bloque y cada tanto
+   todas vuelven a su lugar (js/columnas.js). */
+.hero-papel .hero-pie { padding-bottom: clamp(20px, 3vh, 32px); }
+.hero-papel .columnas { position: relative; height: clamp(200px, 34vh, 420px); }
+.hero-papel .columnas canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+@media (min-width: 960px) {
+  .hero-papel .hero-pie { padding-bottom: calc(28 * var(--u)); }
+}
+
 
 /* ---------- 4. Botones: píldoras con flecha ----------
    Sobre papel, la principal es negra con letra crema y la secundaria lleva borde.
@@ -298,10 +308,10 @@ html.tema-papel,
 @media (prefers-reduced-motion: no-preference) {
   /* Portada: el título se lee desde el primer cuadro, los botones llegan apenas después,
      el fuego se enciende de a poco y la firma del pie cierra la secuencia */
-  .amanece .hero-papel .corrientes { animation: encender-fuego 1400ms var(--ease-out) 120ms backwards; }
+  .amanece .hero-papel .columnas { animation: subir-columnas 1100ms var(--ease-out) 120ms backwards; }
   .amanece .hero-papel .hero-actions { animation: entrar 600ms var(--ease-out) 180ms backwards; }
   .amanece .hero-papel .hero-pie > * { animation: entrar 600ms var(--ease-out) 340ms backwards; }
-  @keyframes encender-fuego { from { opacity: 0; transform: scale(.97); } }
+  @keyframes subir-columnas { from { opacity: 0; transform: translateY(24px); } }
 
   /* La barra del encabezado aparece con un leve desplazamiento, no de golpe */
   .tema-papel .nav.is-scrolled .nav-inner { animation: asentar 320ms var(--ease-out); }
