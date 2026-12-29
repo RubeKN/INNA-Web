@@ -111,6 +111,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - Se fue la sección clara. `?v=` a 27.
 - **Contactos (mismo día):** se trajeron de `main` los datos oficiales a `/contacto`, el pie de las 6 páginas y los datos para Google. Igual que en `main`, los botones escriben a Nicolás y el formulario arranca en Nahuel y deja elegir. `?v=` a 28.
 - **Orden de la interfaz (mismo día):** pedido con capturas de railway.com como referencia de limpieza. Arte enmarcado, Inicio centrado con la escena `valle`, ejemplo de compra dentro de una ventana (antes era una sección aparte), tira de datos, menú con panel en Servicios y cierres centrados. Donde la referencia muestra logos de clientes van datos de INNA, porque no se inventan clientes. El tipo `cinta` de `mosaico.js` se quitó. `?v=` a 29.
+- **Menos arte, más aire (mismo día):** pedido sobre la comparación con Railway. Encabezado más bajo y sin línea al bajar, cielo violeta para que el corte se note, contenido más angosto, títulos más chicos y más espacio. Se quitaron las imágenes de las tarjetas y del menú, el tipo `grilla`, el pie de las portadas internas y el color en lo que se toca. El atardecer pasó de Inicio a Contacto. `?v=` a 30.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

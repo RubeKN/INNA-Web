@@ -5,7 +5,6 @@
    Tipos:  valle      dos sierras, el atardecer y la Piedra Movediza (Inicio y página de error)
            horizonte  onda de calor (cierres)
            sol        disco de calor (Cómo trabajamos)
-           grilla     noche con algunas celdas tibias (Servicios y Contacto)
 
    La onda respira y cada 9 s la cruza un pulso. No sigue al puntero. Sólo trabaja si se ve en
    pantalla; con "menos movimiento" dibuja un cuadro y se queda quieto. */
@@ -55,9 +54,9 @@
     let horizonte = .7, ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, ruido, pixeles;
 
     const onda = (x, t) => {
-      const u = vertical ? .4 + x * .62 : x;
+      const u = x;
       let y = altura(ONDA, u);
-      if (vertical) y = .8 + (y - .6) * .44;
+      if (vertical) y = .84 + (y - .75) * .3;
       y += Math.sin(u * 5 + t * .28) * .016 + Math.sin(u * 11 - t * .2) * .007;
       const k = vertical ? .62 : 1;
       return [y, (.105 + .035 * Math.sin(u * 4.6 + .6 + t * .11)) * k, (.2 + .06 * Math.sin(u * 5.2 + 2.4 - t * .09)) * k];
@@ -81,8 +80,9 @@
       }
       const alza = .1 * (1 + Math.sin(t * .4) * .05), z = (vt - h) / (vertical ? alza * .55 : alza);
       const brillo = Math.exp(-z * z) * (.5 + .5 * cerca) * .98;
-      const estrella = a > .972 && vt < h - .16 ? .3 * (.55 + .45 * Math.sin(t * .8 + a * 900)) : 0;
-      return Math.max(brillo + (a - .5) * .1 * brillo, .075 + a * .035, estrella);
+      const estrella = a > .985 && vt < h - .16 ? .46 * (.8 + .2 * Math.sin(t * .8 + a * 900)) : 0;
+      const cielo = .3 + .07 * limitar(vt / h, 0, 1) + a * .012;     // violeta parejo: contra el encabezado neutro el corte es limpio
+      return Math.max(brillo + (a - .5) * .1 * brillo, cielo, estrella);
     };
 
     const pintar = t => {
@@ -105,10 +105,6 @@
             const dist = Math.hypot((u - cx) * ancho, (v - cy) * alto) / radio;
             calor = dist < 1.35 ? 1.16 - dist * (.86 + Math.sin(t * .5) * .025) : 0;
             if (calor > 0) calor += r * .05;
-          } else if (tipo === "grilla") {
-            while (tramo < lineas.length - 1 && v * alto > lineas[tramo + 1]) tramo++;
-            const a = ruido[(i * 37 + tramo * 71) % ruido.length];
-            if (a > .8) calor = Math.max(0, Math.sin(t * .35 + a * 190)) * (a - .8) * 2.3 * limitar(u * 1.5 - .1, .15, 1);
           } else {
             const k = v - y0, z = 1 - (k < 0 ? -k / arriba : k / abajo);
             if (z > 0) calor = Math.pow(z, .8) * (.96 + golpe) + r * .06 + golpe * z;
@@ -120,7 +116,8 @@
       c.putImageData(pixeles, 0, 0);
       g.imageSmoothingEnabled = false;
       columnas.forEach(([x, w], i) => g.drawImage(chico, i, 0, 1, filas, x, 0, w, alto));
-      g.fillStyle = "rgba(255, 240, 211, .07)";
+      if (tipo === "valle") return;                 // la escena va sin grilla: queda de fondo
+      g.fillStyle = "rgba(255, 240, 211, .035)";
       columnas.forEach(([x]) => g.fillRect(x, 0, 1, alto));
       lineas.forEach(y => g.fillRect(0, y, ancho, 1));
     };

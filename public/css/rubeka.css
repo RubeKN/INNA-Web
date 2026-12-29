@@ -6,6 +6,7 @@
    - Los colores son la paleta sacada de esas imágenes (sección "Paleta" del mismo tablero).
    - El lenguaje es el mosaico térmico: bloques, escalones y grilla fina. Nada difuminado.
    - El arte va enmarcado y la interfaz va callada: líneas de 1px, superficies lisas, sin brillos.
+   - Lo que se toca (menú, botones, tarjetas, filtros) es neutro. El arte va de fondo, en pocos lugares.
    - Un solo elemento vivo por pantalla (js/mosaico.js). El resto es noche lisa, con aire.
 
     1. Tokens      3. Mosaico       5. Tarjetas y pasos   7. Cierre y pie
@@ -21,7 +22,7 @@
   --granito: #0b0f18;                       /* Noche: fondo, y texto sobre ámbar */
   --noche: #0b0f18;
   --placa: #141923;                         /* Granito: tarjetas y paneles */
-  --campo: #302739;                         /* Penumbra */
+  --campo: #1b212d;                         /* campos: neutro. Penumbra (#302739) queda para el arte */
   --violeta: #523350;
   --lila: #794361;                          /* Ciruela */
   --terracota: #e86e4a;                     /* Brasa */
@@ -34,8 +35,6 @@
   --linea: rgb(255 240 211 / .16);
   --linea-suave: rgb(255 240 211 / .12);
   --linea-fuerte: rgb(255 240 211 / .5);
-  /* La escala va por escalones, como el mosaico */
-  --escala: linear-gradient(90deg, #302739 0 12%, #523350 0 25%, #794361 0 38%, #b05957 0 50%, #e86e4a 0 64%, #fba951 0 82%, #ffc06a 0);
 
   --tono: rgb(255 240 211 / .56);           /* continuación de los títulos */
   --peso-titulo: 500;
@@ -50,13 +49,16 @@
 @media (min-width: 960px) {
   :root {
     --r-tarjeta: 12px;
-    --t-portada: calc(88 * var(--u));
+    --margen: clamp(40px, 8.4vw, 220px);
+    --t-portada: calc(74 * var(--u));
+    --t-titulo: calc(66 * var(--u));
+    --t-sub: max(1.25rem, calc(25 * var(--u)));
     --marco: 20px;
     --r-marco: 20px;
-    --nav-h: max(68px, calc(80 * var(--u)));
-    --t-seccion: max(2.5rem, 60 * var(--u));
+    --nav-h: max(60px, calc(66 * var(--u)));
+    --t-seccion: max(2.25rem, 50 * var(--u));
     --interlineado-titulo: 1.02;
-    --seccion: max(104px, 138 * var(--u));
+    --seccion: max(112px, 164 * var(--u));
   }
 }
 
@@ -83,7 +85,6 @@
 /* El arte va enmarcado: esquinas redondeadas y aire alrededor */
 .hero > .mosaico { inset: var(--nav-h) var(--marco) var(--marco); border-radius: var(--r-marco); }
 .closing > .mosaico { inset: 0 var(--marco); border-radius: var(--r-marco); }
-.hero-foot::before { content: none; }
 
 
 /* ---------- 4. Portadas ---------- */
@@ -101,11 +102,11 @@
 
 /* ---------- 5. Tarjetas y pasos ---------- */
 
-/* En reposo, un borde fino. El calor aparece sólo donde está el puntero */
+/* Un borde fino que se aclara al pasar el puntero. Sin color */
 .card, .card:nth-child(2) { --borde: var(--linea); }
 .card::before { content: none; }
-.card::after { box-shadow: 0 0 0 1px rgb(255 192 106 / .55); }
-.warm i { background: radial-gradient(closest-side, rgb(232 110 74 / .3), rgb(121 67 97 / .2) 45%, rgb(121 67 97 / 0)); }
+.card::after { box-shadow: 0 0 0 1px var(--linea-fuerte); }
+.warm { display: none; }
 .card :is(h2, h3), .step :is(h2, h3) { font-weight: 700; }
 .card p { color: rgb(255 240 211 / .84); text-wrap: pretty; }
 @media (min-width: 960px) {
@@ -117,18 +118,11 @@
   .step p { max-width: 24ch; margin-top: calc(10 * var(--u)); font-size: max(1.0625rem, calc(18 * var(--u))); line-height: 1.42; }
 }
 
-/* Imagen del tablero, enmarcada dentro de la tarjeta */
 .card { background: var(--ventana); }
-.card:has(.card-img) { padding: 10px 10px 0; }
-.card-img { width: 100%; height: auto; aspect-ratio: 16 / 10; margin-bottom: 20px; object-fit: cover; border-radius: 8px; }
-.card:has(.card-img) > :is(.card-num, h3, p, .card-foot) { margin-inline: 12px; }
-.card:has(.card-img) .card-arrow { top: auto; right: 22px; bottom: 16px; }
-.card:has(.card-img) h3 { margin-top: 8px; }
 :is(.section, .hero) :is(.form, .colaborador) { border-radius: var(--r-tarjeta); background: var(--placa); }
-.viewer-frame { box-shadow: 0 0 0 1px var(--ambar); }
+.viewer-frame { box-shadow: 0 0 0 1px var(--linea); }
 .product-img, .notice, .member-photo, .colaborador-foto, .viewer-frame, .mini-hero, .mini-item img { border-radius: 8px; }
 @media (min-width: 960px) {
-  .card:has(.card-img) .card-arrow { bottom: calc(21 * var(--u)); }
   .card-foot { margin-top: calc(26 * var(--u)); }
   .card p { margin-bottom: auto; }
 }
@@ -139,7 +133,7 @@
 /* Secciones oscuras seguidas: el aire de una alcanza para separar las dos */
 .section + .section { padding-top: 0; }
 
-.panel::after { box-shadow: 0 0 0 1px var(--ambar); }
+.panel::after { box-shadow: 0 0 0 1px var(--linea-fuerte); }
 
 
 /* ---------- 6. Franjas: una imagen del tablero, a todo el ancho ---------- */
@@ -148,6 +142,7 @@
 .franja img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .franja-alta { height: clamp(260px, 46vw, 760px); }
 .franja-alta img { object-position: 50% 14%; }
+.hero:not(.hero-home) + .franja { margin-top: calc(40 * var(--u)); }
 .franja + .section { padding-top: var(--seccion); }
 
 
@@ -161,7 +156,7 @@
 @media (min-width: 960px) {
   .closing { padding-block: calc(150 * var(--u)) calc(330 * var(--u)); }
   .closing-grid { display: block; min-height: 0; }
-  .closing-copy h2 { font-size: calc(76 * var(--u)); }
+  .closing-copy h2 { font-size: calc(62 * var(--u)); }
   .closing-actions { margin-top: calc(42 * var(--u)); }
   .footer { padding-top: calc(84 * var(--u)); }
   .footer-inner { grid-template-columns: 1.5fr .8fr 1.5fr; }
@@ -182,8 +177,7 @@
 /* ---------- 9. Menú ---------- */
 
 .nav::before { opacity: 1; }
-.nav-inner::after { inset-inline: 0; opacity: 0; transition: opacity var(--medio) ease; }
-.nav.is-scrolled .nav-inner::after { opacity: 1; }
+.nav-inner::after { content: none; }     /* sin línea: el encabezado es del color de la página y corta limpio lo que pasa por debajo */
 .nav-panel { display: none; }
 @media (max-width: 959.98px) {
   .nav-links { border-radius: var(--r-tarjeta); background: var(--ventana); }
@@ -193,8 +187,8 @@
 @media (min-width: 960px) {
   .nav-inner { padding-top: 0; }
   .nav::before { bottom: 0; }
-  .nav.is-scrolled, .nav.is-scrolled .nav-inner::after { transform: none; }
-  .logo img { width: max(100px, calc(112 * var(--u))); }
+  .nav.is-scrolled { transform: none; }
+  .logo img { width: max(88px, calc(94 * var(--u))); }
   .nav-links { gap: 4px; }
   .nav-links > :first-child, .nav-links .nav-cta { margin-left: auto; }
   .nav-links a:not(.btn) {
@@ -204,12 +198,13 @@
     padding: 0 14px;
     border-radius: 8px;
     color: rgb(255 240 211 / .74);
-    font-size: max(.9375rem, calc(16 * var(--u)));
+    font-size: max(.875rem, calc(15 * var(--u)));
     transition: color 160ms ease, background-color 160ms ease;
   }
   .nav-links a:not(.btn)::after { content: none; }
   .nav-links a:not(.btn)[aria-current] { color: var(--crema); }
-  .nav-cta.btn { justify-content: center; min-width: 0; min-height: 44px; padding: 0 20px; font-size: max(.9375rem, calc(16 * var(--u))); }
+  .nav-cta.btn { justify-content: center; min-width: 0; min-height: 40px; padding: 0 18px; border-color: var(--linea); background: none; color: var(--crema); font-size: max(.875rem, calc(15 * var(--u))); }
+  .nav-cta.btn::before { background: rgb(255 240 211 / .08); box-shadow: none; }
 
   /* Panel de Servicios. El relleno de arriba evita que se cierre al bajar el puntero */
   .nav-grupo { position: relative; }
@@ -230,10 +225,10 @@
     top: 100%;
     left: 50%;
     display: grid;
-    width: 372px;
-    margin-left: -186px;
+    width: 316px;
+    margin-left: -158px;
     isolation: isolate;
-    padding: 36px 8px 8px;
+    padding: 28px 8px 8px;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-4px);
@@ -243,15 +238,14 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 28px 0 0;
+    inset: 20px 0 0;
     border: 1px solid var(--linea);
     border-radius: var(--r-tarjeta);
     background: var(--ventana);
     box-shadow: 0 24px 60px rgb(4 6 10 / .6);
   }
   .nav-grupo:is(:hover, :focus-within):not(.is-cerrado) .nav-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .nav-panel a:not(.btn) { gap: 14px; padding: 10px; color: var(--crema); line-height: 1.3; }
-  .nav-panel img { flex: none; width: 48px; height: 48px; border-radius: 6px; }
+  .nav-panel a:not(.btn) { padding: 11px 14px; color: var(--crema); line-height: 1.3; }
   .nav-panel small { display: block; margin-top: 2px; color: var(--ceniza); font-size: .875rem; font-weight: 400; }
 }
 @media (min-width: 960px) and (hover: hover) {
@@ -311,9 +305,9 @@
   -webkit-tap-highlight-color: transparent;
   transition: color 160ms ease, background-color 160ms ease;
 }
-.guion .is-on { background: rgb(255 192 106 / .14); color: var(--ambar); }
+.guion .is-on { background: rgb(255 240 211 / .08); color: var(--crema); }
 .guion [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.guion button::before { content: ""; position: absolute; inset: 0; background: rgb(255 192 106 / .16); transform: scaleX(0); transform-origin: 0 50%; }
+.guion button::before { content: ""; position: absolute; inset: 0; background: rgb(255 240 211 / .09); transform: scaleX(0); transform-origin: 0 50%; }
 .guion .is-auto::before { animation: guion 4200ms linear; }
 @keyframes guion { to { transform: scaleX(1); } }
 @media (hover: hover) { .guion button:hover { color: var(--crema); } }
@@ -322,13 +316,13 @@
 @media (min-width: 960px) {
   .hero-home .hero-inner { padding-block: calc(172 * var(--u)) 0; }
   .hero-home h1 { margin: 0; }
-  .hero-copy .lead { max-width: 25em; margin: calc(24 * var(--u)) auto 0; font-size: max(1.125rem, calc(23 * var(--u))); }
+  .hero-copy .lead { max-width: 25em; margin: calc(24 * var(--u)) auto 0; font-size: max(1.0625rem, calc(20 * var(--u))); }
   .hero-copy .hero-actions { margin-top: calc(38 * var(--u)); }
-  .hero-copy .btn { padding-inline: calc(28 * var(--u)); }
+  .hero-copy .btn { min-height: max(46px, calc(50 * var(--u))); padding-inline: calc(26 * var(--u)); font-size: max(1rem, calc(17 * var(--u))); }
   .hero-home > .mosaico { bottom: calc(330 * var(--u)); }
   .demo { margin-top: calc(158 * var(--u)); }
 
-  .ventana { max-width: calc(1140 * var(--u)); margin-inline: auto; }
+  .ventana { max-width: calc(1060 * var(--u)); margin-inline: auto; }
   .ventana-barra { min-height: max(52px, calc(58 * var(--u))); padding: 0 calc(22 * var(--u)); }
   .ventana-barra span { display: inline; }
   .ventana-barra span::after { content: "/"; margin-left: 10px; opacity: .5; }
@@ -346,23 +340,43 @@
 }
 
 
-/* ---------- 11. Tira y pasos: celdas separadas por líneas ---------- */
+/* ---------- 11. Tira y pasos ---------- */
 
-.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 72px var(--marco) 0; padding: 0; border-block: 1px solid var(--linea); list-style: none; }
-.tira li { padding: 20px 14px; color: var(--ceniza); font-size: var(--t-chico); line-height: 1.4; }
+.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 64px var(--margen) 0; padding: 0; list-style: none; }
+.tira li { padding: 14px 10px 14px 0; color: var(--ceniza); font-size: var(--t-chico); line-height: 1.4; }
 .tira strong { display: block; margin-bottom: 4px; color: var(--crema); font-size: max(1.0625rem, calc(20 * var(--u))); font-weight: 500; }
-.tira li:nth-child(even) { border-left: 1px solid var(--linea); }
-.tira li:nth-child(n + 3) { border-top: 1px solid var(--linea); }
 .tira + .section { padding-top: var(--seccion); }
 
 @media (min-width: 960px) {
   .tira { grid-template-columns: repeat(4, 1fr); margin-top: calc(100 * var(--u)); }
   .tira li { padding: calc(34 * var(--u)) calc(24 * var(--u)); text-align: center; }
-  .tira li:nth-child(n) { border-top: 0; }
-  .tira li + li { border-left: 1px solid var(--linea); }
 
   .section .steps { gap: 0; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); background: var(--ventana); }
   .section .step { padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(34 * var(--u)); }
   .section .step + .step { border-left: 1px solid var(--linea); }
   .section .step::before { content: none; }
+}
+
+
+/* ---------- 12. Interfaz neutra ----------
+   El arte aparece de fondo en pocos lugares. Lo que se toca no lleva color de más. */
+
+.eyebrow, .card-num, .step-num, .panel-title, .field label, .form-wa legend, .rule legend { color: var(--ceniza); }
+.card-arrow { color: var(--crema); }
+.step::after { content: none; }
+.link span { background: linear-gradient(var(--linea-fuerte), var(--linea-fuerte)) 0 100% / 100% 1px no-repeat; }
+.btn-amber::before { box-shadow: none; }
+.form-wa label:has(input:checked) { border-color: var(--linea-fuerte); }
+.segment[aria-pressed="true"], .filter[aria-pressed="true"], .option input:checked + span { border-color: var(--linea-fuerte); background: rgb(255 240 211 / .1); color: var(--crema); }
+:root { --escala: var(--linea); }
+input[type="range"]::-webkit-slider-thumb { background: var(--crema); box-shadow: none; }
+input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: none; }
+
+@media (min-width: 960px) {
+  .hero:not(.hero-home) { min-height: 0; }
+  .hero:not(.hero-home) .hero-inner { padding-block: calc(var(--nav-h) + 96 * var(--u)) calc(40 * var(--u)); }
+  .hero-process .hero-inner { padding-bottom: calc(110 * var(--u)) !important; }
+  .hero h1, .hero-contact h1, .hero-team h1 { font-size: var(--t-titulo); line-height: 1.1; }
+  .hero-home h1 { font-size: var(--t-portada); }
+  .step :is(h2, h3) { font-size: max(1.25rem, calc(25 * var(--u))); }
 }
