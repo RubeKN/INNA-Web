@@ -121,7 +121,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Menos resolución y Piedra más chica (mismo día):** el arte pasa de líneas de 2 px a una grilla de 6 px (`PIXEL` en `mosaico.js`), cerca del pixel art sin llegar a bloques parejos. La Piedra baja del 17,5 % al 12,5 % del ancho. `?v=` a 36.
 - **Grano intermedio (mismo día):** líneas de 4 px y columnas 30 % más anchas, para acercarse al tablero sin perder el pixel. La Piedra junta sus 24 columnas en 16 (`COLUMNAS_PIEDRA`). `?v=` a 38.
 - **Todo el arte, según el tablero Visuales (mismo día):** cielo y atardecer en recuadros lisos, columnas más desparejas, contornos sin filo, piso con reflejos, Piedra que se balancea sin salirse de la grilla y sol de Cómo trabajamos rehecho sin difuminado. Las ocho reglas quedaron en `DESIGN.md`. `?v=` a 39.
-- **Portada más baja (mismo día):** menos cielo, sin reflejos claros debajo de las sierras y recuadro del color de la página. La 404 acompaña. `?v=` a 40.
+- **Portada más baja (mismo día):** menos cielo, sin reflejos claros debajo de las sierras y recuadro del color de la página. La 404 acompaña. Después se llevó a una altura intermedia (unos 745 px en 1440). `?v=` a 41.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
