@@ -6,7 +6,7 @@
 **Rediseño aprobado por Nahuel y publicado en `nyn-web.vercel.app` el 2026-12-20.** Las fases 0, 1, 2 y 4 se hicieron juntas porque Nahuel lo pidió así el 2026-12-19; la regla de una fase por vez sigue valiendo para lo que viene.
 El 2026-12-20 a la noche se sumaron los fondos térmicos en todas las secciones, las ondas de Cómo trabajamos y los retratos nuevos, y se publicó (sesión 3).
 Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Clientes) espera casos reales. De la fase 5 falta el dominio propio.
-**Versión alternativa en la rama `recorrido` (2026-12-28):** textos nuevos y un solo fondo continuo por página. Está para que Nahuel la revise; `main` no se tocó. Ver la sección de esa rama más abajo.
+**Versión del recorrido publicada (2026-12-28):** Nahuel la aprobó y pasó a `main`. Se ve en `www.inna.com.ar`. Textos nuevos y un solo fondo continuo por página. Ver la sección del recorrido más abajo.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
@@ -17,7 +17,9 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 - Ramas: `rediseno-inna` es la principal del rediseño y `rediseno-pruebas` es donde se desarrolla y se prueba. `main` es lo publicado. `respaldo-landing-anterior` guarda la landing vieja; `benja` y `claude/great-davinci-6x4ap0` son idénticas a ese respaldo. `estilo-dev` y `steampunk` son pruebas de estilo no mergeadas. `Nahue`, `NahueNicoo`, `nicorm` y `santukaPGR` son versiones viejas con servidor Go.
 
 ## Publicación y respaldo
-- **Cómo se publica:** cada push a `main` se publica solo en `nyn-web.vercel.app`. Los push a otras ramas generan vistas previas.
+- **Cómo se publica:** cada push a `main` se publica solo en `www.inna.com.ar` (`inna.com.ar` lleva ahí) y en `nyn-web.vercel.app`.
+- **Respaldo de la web anterior al recorrido:** la rama `respaldo-web-2026-12-28` y la etiqueta `web-publicada-2026-12-28` guardan, tal cual, lo que estuvo en línea hasta el 2026-12-28. Para volver: los mismos pasos de abajo, con `--source=web-publicada-2026-12-28`.
+- **Otras ramas:** los push a otras ramas generan vistas previas.
 - **Respaldo de la landing anterior:** la etiqueta `landing-publicada-2026-12-02` es exactamente lo que estuvo en línea hasta el rediseño. La rama `respaldo-landing-anterior` suma tres cambios posteriores de logo y textos que nunca llegaron a `nyn-web.vercel.app`.
 - **Cómo volver a la landing anterior:** en `main`, traer la carpeta `public/` del respaldo, hacer commit y push. Los documentos y el resto del repo no cambian.
 
@@ -116,13 +118,13 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - *Sin comprobar:* Safari, Firefox y celulares reales; la fluidez de la gota en un teléfono de gama baja.
 
 ## Pendientes para confirmar con Nahuel
-- **Rama `recorrido`:** si la aprueba, decidir si reemplaza a la versión de `main` y pasar sus reglas a `DESIGN.md`.
+- **Recorrido:** ya reemplazó a la versión anterior. Falta pasar sus reglas a `DESIGN.md`.
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
 - **Tercer integrante en la portada:** el lugar de la maqueta sigue preparado en `equipo` (`Integrante 03`, `publicado: false`). Benjamín entra como colaborador en `/quienes-somos`, no como fundador de Inicio.
 - **Fotos del equipo:** Nahuel, Nico y Benjamín ya tienen foto. Si más adelante hay verticales de 600 × 720 px o más, conviene reemplazarlas con otro nombre de archivo.
 - **Lista de servicios:** confirmar que INNA ofrece todo lo que se menciona en `/servicios` (turnos y agenda, reportes, avisos, planillas y mensajes automáticos).
 - **Diseñador:** pedirle que revise la versión de celular y, cuando haya casos, las pantallas de Proyectos y Clientes.
-- **Dominio propio:** cuál se apunta en Vercel. Al definirlo, reemplazar `nyn-web.vercel.app` en los HTML (10 apariciones, en las vistas previas para compartir).
+- **Dominio propio:** resuelto. Es `www.inna.com.ar` y los HTML ya lo usan en las vistas previas para compartir (2026-12-28). `CLAUDE.md` y `especificacion.md` todavía nombran `nyn-web.vercel.app`: cambiarlos pide confirmación.
 - **`vercel.json`:** sumar `/fonts/` a la caché larga, como ya está `/img/`. No se tocó por ser archivo crítico.
 - **Diseñador:** mostrarle los fondos nuevos y los retratos. Hay una página "Fondos cálidos (propuesta)" en el archivo de Figma de la maqueta con los fondos redibujados como capas editables.
 - **Imágenes sin uso:** decidir si se borran las sierras (`public/img/sierras/`), `retrato-1.webp` y `retrato-2.webp` y, de antes, `equipo.jpg`, `inicio-fondo.jpg`, `inicio-fondo.svg`, `nosotros-1.jpg` y `nosotros-2.jpg` de `public/img/`.
