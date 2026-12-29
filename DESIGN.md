@@ -102,6 +102,14 @@ components:
 
 Directrices para cualquiera que diseñe o programe algo de INNA, sea una persona o una herramienta. Las medidas son las de la maqueta (1440 × 900). Los valores que usa el sitio viven en `:root`, en `public/css/styles.css`: si este archivo y el CSS no coinciden, manda el CSS y se corrige acá. Los títulos de las secciones principales están en inglés porque las herramientas de diseño los buscan con ese nombre.
 
+> **Rama `rubeka` (2026-12-29).** La capa `public/css/rubeka.css` cambia algunas reglas de este documento; donde no coincidan, manda esta lista:
+> - Hay un solo elemento vivo por pantalla: el relieve térmico (`<div class="relieve" data-relieve="sierra">`, u `horizonte` en los cierres), que dibuja `public/js/relieve.js`. Reemplaza a los fondos térmicos, las ondas y el destello.
+> - Las secciones van en granito liso. No llevan imagen de fondo ni grano visible. La única excepción son las brasas suaves de Servicios.
+> - La sección clara es papel plano, con corte limpio y sin fundidos.
+> - Las tarjetas en reposo tienen sólo un borde fino. El calor aparece con el puntero.
+> - Los títulos usan peso 600 y dos tonos (`.tono`, `.punto`).
+> - En el cierre, el sol único es una píldora ámbar de WhatsApp.
+
 ## Overview
 
 **Creative North Star: "La cámara térmica"**

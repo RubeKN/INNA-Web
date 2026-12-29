@@ -12,10 +12,13 @@ public/
 ├── como-trabajamos.html    /como-trabajamos
 ├── contacto.html           /contacto
 ├── 404.html
-├── css/styles.css
+├── css/
+│   ├── styles.css          base
+│   └── rubeka.css          capa visual de esta rama
 ├── js/
 │   ├── data/               WhatsApp y equipo: lo que se edita seguido
 │   ├── main.js             común a todas las páginas
+│   ├── relieve.js          sierra térmica animada
 │   └── ejemplos.js         ejemplos interactivos de Inicio y Servicios
 ├── fonts/
 └── img/
@@ -37,7 +40,7 @@ y abrí la dirección que muestra la terminal (http://localhost:3000, u otra si 
 - **Integrantes y fotos:** `public/js/data/equipo.js`.
 - **Colores, tipografía y medidas:** `:root`, al principio de `public/css/styles.css`. Las reglas para usarlos están en `DESIGN.md`.
 - **Encabezado y pie:** se repiten en los 6 HTML. Si cambiás uno, cambiá todos.
-- **Después de tocar CSS o JS:** subí el número de `?v=18` en todos los HTML, así nadie queda viendo la versión vieja.
+- **Después de tocar CSS o JS:** subí el número de `?v=26` en todos los HTML, así nadie queda viendo la versión vieja.
 
 ## Formulario de contacto
 

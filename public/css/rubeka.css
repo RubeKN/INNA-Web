@@ -1,0 +1,161 @@
+/* ==========================================================================
+   INNA · capa "Rubeka" (sale de la variante Estudio de la rama steampunk)
+
+   Va después de styles.css. Vuelve a la maqueta y baja el ruido:
+
+   - Un solo elemento vivo: el relieve térmico (js/relieve.js), en la portada y en el cierre.
+   - El resto es granito liso, con aire. Sin imágenes de fondo, grano ni líneas de columna.
+   - Se conservan de Estudio los títulos en dos tonos (.tono) y el punto de calor (.punto).
+   - Una sola sección clara, de papel, con corte limpio: el equipo.
+
+    1. Tokens      3. Relieve       5. Tarjetas y pasos   7. Cierre y pie
+    2. Títulos     4. Portadas      6. Sección clara      8. Menos movimiento
+                                                          9. Celular
+   ========================================================================== */
+
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  --tono: rgb(255 229 183 / .56);           /* continuación de los títulos */
+  --brasa: #c8431f;                         /* punto de calor sobre papel */
+  --peso-titulo: 600;
+  --t-portada: clamp(2.5rem, min(12.9vw, 15.5vh), 6rem);
+  --linea: rgb(255 229 183 / .18);
+}
+
+@media (min-width: 960px) {
+  :root {
+    --t-portada: calc(122 * var(--u));
+    --t-seccion: max(2.5rem, 60 * var(--u));
+    --interlineado-titulo: 1.04;
+    --seccion: max(104px, 138 * var(--u));
+  }
+}
+
+
+/* ---------- 2. Títulos en dos tonos ---------- */
+
+.hero h1, .h2, .closing-copy h2 { font-weight: var(--peso-titulo); }
+.tono { color: var(--tono); }
+.punto { color: var(--naranja); }
+
+
+/* ---------- 3. Relieve térmico ----------
+   Dos lienzos que dibuja relieve.js. El degradado de CSS queda si no hay JavaScript. */
+
+.relieve {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(170deg, #575069 0, #6a5764 38%, #8f4b41 62%, #4a3049 76%, var(--granito) 90%);
+}
+.relieve canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.relieve::after {                    /* la base se apoya en el granito de la página */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grano), linear-gradient(to top, var(--granito) 0, rgb(34 42 53 / 0) 16%);
+}
+.relieve[data-relieve="horizonte"] { background: linear-gradient(to bottom, var(--granito) 40%, #4a3049 68%, #8f4b41 78%, var(--granito) 96%); }
+
+
+/* ---------- 4. Portadas ---------- */
+
+.hero-foot::before, .nav-inner::after { background: var(--linea); }
+
+@media (min-width: 960px) {
+  .hero h1 { margin-top: calc(22 * var(--u)); }
+  .hero .lead { margin-top: calc(26 * var(--u)); }
+  .hero-home .hero-inner { padding-top: calc(196 * var(--u)); }
+  .hero-home h1 { margin-top: calc(24 * var(--u)); }
+  .hero-home .lead { max-width: 23em; margin-top: calc(32 * var(--u)); font-size: max(1.1875rem, calc(25 * var(--u))); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+}
+
+/* Sobre el relieve, el botón de línea lleva un velo para leerse siempre */
+.hero .btn-line { background: rgb(34 42 53 / .42); }
+
+/* Brasas de la maqueta de Servicios, a media voz */
+.section .embers { opacity: .7; }
+
+/* Foco de calor de Cómo trabajamos, quieto en el lugar de la maqueta */
+.hero-process .heat { z-index: -1; right: calc(var(--margen) + 90px); top: 200px; --foco: 74px; opacity: .8; }
+@media (min-width: 960px) {
+  .hero-process .heat { right: calc(var(--margen) + 140 * var(--u)); top: calc(330 * var(--u)); --foco: calc(140 * var(--u)); opacity: 1; }
+}
+@media (max-width: 959.98px) { .hero-process .heat { right: 0; top: 150px; opacity: .3; } }
+
+/* En Quiénes somos la maqueta apaga el paisaje para que manden los retratos */
+.hero-team { background: var(--granito); }
+.hero-team .relieve { opacity: .72; }
+
+
+/* ---------- 5. Tarjetas y pasos ---------- */
+
+/* En reposo, un borde fino. El calor aparece sólo donde está el puntero */
+.card, .card:nth-child(2) { --borde: var(--linea); }
+.card::before { content: none; }
+.card::after { box-shadow: 0 0 0 1px var(--ambar), 0 18px 50px -18px rgb(232 102 73 / .6); }
+.warm i { background: radial-gradient(closest-side, rgb(232 102 73 / .3), rgb(115 63 103 / .2) 45%, rgb(115 63 103 / 0)); }
+.card :is(h2, h3), .step :is(h2, h3) { font-weight: 600; }
+.card p { color: rgb(248 241 230 / .84); text-wrap: pretty; }
+@media (min-width: 960px) {
+  .card { min-height: calc(320 * var(--u)); padding: calc(28 * var(--u)) calc(28 * var(--u)) 0; }
+  .card-arrow { right: calc(30 * var(--u)); }
+  .card :is(h2, h3) { margin-top: calc(48 * var(--u)); }
+  .card p { margin-top: calc(14 * var(--u)); font-size: max(1.0625rem, calc(19 * var(--u))); line-height: 1.42; }
+  .card-foot { min-height: calc(56 * var(--u)); }
+  .step p { max-width: 24ch; margin-top: calc(10 * var(--u)); font-size: max(1.0625rem, calc(18 * var(--u))); line-height: 1.42; }
+}
+
+/* Sin llamas al pie, estas secciones no necesitan lugar extra */
+.section-steps, #etapas, #despues { padding-bottom: var(--seccion); }
+
+/* Secciones oscuras seguidas: el aire de una alcanza para separar las dos */
+.section:not(.tono-claro) + .section:not(.tono-claro) { padding-top: 0; }
+
+.product-img { filter: saturate(.85); }
+.panel::after { box-shadow: 0 0 34px 0 rgb(232 102 73 / .6), 0 0 0 1px var(--ambar); }
+
+
+/* ---------- 6. Sección clara: papel, con corte limpio ---------- */
+
+.section.tono-claro { background: var(--papel); }
+.tono-claro .tono { color: rgb(34 42 53 / .62); }
+.tono-claro .punto { color: var(--brasa); }
+.tono-claro .member-photo { box-shadow: none; }
+
+
+/* ---------- 7. Cierre y pie ---------- */
+
+.closing { padding-block: 84px 210px; background: var(--granito); }
+.tono-claro + .closing { padding-top: 96px; }
+.closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 34px; }
+.closing-copy .link { margin-top: 0; }
+
+@media (min-width: 960px) {
+  .closing { padding-block: calc(150 * var(--u)) calc(330 * var(--u)); }
+  .closing-grid { display: block; min-height: 0; }
+  .closing-copy h2 { font-size: calc(92 * var(--u)); }
+  .closing-actions { margin-top: calc(42 * var(--u)); }
+  .footer { padding-top: calc(40 * var(--u)); }
+}
+
+
+/* ---------- 8. Menos movimiento ----------
+   relieve.js dibuja un único cuadro quieto; acá no hace falta nada más. */
+
+
+/* ---------- 9. Celular: más velo donde el texto pisa el relieve ---------- */
+
+.hero { background: var(--granito); }
+@media (max-width: 959.98px) {
+  .hero-team .relieve { opacity: .5; }
+  .hero .relieve::after { background: var(--grano), linear-gradient(to top, var(--granito) 0, rgb(34 42 53 / .8) 9%, rgb(34 42 53 / 0) 24%); }
+}
+@media (max-width: 959.98px) and (orientation: landscape) {
+  .hero .relieve { opacity: .42; }
+  .hero .lead { max-width: 27ch; }
+}

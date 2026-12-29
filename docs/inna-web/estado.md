@@ -97,6 +97,17 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - *Comprobado:* Chrome a 1440 y 390 en las 5 rutas y la de error, sin errores de consola ni desbordes; menú de celular, compra de prueba, enlaces de WhatsApp y formulario de Contacto funcionando.
 - **Pasajes suaves (mismo día):** el encabezado al bajar es un velo que se desvanece (sin placa con borde ni desenfoque); la imagen de las llamas se funde arriba y abajo; el papel de Servicios entra y sale por la arena cálida en un tramo largo. `?v=` a 25.
 
+## Rama `rubeka` (2026-12-29)
+- **Qué es:** sale de `steampunk`, que pasa a llamarse `rubeka`. Pedido: la landing publicada no convence; volver al estilo de la maqueta de Figma, con vida pero menos cargada y más profesional.
+- **Un solo elemento vivo:** la sierra térmica de la maqueta, dibujada por `public/js/relieve.js` en la portada de Inicio, Quiénes somos, la 404 y los cierres. Respira despacio y cada 9 s un pulso de calor recorre una curva de nivel. No sigue al puntero, se frena fuera de pantalla y queda quieta con "menos movimiento".
+- **Qué se sacó:** imágenes de fondo por sección, grano fuerte, líneas de columna, fundidos largos, círculo de WhatsApp con destello, llamados en mayúscula subrayada.
+- **Qué volvió de la maqueta:** granito `#222a35`, títulos a la izquierda, píldora ámbar, brasas en Servicios y Contacto, foco de calor en Cómo trabajamos.
+- **Qué quedó de Estudio:** títulos en dos tonos y punto de calor. `estudio.css` pasó a ser `rubeka.css`.
+- **Textos de Inicio:** se tomaron de `main` los de la bajada, tarjetas, compra de prueba y pasos.
+- `?v=` a 26.
+- **Antes de publicar:** esta rama está 23 commits atrás de `main`. Falta traer los datos de contacto nuevos (email, Instagram, dos teléfonos; el WhatsApp de `main` lleva el 9: `5492494371168`), el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
+- **Sin comprobar:** el archivo "INNA (Copia)" de Figma, nodo 2004-426. Se trabajó con las capturas de `docs/design-refs/`. Tampoco Safari, Firefox ni celulares reales.
+
 ## Pendientes para confirmar con Nahuel
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
 - **Tercer integrante en la portada:** el lugar de la maqueta sigue preparado en `equipo` (`Integrante 03`, `publicado: false`). Benjamín entra como colaborador en `/quienes-somos`, no como fundador de Inicio.
