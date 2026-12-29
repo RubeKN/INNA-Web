@@ -167,7 +167,7 @@
 /* ---------- 8. Celular ---------- */
 
 @media (max-width: 959.98px) and (orientation: portrait) {
-  .hero-process .mosaico { opacity: .5; }
+  .hero-process .mosaico { opacity: .4; }
 }
 @media (max-width: 959.98px) and (orientation: landscape) {
   .hero:not(.hero-home) .mosaico, .closing .mosaico { opacity: .4; }
