@@ -1,0 +1,322 @@
+/* ==========================================================================
+   INNA · El recorrido
+   Capa sobre styles.css y estudio.css: un solo fondo continuo por página,
+   que baja de la cumbre a la puerta del negocio.
+
+   1. Medidas          4. Ladera          7. Trabajos       10. Páginas internas
+   2. Tramos           5. Tarjetas        8. Puerta y pie   11. Movimiento
+   3. Portada          6. Piedras         9. Gota de calor
+   ========================================================================== */
+
+/* ---------- 1. Medidas ----------
+   En escritorio el contenido ocupa siempre el 90 % del ancho: así las columnas
+   caen en el mismo lugar que el dibujo del fondo en cualquier pantalla. */
+:root {
+  --eje: 50%;                       /* por dónde baja el hilo de calor en las uniones */
+  --vidrio: rgb(18 20 29 / .97);     /* placas sobre el fondo */
+  --letra: rgb(255 241 220 / .9);   /* párrafos sobre el fondo */
+  --halo: 0 0 3px rgb(15 18 24 / .95), 0 0 9px rgb(15 18 24 / .95), 0 0 20px rgb(15 18 24 / .85), 0 0 36px rgb(15 18 24 / .6);   /* sombra oscura alrededor de la letra */
+}
+@media (min-width: 960px) { :root { --ancho: 2100px; --eje: 73.5%; } }
+
+
+/* ---------- 2. Tramos ----------
+   Cada sección lleva un tramo del mismo dibujo. La imagen se estira con la
+   sección (object-fit: fill) y en las uniones todo pasa a plomo: por eso la
+   figura no se corta aunque cambie el largo del texto. */
+.tramo { position: absolute; z-index: -1; inset: 0 0 -1px; pointer-events: none; background: var(--honda); }
+.tramo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; }
+.tramo::after { content: ""; position: absolute; inset: 0; background: var(--grano-fuerte); }
+
+.recorrido .section::before { content: none; }
+.recorrido .hero { overflow: visible; }
+.recorrido :is(.lead, .section-head p, .closing-copy p, .service-copy > p, .prose p) { color: var(--letra); }
+.recorrido .tono { color: rgb(255 229 183 / .58); }
+.recorrido .sample-note { color: rgb(255 241 220 / .88); }
+
+
+/* ---------- 3. Portada: la cumbre ---------- */
+.recorrido .hero-home .hero-inner { justify-content: flex-start; padding-block: 7svh 31svh; }
+.recorrido :is(.hero-home, .hero-team) .hero-foot b { display: none; }
+.recorrido .hero-home .lead { max-width: 33ch; text-wrap: balance; }
+.recorrido .hero-home .hero-actions .btn { min-width: 0; }
+.recorrido .hero-foot { color: #ffeed3; }
+/* En tableta y con el celular acostado el dibujo se estira y algo encendido puede quedar detrás de la letra chica */
+@media (min-width: 600px) and (max-width: 1179.98px) {
+  .recorrido :is(.hero-foot, .hero-process .steps, .hero-trabajos .lead, .faq details p) { text-shadow: var(--halo); }
+}
+.recorrido .hero-foot::before { background: rgb(255 229 183 / .14); }
+.recorrido + .footer .footer-bottom { color: rgb(255 229 183 / .66); }
+@media (min-width: 960px) {
+  .recorrido .hero-home .hero-inner { padding-block: calc(148 * var(--u)) calc(212 * var(--u)); }
+  .recorrido .hero-home h1 { font-size: calc(136 * var(--u)); }
+  .recorrido .hero-home .lead { margin-top: calc(26 * var(--u)); }
+  .recorrido .hero-home .hero-actions { margin-top: calc(30 * var(--u)); }
+  .recorrido .hero-home .lead { max-width: 40ch; }
+}
+@media (min-width: 1180px) { .recorrido :is(.hero-home, .hero-team) .hero-foot b { display: revert; } }
+/* En Contacto el pie de la portada cae sobre los adoquines encendidos: guarda el lugar, no se muestra */
+.recorrido .hero-contact .hero-foot a { visibility: hidden; }
+@media (max-width: 1179.98px) { .recorrido .hero-contact .hero-foot { visibility: hidden; } }
+
+
+/* ---------- 4. Ladera: tres hilos que se juntan ---------- */
+.frase {
+  color: var(--marfil);
+  font-size: clamp(2rem, 8.4vw, 3rem); font-weight: 500; letter-spacing: -.048em; line-height: 1.05;
+  text-wrap: pretty;
+}
+.frase-sigue { max-width: 32ch; margin-top: 26px; color: var(--letra); font-size: var(--t-bajada); line-height: 1.4; }
+.section-ladera { padding-bottom: 580px; }
+.section-arroyo { padding-top: 260px; }
+.section-circuit { padding-top: 340px; }
+.section-steps { padding-bottom: var(--seccion); }
+.section-team { padding-bottom: 200px; }
+.hilos { position: absolute; inset: 0; pointer-events: none; }
+.hilos span {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%);
+  color: rgb(255 229 183 / .78); font-size: max(.875rem, calc(16 * var(--u))); font-weight: 500; line-height: 1;
+  white-space: nowrap;
+}
+.hilos span:nth-child(1) { --x: 18.5; --y: 47; }
+.hilos span:nth-child(2) { --x: 54; --y: 43.6; }
+.hilos span:nth-child(3) { --x: 72.5; --y: 50.2; }
+@media (min-width: 960px) {
+  .section-ladera { padding-block: calc(190 * var(--u)) calc(340 * var(--u)); }
+  .section-arroyo { padding-top: calc(330 * var(--u)); }
+  .section-circuit { padding-top: max(112px, calc(150 * var(--u))); }
+  .section-steps { padding-bottom: calc(var(--seccion) + 24 * var(--u)); }
+  .frase { max-width: 46vw; font-size: clamp(2.9rem, 4.15vw, 5.25rem); }
+  .frase-sigue { max-width: 36ch; margin-top: calc(38 * var(--u)); }
+  .hilos span:nth-child(1) { --x: 61.6; --y: 25; }
+  .hilos span:nth-child(2) { --x: 76.3; --y: 18; }
+  .hilos span:nth-child(3) { --x: 90.8; --y: 28; }
+}
+
+
+/* ---------- 5. Tarjetas y paneles sobre el arroyo y el lago ---------- */
+.recorrido .card {
+  --borde: rgb(255 229 183 / .2);
+  background: linear-gradient(180deg, rgb(25 26 38 / .95), rgb(16 18 25 / .95));
+}
+.recorrido .card-num { color: var(--naranja); }
+.recorrido .card-foot { color: rgb(255 229 183 / .62); }
+.section-arroyo .card { padding-top: 0; }
+.card-pieza {
+  display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: 0 -22px 18px;
+  border-radius: calc(var(--r-tarjeta) * .7 - 1px) calc(var(--r-tarjeta) * .7 - 1px) 0 0;
+}
+.section-arroyo .card-arrow { top: auto; bottom: 16px; }
+.recorrido .panel { border-color: rgb(255 229 183 / .2); background: var(--vidrio); }
+.recorrido .panel.shop { background: var(--papel); }
+.recorrido :is(.option span, .form) { background-color: var(--vidrio); }
+.recorrido .option input:checked + span { background-color: var(--ambar); }
+.recorrido .segment:not([aria-pressed="true"]) { background: rgb(18 20 29 / .86); }
+@media (min-width: 960px) and (max-width: 1279.98px) { .recorrido .segments { flex-wrap: nowrap; } .recorrido .segment { padding-inline: 12px; } }
+.recorrido .viewer-frame { box-shadow: 0 0 0 1px rgb(255 205 134 / .7), 0 30px 80px -30px rgb(232 102 73 / .7); }
+@media (min-width: 960px) {
+  .card-pieza { width: calc(100% + 48 * var(--u)); margin: 0 calc(-24 * var(--u)) calc(20 * var(--u)); }
+  .section-arroyo .card :is(h2, h3) { margin-top: calc(14 * var(--u)); }
+  .section-arroyo .card p { margin-top: calc(12 * var(--u)); margin-bottom: calc(26 * var(--u)); }
+  .section-arroyo .card-arrow { bottom: calc(14 * var(--u)); right: calc(24 * var(--u)); }
+}
+
+
+/* ---------- 6. Piedras: una por paso ---------- */
+:root { --piedra: max(84px, 21.5vw); }
+.piedra { display: block; width: var(--piedra); height: auto; }
+.steps-piedras { gap: 34px; }
+.steps-piedras .step { grid-template-columns: var(--piedra) minmax(0, 1fr); gap: 0 max(18px, 4.6vw); padding-top: 0; }
+.steps-piedras .step::before, .steps-piedras .step::after { content: none; }
+.steps-piedras .piedra { grid-row: 1 / 4; align-self: center; }
+.steps-piedras .step-num { grid-column: 2; line-height: 1.3; }
+.steps-piedras .step :is(h2, h3) { grid-column: 2; margin-top: 2px; }
+.recorrido .step p { color: rgb(255 241 220 / .78); }
+.recorrido .step-num { color: var(--naranja); }
+.recorrido .hero-process .step-num { color: var(--ambar); } /* en la portada el arroyo pasa cerca del 04 */
+@media (min-width: 960px) {
+  .steps-piedras { gap: calc(24 * var(--u)); }
+  .steps-piedras .piedra { width: 74%; margin: 0 0 calc(40 * var(--u)) -3%; }
+  .steps-piedras .step p { max-width: 24ch; line-height: 1.35; }
+  .recorrido .section-steps .section-head-wide { display: block; }
+  .recorrido .section-steps .section-head-wide .link { margin-top: calc(26 * var(--u)); }
+  .recorrido .section-team { padding-bottom: calc(250 * var(--u)); }
+}
+
+
+/* ---------- 7. Trabajos: ventanas encendidas ----------
+   Escondida hasta que haya proyectos reales (js/data/trabajos.js). */
+.ventanas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 26px; }
+@media (max-width: 599.98px) { .ventanas[data-ventanas="3"] .ventana:nth-child(3) { display: none; } }
+.ventana { display: block; color: inherit; text-decoration: none; }
+.ventana-vidrio {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 999px 999px 4px 4px;
+  background: linear-gradient(180deg, #12151d, #1b1b27 60%, #221d2b);
+  box-shadow: 0 0 0 1px rgb(255 229 183 / .2), 0 0 0 9px rgb(15 18 24 / .7), 0 0 0 10px rgb(255 229 183 / .12);
+}
+.ventana-vidrio img { width: 100%; height: 100%; object-fit: cover; }
+.ventana.is-on .ventana-vidrio { box-shadow: 0 0 0 1px rgb(255 205 134 / .8), 0 0 0 9px rgb(15 18 24 / .7), 0 0 0 10px rgb(255 205 134 / .4), 0 0 90px 6px rgb(232 102 73 / .45); }
+.ventana strong { display: block; margin-top: 28px; color: var(--marfil); font-size: var(--t-sub); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+.ventana small { display: block; margin-top: 6px; color: rgb(255 241 220 / .88); font-size: max(1rem, calc(18 * var(--u))); line-height: 1.4; }
+@media (min-width: 600px) { .ventanas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(90 * var(--u)) calc(64 * var(--u)); } }
+.recorrido #lista { padding-bottom: 250px; }
+@media (min-width: 960px) { .recorrido #lista { padding-bottom: calc(300 * var(--u)); } }
+
+
+/* ---------- 8. La puerta y el pie ---------- */
+.recorrido .closing { overflow: visible; overflow-x: clip; background: none; }
+.closing-puerta { position: relative; display: grid; place-items: center; height: 480px; }
+.recorrido .destello {
+  left: 50%; top: 54%; width: 560px; height: 560px;
+  background: radial-gradient(closest-side, rgb(255 182 83 / .42), rgb(232 102 73 / .24) 42%, rgb(115 63 103 / .12) 70%, rgb(115 63 103 / 0));
+  -webkit-mask-image: none; mask-image: none;
+}
+.puerta {
+  position: relative; display: grid; align-content: center; justify-items: center; gap: 14px;
+  width: 232px; height: 352px; padding-top: 46px; border-radius: 116px 116px 3px 3px;
+  background: radial-gradient(ellipse 96% 78% at 50% 74%, #fff3dc 0, #ffe0ab 26%, #ffcd86 44%, #ffb653 63%, #f08a4c 82%, #e86649 100%);
+  color: #221a22; font-size: 1.375rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.08; text-align: center; text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: transform var(--rapido) var(--ease-out);
+}
+.puerta .icon { width: 34px; height: 34px; }
+/* El marco: un arco de piedra con su clave */
+.puerta::before {
+  content: ""; position: absolute; inset: -33.8px -33.8px 0; pointer-events: none;
+  background: url("/img/recorrido/arco.svg?v=28") 0 0 / 100% 100% no-repeat;
+}
+.puerta:active { transform: scale(.985); }
+.puerta:focus-visible { outline-offset: 8px; }
+.recorrido + .footer { margin-top: 0; background: none; isolation: isolate; }
+.recorrido + .footer::before { content: none; }
+.recorrido + .footer .footer-bottom { padding-right: 76px; }
+@media (min-width: 960px) {
+  .recorrido .closing-grid { grid-template-columns: minmax(0, 1fr) 43.05vw; }
+  .recorrido .hero-contact .hero-grid { grid-template-columns: minmax(0, 1fr) 39.8vw; }
+  .closing-puerta { height: calc(700 * var(--u)); }
+  .recorrido .destello { width: calc(980 * var(--u)); height: calc(980 * var(--u)); }
+  .puerta { width: calc(330 * var(--u)); height: calc(500 * var(--u)); padding-top: calc(70 * var(--u)); border-radius: calc(165 * var(--u)) calc(165 * var(--u)) 4px 4px; font-size: calc(31 * var(--u)); gap: calc(20 * var(--u)); }
+  .puerta .icon { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+  .puerta::before { inset: calc(-48 * var(--u)) calc(-48 * var(--u)) 0; }
+}
+
+@media (min-width: 600px) and (max-width: 959.98px) {
+  .closing-puerta { height: 600px; }
+  .puerta { width: 330px; height: 470px; padding-top: 64px; border-radius: 165px 165px 4px 4px; font-size: 1.75rem; }
+  .puerta .icon { width: 44px; height: 44px; }
+  .puerta::before { inset: -48px -48px 0; }
+}
+
+
+/* ---------- 10. Páginas internas ---------- */
+/* El nombre va sobre la foto, así no tapa el cielo */
+.recorrido .team { align-items: start; }
+.recorrido .member { position: relative; }
+.recorrido .member-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to bottom, rgb(15 18 24 / 0), rgb(15 18 24 / .82)); }
+.recorrido .member figcaption { position: absolute; left: 14px; bottom: 12px; margin: 0; color: var(--marfil); }
+@media (min-width: 960px) and (max-width: 1179.98px) {
+  .recorrido .service-auto-top { display: block; }
+  .recorrido .service-auto-top .btn { margin-top: 14px; }
+  .recorrido .service-auto-top .h2 { max-width: 40vw; }
+}
+@media (max-width: 379.98px) { .recorrido .btn-line { font-size: .875rem; letter-spacing: .02em; } } /* así el llamado más largo entra en un renglón */
+/* Página de error en tableta y con el celular acostado: el dibujo de escritorio, sin deformar la piedra */
+@media (min-width: 600px) and (max-width: 959.98px) {
+  .hero-lost > .tramo img { object-fit: cover; object-position: 92% 100%; }
+  .hero-lost .hero-inner { align-items: flex-start; text-align: left; }
+  .hero-lost .hero-actions { justify-content: flex-start; }
+}
+/* Cómo trabajamos: las piedras reemplazan al termómetro, el hilo pasa por detrás */
+#etapas { padding-bottom: 330px; }
+.recorrido .section-faq { padding-bottom: 300px; }
+.recorrido .section-values { padding-bottom: 230px; }
+.recorrido :is(#desarrollo-web, #sistemas, #automatizacion) { padding-top: 136px; } /* lugar para la vuelta que da el hilo entre un servicio y otro */
+.recorrido #automatizacion { padding-bottom: 300px; }
+.recorrido .hero-services .cards { margin-top: 230px; }
+.recorrido .stages::before, .recorrido .stages::after, .recorrido .stage::before, .recorrido .stage::after { content: none; }
+.recorrido .stage { grid-template-columns: var(--piedra) minmax(0, 1fr); gap: 12px max(18px, 4.6vw); padding: 0 0 54px; }
+.recorrido .stage > * { grid-column: 2; }
+.recorrido .stage .piedra { grid-column: 1; grid-row: 1 / 4; align-self: start; margin-top: 4px; }
+.recorrido .stage p { color: var(--letra); }
+.recorrido .stage .stage-gets { color: rgb(255 241 220 / .8); }
+.recorrido .faq { border-bottom-color: rgb(255 229 183 / .34); }
+.recorrido .faq details { border-top-color: rgb(255 229 183 / .34); }
+.recorrido .faq summary { color: rgb(255 241 220 / .84); }
+.recorrido .faq details p { color: var(--letra); }
+.recorrido .faq details:last-of-type p { text-shadow: var(--halo); } /* al abrirse queda cerca de los adoquines encendidos */
+.recorrido .colaborador { border-color: rgb(255 229 183 / .2); background: var(--vidrio); }
+.recorrido .value { border-top-color: rgb(255 229 183 / .3); }
+.recorrido .values { border-bottom-color: rgb(255 229 183 / .3); }
+.recorrido .value dt { color: var(--marfil); font-weight: 500; }
+.recorrido .value dd { color: var(--letra); }
+.recorrido .form { border-color: rgb(255 205 134 / .5); }
+@media (min-width: 960px) {
+  .recorrido :is(#desarrollo-web, #sistemas, #automatizacion) { padding-top: var(--seccion); }
+  .recorrido .hero-services .cards { margin-top: calc(90 * var(--u)); }
+  .recorrido .hero-team .claim { margin-top: calc(62 * var(--u)); }
+  .recorrido .member figcaption { left: calc(20 * var(--u)); bottom: calc(18 * var(--u)); }
+  .recorrido .hero-process .hero-inner { display: flex; flex-direction: column; padding-bottom: clamp(90 * var(--u), 35.6svh - 230 * var(--u), 190 * var(--u)); }
+  .recorrido .hero-process .steps { margin-top: auto; }
+  .recorrido .stage { grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.12fr) minmax(0, .85fr) calc(230 * var(--u)); gap: calc(40 * var(--u)); align-items: center; min-height: calc(270 * var(--u)); padding: 0; }
+  .recorrido .stage > * { grid-column: auto; }
+  .recorrido .stage .piedra { order: 4; grid-column: auto; grid-row: auto; align-self: center; width: 100%; margin: 0; }
+  #etapas { padding-bottom: calc(400 * var(--u)); }
+  .recorrido .section-faq { padding-bottom: max(318px, calc(340 * var(--u))); }
+  .recorrido #automatizacion { padding-bottom: calc(240 * var(--u)); }
+  .recorrido .section-values { padding-bottom: calc(300 * var(--u)); }
+}
+
+
+/* ---------- 11. Movimiento ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .puerta { transition: transform var(--rapido) var(--ease-out), filter 260ms ease; }
+  .puerta:hover { filter: brightness(1.06) saturate(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .puerta { transition: none; } .puerta:active { transform: none; } }
+
+
+/* ---------- 9. La gota y las ondas del lago ---------- */
+.recorrido { position: relative; }
+.gota { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.gota::before, .gota::after { content: ""; position: absolute; border-radius: 50%; }
+.gota::before { inset: -92px; background: radial-gradient(closest-side, rgb(255 229 183 / .55), rgb(255 182 83 / .26) 26%, rgb(232 102 73 / .12) 58%, rgb(232 102 73 / 0)); }
+.gota::after { inset: -9px; background: radial-gradient(closest-side, #fffaf0 0 42%, rgb(255 229 183 / .85) 62%, rgb(255 205 134 / 0)); }
+.tramo .onda { position: absolute; z-index: 1; width: 1500px; height: 840px; border: 2px solid rgb(255 205 134 / .85); border-radius: 50%; opacity: 0; }
+.section-circuit > .tramo { overflow: clip; }
+@media (max-width: 959.98px) {
+  .gota::before { inset: -54px; }
+  .gota::after { inset: -6px; }
+  .tramo .onda { width: 760px; height: 560px; }
+}
+
+
+/* ---------- Contacto: el formulario es la vidriera prendida ---------- */
+.recorrido .form {
+  color-scheme: light; border-color: rgb(255 241 214 / .9); color: #221a22;
+  background: linear-gradient(180deg, #fff6e6, #ffe7c1);
+  box-shadow: 0 0 0 9px #33182c, 0 0 0 10px #ffb653, 0 0 110px 14px rgb(232 102 73 / .42);
+}
+.recorrido .form h2 { color: #1d1820; }
+.recorrido .form .punto { color: #d4502a; text-shadow: none; }
+.recorrido .form :is(label, legend) { color: #2b222b; }
+.recorrido .field input, .recorrido .field textarea { border-color: rgb(34 26 34 / .3); background: #fffdf8; color: #221a22; caret-color: #d4502a; }
+.recorrido .field :is(input, textarea)::placeholder { color: #6f6269; opacity: 1; }
+.recorrido .field :is(input, textarea):hover { border-color: rgb(34 26 34 / .6); }
+.recorrido .field :is(input, textarea):focus-visible { border-color: #c8482a; box-shadow: 0 0 0 1px #c8482a, 0 0 22px 0 rgb(255 182 83 / .7); }
+.recorrido .field input:-webkit-autofill { -webkit-text-fill-color: #221a22; box-shadow: inset 0 0 0 100px #fffdf8; }
+.recorrido .field.has-error :is(input, textarea) { border-color: #b3341a; }
+.recorrido .field-error { color: #96290f; }
+.recorrido .form :is(.form-note, .form-status, .form-wa-opciones label) { color: #51434b; }
+.recorrido .form :is(.form-note, .form-status) a { color: #96290f; }
+.recorrido .form-wa label { border-color: rgb(34 26 34 / .3); background: #fffdf8; color: #221a22; }
+.recorrido .form-wa label:has(input:checked) { border-color: #c8482a; }
+.recorrido .form-wa input { accent-color: #c8482a; }
+.recorrido .form-topic { border-color: #c8482a; }
+.recorrido .form-status { background: #fffdf8; }
+.recorrido .form .btn-amber {
+  justify-content: space-between; min-height: 56px; padding: 0 24px; border-radius: 999px;
+  background: #221a22; color: #ffe5b7; box-shadow: none; transition: background-color 160ms ease, transform var(--rapido) var(--ease-out);
+}
+.recorrido .form .btn-amber:hover { background: #3a1f33; }
+.recorrido #despues { padding-bottom: 96px; }
+@media (min-width: 960px) { .recorrido #despues { padding-bottom: calc(170 * var(--u)); } .recorrido .form .btn-amber { min-height: calc(60 * var(--u)); padding: 0 calc(28 * var(--u)); } }
+.recorrido .form :focus-visible { outline-color: #c8482a; }

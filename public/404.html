@@ -24,12 +24,15 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=27" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=27" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=27">
+  <link rel="icon" href="/img/favicon.png?v=28" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=28" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=28">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=27">
-  <link rel="stylesheet" href="/css/estudio.css?v=27">
+  <link rel="stylesheet" href="/css/styles.css?v=28">
+  <link rel="stylesheet" href="/css/estudio.css?v=28">
+  <link rel="stylesheet" href="/css/recorrido.css?v=28">
+  <link rel="preload" as="image" type="image/avif" href="/img/recorrido/movediza-movil.avif?v=28" media="(max-width: 599.98px)">
+  <link rel="preload" as="image" type="image/avif" href="/img/recorrido/movediza.avif?v=28" media="(min-width: 600px)">
   <script>
     document.documentElement.classList.add("js");
     /* Si el fundido entre páginas se corta, por ejemplo al girar el celular, la página se muestra igual y sin errores */
@@ -43,44 +46,55 @@
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=27" width="132" height="42" alt=""></a>
+      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=28" width="132" height="42" alt=""></a>
       <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
         <a href="/">Inicio</a>
         <a href="/servicios">Servicios</a>
         <a href="/quienes-somos">Quiénes somos</a>
         <a href="/como-trabajamos">Cómo trabajamos</a>
-        <a class="btn btn-amber nav-cta" href="/contacto">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=27#flecha"/></svg></a>
+        <a class="btn btn-amber nav-cta" href="/contacto">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=28#flecha"/></svg></a>
       </nav>
     </div>
   </header>
 
-  <main id="contenido" tabindex="-1">
+  <main id="contenido" class="recorrido" data-recorrido="movediza" tabindex="-1">
 
     <section class="hero hero-home hero-lost" data-sin-flotante>
-      <div class="fondo fondo-corriente" aria-hidden="true"><img src="/img/fondos/corriente.webp" width="1920" height="1200" alt="" fetchpriority="high" decoding="async"></div>
+      <div class="tramo" data-tramo="movediza" aria-hidden="true"><picture>
+        <source media="(max-width: 599.98px)" type="image/avif" srcset="/img/recorrido/movediza-movil.avif?v=28" width="1080" height="2337">
+        <source media="(max-width: 599.98px)" srcset="/img/recorrido/movediza-movil.webp?v=28" width="1080" height="2337">
+        <source type="image/avif" srcset="/img/recorrido/movediza.avif?v=28">
+        <img src="/img/recorrido/movediza.webp?v=28" width="1800" height="1131" alt="" fetchpriority="high" decoding="async">
+      </picture></div>
       <div class="container hero-inner">
         <p class="eyebrow">Error 404</p>
-        <h1>Esta página<br> no existe<span class="punto">.</span></h1>
-        <p class="lead">Puede que el enlace esté mal escrito <br class="only-wide">o que la página haya cambiado de lugar.</p>
+        <h1>Esta página<br> se movió<span class="punto">.</span></h1>
+        <p class="lead">Puede que el enlace esté mal escrito o que la hayamos cambiado de lugar.</p>
         <div class="hero-actions">
-          <a class="btn btn-amber" href="/">Volver al inicio <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=27#flecha"/></svg></a>
-          <a class="btn btn-line" href="/contacto">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=27#flecha"/></svg></a>
+          <a class="btn btn-amber" href="/">Volver al inicio <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=28#flecha"/></svg></a>
+          <a class="btn btn-line" href="/contacto">Contacto <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=28#flecha"/></svg></a>
         </div>
       </div>
       <div class="container hero-foot">
         <span>Tandil, Argentina<b>&nbsp; /&nbsp; INNA</b></span>
-        <a href="/servicios">Ver servicios <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=27#flecha"/></svg></a>
+        <a href="/servicios">Ver servicios <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=28#flecha"/></svg></a>
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-sin-flotante>
+    <div class="tramo" data-tramo="movediza-pie" aria-hidden="true"><picture>
+      <source media="(max-width: 599.98px)" type="image/avif" srcset="/img/recorrido/movediza-pie-movil.avif?v=28" width="1080" height="2827">
+      <source media="(max-width: 599.98px)" srcset="/img/recorrido/movediza-pie-movil.webp?v=28" width="1080" height="2827">
+      <source type="image/avif" srcset="/img/recorrido/movediza-pie.avif?v=28">
+      <img src="/img/recorrido/movediza-pie.webp?v=28" width="1800" height="790" alt="" loading="lazy" decoding="async">
+    </picture></div>
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=27" width="132" height="42" alt=""></a>
+          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=28" width="132" height="42" alt=""></a>
           <p>Desde las sierras<span class="punto">.</span><span class="tono"> Conectamos ideas y negocios.</span></p>
         </div>
         <nav class="footer-links" aria-label="Pie de página">
@@ -107,16 +121,19 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
-        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=27#arriba"/></svg></a>
+        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=28#arriba"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=27#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=27#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=28#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=28#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=27" defer></script>
-  <script src="/js/data/equipo.js?v=27" defer></script>
-  <script src="/js/main.js?v=27" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/data/contacto.js?v=28" defer></script>
+  <script src="/js/data/equipo.js?v=28" defer></script>
+  <script src="/js/data/trabajos.js?v=28" defer></script>
+  <script src="/js/data/hilos.js?v=28" defer></script>
+  <script src="/js/main.js?v=28" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/recorrido.js?v=28" defer></script>
 </body>
 </html>

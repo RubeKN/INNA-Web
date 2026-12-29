@@ -6,6 +6,7 @@
 **Rediseño aprobado por Nahuel y publicado en `nyn-web.vercel.app` el 2026-12-20.** Las fases 0, 1, 2 y 4 se hicieron juntas porque Nahuel lo pidió así el 2026-12-19; la regla de una fase por vez sigue valiendo para lo que viene.
 El 2026-12-20 a la noche se sumaron los fondos térmicos en todas las secciones, las ondas de Cómo trabajamos y los retratos nuevos, y se publicó (sesión 3).
 Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Clientes) espera casos reales. De la fase 5 falta el dominio propio.
+**Versión alternativa en la rama `recorrido` (2026-12-28):** textos nuevos y un solo fondo continuo por página. Está para que Nahuel la revise; `main` no se tocó. Ver la sección de esa rama más abajo.
 
 ## Estado real del repo (`RubeKN/INNA-Web`)
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
@@ -97,7 +98,24 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - *Comprobado:* Chrome a 1440 y 390 en las 5 rutas y la de error, sin errores de consola ni desbordes; menú de celular, compra de prueba, enlaces de WhatsApp y formulario de Contacto funcionando.
 - **Pasajes suaves (mismo día):** el encabezado al bajar es un velo que se desvanece (sin placa con borde ni desenfoque); la imagen de las llamas se funde arriba y abajo; el papel de Servicios entra y sale por la arena cálida en un tramo largo. `?v=` a 25.
 
+## Rama `recorrido`: un solo fondo por página (2026-12-28)
+- **Qué es:** pedido de Nahuel. Una versión alternativa que sale de `main`. Cada página lleva un único dibujo vertical que baja de la cumbre a la puerta del negocio, y los textos se reescribieron para que digan lo mismo que muestra el fondo. Los textos, etapa por etapa, están en `docs/inna-web/recorrido.md`.
+- **Decisiones de Nahuel:** las figuras no se cortan entre secciones, se estiran; el color del estilo térmico al máximo sin perder seriedad; Tandil como guiño; sin plazos ni precios; Trabajos hecha pero escondida, sin ningún proyecto cargado.
+- **Cómo funciona el fondo:** cada sección trae un `.tramo` con su pedazo del dibujo (`public/img/recorrido/`, AVIF y WebP, versión de escritorio y de celular). La imagen se estira con la sección (`object-fit: fill`) y en las uniones encaja justo con la siguiente. El grano lo pone el CSS. Los tramos `puerta` y `pie` son los mismos en Inicio, Servicios, Quiénes somos y Cómo trabajamos.
+- **Qué es real:** el horizonte de Inicio, Quiénes somos y Trabajos es el perfil de las sierras visto desde el centro de Tandil, y las curvas de nivel de Inicio son las del relieve al sur de la ciudad (datos de elevación públicos, con la altura exagerada para que se lea).
+- **Archivos nuevos:** `css/recorrido.css` (capa sobre `estudio.css`), `js/recorrido.js` (la gota que baja por el hilo, las ondas de la compra de prueba y el interruptor de Trabajos), `js/data/hilos.js` (por dónde pasa el hilo; lo genera el programa que dibuja los fondos), `js/data/trabajos.js`, `trabajos.html` e `img/og/recorrido-*.jpg`.
+- **Trabajos:** se prende en `js/data/trabajos.js` (`visible: true` y al menos un proyecto con `publicado: true`). Apagada no aparece en Inicio, ni en el menú ni en el pie, y `/trabajos` lleva a Inicio. Para mirarla: `/trabajos?ver=borrador`.
+- **Tableta y celular acostado (600 a 959 px):** usan el dibujo de celular, estirado; por eso las piedras y las columnas de texto de los pasos crecen con el ancho. La página de error es la excepción: usa el de escritorio, para no deformar la piedra. La letra chica que puede quedar sobre algo encendido lleva una sombra oscura (`--halo`).
+- **El dibujo esquiva el texto:** los hilos pasan por los huecos entre columnas y, en el celular, por los bordes. Si se agrega un texto donde hoy pasa un hilo, conviene mover el hilo y no taparlo, porque taparlo deja un corte a la vista.
+- **Si cambia un texto:** el fondo se estira solo. Si cambia mucho el alto o la columna de una sección, conviene volver a dibujar ese tramo. El programa que los dibuja está en el repo privado del estilo.
+- **Peso de los fondos (AVIF):** Inicio 390 KB en escritorio y 472 KB en celular; las demás, entre 40 y 330 KB. Se cargan al bajar, salvo el de la portada.
+- **Para medir el contraste:** no alcanza con una captura de página entera, porque a veces sale antes de que carguen los fondos y todo parece legible. Hay que esperar a que se decodifiquen y capturar pantalla por pantalla.
+- **No cambia:** datos de contacto, logo, `vercel.json`, `package.json`, `styles.css`, `estudio.css`, `main.js` ni `ejemplos.js`.
+- *Comprobado (Chromium):* siete páginas en catorce tamaños, de 320 a 2560 px, celular acostado incluido: sin desbordes ni errores de consola. Contraste de cada renglón medido sobre la captura en ocho tamaños, de 360 a 1920 px, con tableta y celular acostado: solo quedan bajo el mínimo un rótulo de la página de error con el celular acostado y dos de Trabajos, que está escondida. Las respuestas de las preguntas frecuentes, medidas abiertas. Formulario, compra de prueba, enlaces de WhatsApp, versión sin JavaScript y con menos movimiento.
+- *Sin comprobar:* Safari, Firefox y celulares reales; la fluidez de la gota en un teléfono de gama baja.
+
 ## Pendientes para confirmar con Nahuel
+- **Rama `recorrido`:** si la aprueba, decidir si reemplaza a la versión de `main` y pasar sus reglas a `DESIGN.md`.
 - **Proyectos de Vercel repetidos:** decidir si se desconectan `ny-n-web`, `ny-n-web-xt1f` e `inna-web`, para que no consuman el límite de `nyn-web`.
 - **Tercer integrante en la portada:** el lugar de la maqueta sigue preparado en `equipo` (`Integrante 03`, `publicado: false`). Benjamín entra como colaborador en `/quienes-somos`, no como fundador de Inicio.
 - **Fotos del equipo:** Nahuel, Nico y Benjamín ya tienen foto. Si más adelante hay verticales de 600 × 720 px o más, conviene reemplazarlas con otro nombre de archivo.
@@ -130,7 +148,9 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
   - *Comprobado:* Chrome headless a 1440 y 390 en `/contacto` y en el pie de Inicio y Servicios: email, los dos teléfonos, WhatsApp e Instagram visibles, sin desborde ni errores de consola. El formulario abre WhatsApp al número elegido y deja el enlace a la vista. Las cinco rutas y la de error cargan.
 - **Sesión 7b (2026-12-23):** Antes de mergear, Nahuel pidió que el formulario mande por defecto a `+54 9 2267 63-4181`. Esa opción queda marcada y primera; `+54 9 249 437-1168` sigue disponible. Los CTA y el botón flotante siguen en el 249. `?v=` a 27.
   - *Comprobado:* Chrome headless en `/contacto`: el envío por defecto abre `wa.me/5492267634181`; al elegir el otro número abre `wa.me/5492494371168`. El enlace de respaldo coincide. Sin errores de consola.
+- **Sesión 8 (2026-12-28):** rama `recorrido`: textos nuevos, fondos continuos, puerta de WhatsApp, vidriera en Contacto, piedras, piezas de las tarjetas, página de error y Trabajos escondida. `?v=` a 28 en esa rama.
 - **Para la próxima sesión:**
+  - En `recorrido` son 7 HTML (se suma `trabajos.html`) y la versión es `?v=28`.
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
   - Al tocar CSS o JS, subir `?v=27` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.
