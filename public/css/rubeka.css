@@ -233,8 +233,8 @@
     top: 100%;
     left: 50%;
     display: grid;
-    width: 316px;
-    margin-left: -158px;
+    width: 366px;
+    margin-left: -183px;
     isolation: isolate;
     padding: 28px 8px 8px;
     opacity: 0;
@@ -489,3 +489,29 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
   .tramo .team { margin-top: 0; padding: 0; gap: calc(16 * var(--u)); }
   .tramo .member-photo { height: calc(340 * var(--u)); }
 }
+
+
+/* ---------- 14. Letra de píxeles ----------
+   vhs/vcr osd: para lo que se toca y los textos chicos. Títulos y párrafos siguen en Space Grotesk.
+   size-adjust la deja igual de alta que Space Grotesk, así los tamaños se escriben como siempre. */
+
+@font-face {
+  font-family: "VHS";
+  src: url("/fonts/vhs-vcr-osd.woff2") format("woff2");
+  font-weight: 300 700;                       /* trae un solo peso: que el navegador no invente la negrita */
+  font-display: swap;
+  size-adjust: 80%;
+  ascent-override: 123%;
+  descent-override: 36.5%;
+  line-gap-override: 0%;
+}
+:root { --pixel: "VHS", var(--fuente); }
+
+.btn, .pill, .segment, .filter, .nav-links a, .nav-panel small,
+.eyebrow, .etiqueta, .card-num, .card-foot, .step-num, .panel-title, .status, .tira li,
+.orders th, .slider-row output, .sample-note, .rule legend, .outcome-to, .stage-gets strong,
+.member figcaption small, .colaborador-rol, .ventana-cadena small, .etapas span,
+.field label, .field-error, .form-note, .form-status, .form-wa legend, .contact-datos dt, .contact-accion,
+.footer-title, .footer-wa, .footer-bottom { font-family: var(--pixel); letter-spacing: 0; }
+.tira strong { font-family: var(--fuente); }
+@media (max-width: 959px) { .hero-copy .btn { padding-inline: 17px; font-size: .9375rem; } }      /* es más ancha: así entran los dos en una línea */
