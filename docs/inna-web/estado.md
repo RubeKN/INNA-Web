@@ -129,6 +129,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Recuadro de Inicio (mismo día):** en Violeta, más chico, y crece un poco al bajar (sólo CSS). `?v=` a 47.
 - **Compra de muestra en Inicio (mismo día):** el recuadro muestra una tienda, el carrito y el panel del negocio (`js/tienda.js`), con pausa y pestañas. Se quitó la letra de píxeles de todo el sitio: los títulos vuelven a Space Grotesk. El título de Inicio va sin punto.
 - **La muestra, más completa y neutra (mismo día):** catálogo, ficha, carrito, pago, paso al panel, pedidos, productos y ventas, con recorrido tomado de una tienda real del equipo y datos inventados. `?v=` a 48.
+- **Muestra, segunda vuelta (mismo día):** marco Campo, silueta de persona, panel con conversación y lienzo, y tienda oscura con portada, categorías, filtros, ficha y 16 productos. Por pedido del equipo no dice "ejemplo" ni se puede pausar: es una excepción a la regla de CLAUDE.md. `?v=` a 49.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
