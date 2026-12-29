@@ -34,13 +34,13 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=47" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=47" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=47">
+  <link rel="icon" href="/img/favicon.png?v=48" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=48" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=48">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/mosaico/franjas-tandil.png" as="image">
-  <link rel="stylesheet" href="/css/styles.css?v=47">
-  <link rel="stylesheet" href="/css/rubeka.css?v=47">
+  <link rel="stylesheet" href="/css/styles.css?v=48">
+  <link rel="stylesheet" href="/css/rubeka.css?v=48">
   <script>
     (function (d) {
       d.classList.add("js");
@@ -97,66 +97,24 @@
         </div>
       </div>
 
-      <!-- Compra de muestra: la maneja js/tienda.js. Sin JavaScript se ve la tienda quieta -->
+      <!-- Tienda y panel de muestra: los dibuja js/tienda.js. Sin JavaScript no se muestra -->
       <div class="container demo">
-        <div class="recuadro tienda" data-tienda data-escena="tienda" data-sin-flotante role="group" aria-label="Ejemplo: una compra vista por el cliente y por el negocio">
-          <div class="tienda-barra">
-            <button type="button" data-ir="tienda" aria-pressed="true">Tu tienda</button>
-            <button type="button" data-ir="panel" aria-pressed="false">Tu panel</button>
-            <span class="tienda-nota">Ejemplo</span>
-            <button type="button" class="tienda-pausa" aria-label="Pausar el ejemplo"><i></i></button>
+        <div class="recuadro" data-tienda data-lado="cliente" data-sin-flotante role="group" aria-label="Ejemplo: una tienda vista por el cliente y por el administrador">
+          <p class="sr-only">Un cliente elige una lámpara, suma una taza y paga. El pedido llega al panel del negocio, donde el administrador lo confirma, lo prepara y avisa que está listo. También cambia precios, repone stock y mira las ventas.</p>
+          <div class="d-ventana">
+            <div class="d-barra"><b aria-hidden="true">tu negocio</b><span data-miga aria-hidden="true">Tienda</span><span class="d-ejemplo">Ejemplo</span><span class="d-quien" data-quien aria-hidden="true">Cliente</span><button type="button" class="d-pausa" aria-label="Pausar el ejemplo"><i></i></button></div>
+            <div class="d-escena" aria-hidden="true"></div>
           </div>
-          <p class="sr-only">Un cliente agrega un termo y dos bombillas al carrito y compra. El pedido aparece al instante en el panel del negocio, que actualiza las ventas y el stock.</p>
-          <div class="tienda-pantalla" aria-hidden="true">
-            <div class="tienda-local">
-              <div class="tienda-cabeza"><b>tu negocio</b><span>Productos</span><span>Nosotros</span><span>Contacto</span><em class="tienda-carrito">Carrito <u data-cuenta>0</u></em></div>
-              <div class="tienda-productos">
-              <div class="tienda-producto">
-                <img src="/img/termicas/termo.webp" alt="" width="260" height="180" loading="lazy">
-                <b>Termo de acero</b><span>$&nbsp;42.000</span>
-                <em data-agregar="termo">Agregar</em>
-              </div>
-              <div class="tienda-producto">
-                <img src="/img/termicas/bombilla.webp" alt="" width="260" height="180" loading="lazy">
-                <b>Bombilla</b><span>$&nbsp;12.000</span>
-                <em data-agregar="bombilla">Agregar</em>
-              </div>
-              <div class="tienda-producto" data-extra>
-                <img src="/img/termicas/mate.webp" alt="" width="260" height="180" loading="lazy">
-                <b>Mate de calabaza</b><span>$&nbsp;18.500</span>
-                <em>Agregar</em>
-              </div>
-              </div>
-              <div class="tienda-cajon">
-                <strong>Tu carrito</strong>
-                <ul>
-                <li data-linea="termo"><b>Termo de acero</b><span class="tienda-suma"><i>−</i><u data-cantidad="termo">0</u><i data-sumar="termo">+</i></span><span data-subtotal="termo"></span></li>
-                <li data-linea="bombilla"><b>Bombilla</b><span class="tienda-suma"><i>−</i><u data-cantidad="bombilla">0</u><i data-sumar="bombilla">+</i></span><span data-subtotal="bombilla"></span></li>
-                </ul>
-                <p><span>Total</span><b data-total></b></p>
-                <em class="tienda-comprar">Comprar</em>
-                <div class="tienda-gracias"><strong>¡Gracias por tu compra!</strong><span>Recibimos tu pedido 1048. Te avisamos cuando esté listo.</span></div>
-              </div>
-            </div>
-            <div class="tienda-panel">
-              <div class="tienda-menu"><b>tu negocio</b><span>Pedidos</span><span>Productos</span><span>Clientes</span></div>
-              <div class="tienda-datos">
-                <div class="tienda-cifras">
-                  <p><span>Ventas de hoy</span><b data-ventas></b></p>
-                  <p><span>Pedidos</span><b data-pedidos></b></p>
-                  <p><span>Stock de termos</span><b data-stock="termo"></b></p>
-                  <p><span>Stock de bombillas</span><b data-stock="bombilla"></b></p>
-                </div>
-                <ul class="tienda-pedidos">
-                  <li class="tienda-nuevo"><span>1048</span><b>1 termo y 2 bombillas</b><span>$&nbsp;66.000</span><em data-estado-nuevo>Nuevo</em></li>
-                  <li><span>1047</span><b>1 termo de acero</b><span>$&nbsp;42.000</span><em>Preparando</em></li>
-                  <li><span>1046</span><b>2 bombillas</b><span>$&nbsp;24.000</span><em>Entregado</em></li>
-                  <li><span>1045</span><b>1 mate de calabaza</b><span>$&nbsp;18.500</span><em>Entregado</em></li>
-                </ul>
-              </div>
-            </div>
+          <div class="d-pasos">
+            <small aria-hidden="true">Tu cliente</small>
+            <button type="button" data-ir="elegir" aria-label="Elegir" aria-pressed="false"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span>Elegir</span></button>
+            <button type="button" data-ir="comprar" aria-label="Comprar" aria-pressed="false"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h3"/></svg><span>Comprar</span></button>
+            <hr aria-hidden="true"><small aria-hidden="true">Vos</small>
+            <button type="button" data-ir="pedidos" aria-label="Pedidos" aria-pressed="false"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/></svg><span>Pedidos</span></button>
+            <button type="button" data-ir="productos" aria-label="Productos" aria-pressed="false"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Productos</span></button>
+            <button type="button" data-ir="ventas" aria-label="Ventas" aria-pressed="false"><svg class="d-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Ventas</span></button>
           </div>
-          <span class="tienda-cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17l4.6-4.4 2.9 6.4 3-1.4-2.9-6.2h6.3z" fill="#fff0d3" stroke="#0b0f18" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span class="d-cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17l4.6-4.4 2.9 6.4 3-1.4-2.9-6.2h6.3z" fill="#fff" stroke="#131318" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
         </div>
       </div>
     </section>
@@ -179,7 +137,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Desarrollo web</p>
             <h2 class="h2" id="t-web">Un sitio que se acomoda<br> a cada pantalla<span class="punto">.</span></h2>
-            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a></p>
+            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a></p>
           </div>
           <div class="ventana ventana-sitio reveal" role="img" aria-label="Un mismo sitio de ejemplo en una computadora y en un celular">
             <div class="sitio">
@@ -201,7 +159,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Sistemas de gestión</p>
             <h2 class="h2" id="t-sistemas">Toda la operación<br> en un solo lugar<span class="punto">.</span></h2>
-            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a></p>
+            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a></p>
           </div>
           <div class="ventana ventana-pedidos reveal">
             <table class="orders">
@@ -223,7 +181,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Automatización</p>
             <h2 class="h2" id="t-auto">Que lo repetitivo<br> se haga solo<span class="punto">.</span></h2>
-            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a></p>
+            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a></p>
           </div>
           <ol class="ventana ventana-cadena reveal" aria-label="Ejemplo de una automatización">
             <li><small>Cuando</small>Entra un pedido</li>
@@ -238,7 +196,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Cómo trabajamos</p>
             <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto<span class="punto">.</span></h2>
-            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a></p>
+            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a></p>
           </div>
           <ol class="ventana etapas reveal">
             <li><span>01</span><h3>Escuchamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
@@ -255,7 +213,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Quiénes somos</p>
             <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código<span class="punto">.</span></h2>
-            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a></p>
+            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a></p>
           </div>
           <div class="team reveal" data-equipo></div>
         </div>
@@ -270,8 +228,8 @@
           <h2 class="h2" id="t-cierre">Contanos qué<br> necesitás<span class="punto">.</span></h2>
           <p>La primera reunión es sin costo. Nos escribís, coordinamos un horario y vemos tu proyecto juntos.</p>
           <div class="closing-actions">
-            <a class="btn btn-amber" href="/contacto" data-wa="general">Escribinos por WhatsApp <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a>
-            <a class="link" href="/contacto"><span>Prefiero el formulario</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=47#flecha"/></svg></a>
+            <a class="btn btn-amber" href="/contacto" data-wa="general">Escribinos por WhatsApp <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a>
+            <a class="link" href="/contacto"><span>Prefiero el formulario</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=48#flecha"/></svg></a>
           </div>
         </div>
       </div>
@@ -312,18 +270,18 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
-        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=47#arriba"/></svg></a>
+        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=48#arriba"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=47#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=47#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=48#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=48#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=47" defer></script>
-  <script src="/js/data/equipo.js?v=47" defer></script>
-  <script src="/js/main.js?v=47" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="/js/mosaico.js?v=47" defer></script>
-  <script src="/js/tienda.js?v=47" defer></script>
+  <script src="/js/data/contacto.js?v=48" defer></script>
+  <script src="/js/data/equipo.js?v=48" defer></script>
+  <script src="/js/main.js?v=48" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/mosaico.js?v=48" defer></script>
+  <script src="/js/tienda.js?v=48" defer></script>
 </body>
 </html>
