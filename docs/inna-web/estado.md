@@ -18,7 +18,7 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 
 ## Publicación y respaldo
 - **Cómo se publica:** cada push a `main` se publica solo en `www.inna.com.ar` (`inna.com.ar` lleva ahí) y en `nyn-web.vercel.app`.
-- **Respaldo de la web anterior al recorrido:** la rama `respaldo-web-2026-12-28` y la etiqueta `web-publicada-2026-12-28` guardan, tal cual, lo que estuvo en línea hasta el 2026-12-28. Para volver: los mismos pasos de abajo, con `--source=web-publicada-2026-12-28`.
+- **Respaldo de la web anterior al recorrido:** la rama `respaldo-web-2026-12-28` guarda, tal cual, lo que estuvo en línea hasta el 2026-12-28. Para volver: los mismos pasos de abajo, con `--source=origin/respaldo-web-2026-12-28`.
 - **Otras ramas:** los push a otras ramas generan vistas previas.
 - **Respaldo de la landing anterior:** la etiqueta `landing-publicada-2026-12-02` es exactamente lo que estuvo en línea hasta el rediseño. La rama `respaldo-landing-anterior` suma tres cambios posteriores de logo y textos que nunca llegaron a `nyn-web.vercel.app`.
 - **Cómo volver a la landing anterior:** en `main`, traer la carpeta `public/` del respaldo, hacer commit y push. Los documentos y el resto del repo no cambian.
