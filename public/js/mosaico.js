@@ -11,11 +11,8 @@
    Piedra Movediza, que salen de una foto histórica.
 
    El valle está quieto. Lo único que cambia son algunos recuadros del cielo, que se encienden y se
-   apagan de a poco, y la Piedra, que se balancea sobre su apoyo según data-piedra:
-           entera     se inclina de una pieza
-           columnas   sube de un lado y baja del otro, columna por columna
-           cascada    igual, pero el movimiento sale del apoyo y llega después a las puntas
-           envion     casi siempre quieta; cada tanto se mueve y se va calmando
+   apagan de a poco, y la Piedra, que se balancea de una pieza sobre su apoyo.
+   Toda la luz sale del mismo lugar: el sol que baja detrás de la sierra izquierda.
    La onda y el sol respiran despacio. Nada sigue al puntero. Sólo trabaja si se ve en pantalla;
    con "menos movimiento" dibuja un cuadro y se queda quieto. */
 (() => {
@@ -65,16 +62,12 @@
   /* Cerro donde se apoya, medido en la misma foto desde el punto de apoyo */
   const CERRO = [[-420, 330], [-145, 105], [-95, 62], [-40, 22], [0, 0], [60, -17], [145, -35], [300, -64], [480, -87], [800, -100]];
 
-  /* Balanceo de la Piedra en radianes. lejos: distancia al apoyo, de 0 a 1 */
-  const TAU = Math.PI * 2, AMPLITUD = .042;
-  const mecer = t => AMPLITUD * (.85 * Math.sin(t * TAU / 8) + .15 * Math.sin(t * TAU / 13));
-  const BALANCEO = {
-    entera: mecer,
-    columnas: mecer,
-    cascada: (t, lejos) => mecer(t - lejos * 1.3) * 1.15,
-    envion: t => { const s = t % 15; return AMPLITUD * 1.25 * suave(Math.min(s, 1)) * Math.exp(-s / 3) * Math.sin(s * TAU / 4); }
-  };
+  /* Balanceo de la Piedra en radianes: unos 2 grados para cada lado */
+  const TAU = Math.PI * 2;
+  const mecer = t => .036 * Math.sin(t * TAU / 8) + .006 * Math.sin(t * TAU / 13);
   const APOYO_X = 222, APOYO_Y = 384;         // punto donde la Piedra toca la sierra
+
+  const SOL = .24;                           // dónde baja el sol, de 0 a 1 a lo ancho
 
   const DE_SIERRA = 27, DE_CIUDAD = 27, LARGO = 512;
   let franjas = null;                         // calor de 0 a 1, LARGO filas por columna
@@ -114,28 +107,40 @@
     };
 
     /* Una columna del valle: devuelve el calor a cada altura, en píxeles. celda es el azar de su recuadro de cielo. El cielo devuelve en negativo, para saber qué puede encenderse */
+    const perfiles = u => {
+      const k = vertical ? .3 : 1, h = horizonte;
+      const cerro = escalaPiedra ? apoyo + altura(CERRO, (u * ancho - dondePiedra) / escalaPiedra - APOYO_X) * escalaPiedra : alto;
+      return [(h + altura(LOMA, u) * k) * alto, Math.min((h + altura(SIERRA, u) * k) * alto, cerro)];
+    };
     const valle = (i, u) => {
-      const k = vertical ? .3 : 1, h = horizonte, cerca = Math.exp(-(((u - .5) / .34) ** 2));
-      const salto = (ruido[i * 7 % ruido.length] - .5) * .02 * k;
-      const loma = (h + altura(LOMA, u) * k + salto) * alto;
-      const enCerro = escalaPiedra ? apoyo + altura(CERRO, (u * ancho - dondePiedra) / escalaPiedra - APOYO_X) * escalaPiedra : alto;
-      const lomo = (h + altura(SIERRA, u) * k + salto) * alto, sierra = Math.min(lomo, enCerro), luz = enCerro < lomo ? .09 : 0;
-      const alza = (vertical ? .062 : .118) * (.86 + ruido[i * 13 % ruido.length] * .28);
-      const caida = vertical ? 80 : 230, filo = vertical ? 9 : 20;
+      const azar1 = ruido[i * 7 % ruido.length], azar2 = ruido[i * 13 % ruido.length], azar3 = ruido[i * 29 % ruido.length];
+      const [loma0, sierra0] = perfiles(u), salto = (azar1 - .5) * .016 * (vertical ? .3 : 1) * alto;
+      const loma = loma0 + salto, sierra = sierra0 + salto * (u > .72 ? .3 : 1);
+
+      /* Cuánto le pega el sol a la ladera: depende de hacia dónde mira y de la distancia. Cada columna recibe distinto */
+      const [lomaA, sierraA] = perfiles(u - .02), [lomaB, sierraB] = perfiles(u + .02), lado = u < SOL ? 1 : -1;
+      const lejos = Math.exp(-Math.abs(u - SOL) / 1.7), corrida = .04 * ancho * (vertical ? .45 : 1);
+      const sol = (a, b) => limitar(lado * (b - a) / corrida * 2.6, 0, 1) * lejos * (.3 + .7 * azar3);
+      const solSierra = Math.max(sol(sierraA, sierraB), .75 * Math.exp(-(((u - SOL) / .07) ** 2))), solLoma = sol(lomaA, lomaB);
+      const e = vertical ? .4 : 1, largo = (24 + 84 * azar2 * azar2) * e, caida = 210 * e;
+
+      const alturaSol = perfiles(SOL)[1] / alto - .005, ry = vertical ? .085 : .125, rx = vertical ? .19 : .12;
+      const franjaSol = Math.exp(-(((u - SOL) / .34) ** 2)), alza = (vertical ? .05 : .085) * (.8 + azar2 * .4);
 
       return (y, r, celda) => {
         if (y > loma) {
           const d = y - loma, f = franja(DE_SIERRA + i * 5 % DE_CIUDAD, d + 9);
-          return .09 + f * .6 * Math.exp(-d / 150) + .1 * Math.exp(-d / 26);
+          return .08 + f * .46 * Math.exp(-d / (150 * e)) + (d < 3 ? .17 : 0) + solLoma * .36 * Math.exp(-d / (largo * .6));
         }
         if (y > sierra) {
           const d = y - sierra, f = franja(i * 4 % DE_SIERRA, d * 1.15 + 9);
-          return .12 + f * .72 * Math.exp(-d / caida) + (.12 + luz + .42 * cerca) * Math.exp(-d / filo);
+          return .1 + Math.min(f, .7) * .5 * Math.exp(-d / caida) + (d < 3 ? .2 : 0) + solSierra * (.56 + r * .16) * Math.exp(-d / largo);
         }
-        /* Cielo: recuadros lisos arriba y, hacia el horizonte, cada columna se ordena de lila a ámbar */
-        const v = y / alto, z = Math.max(h + .02 - v, 0) / alza;
-        const brillo = z > 3 ? 0 : Math.exp(-Math.pow(z, 1.7)) * (.52 + .46 * cerca);
-        return -(brillo * (1 + r * .05) * .67 + .3 + .06 * limitar(v / h, 0, 1) + (celda - .5) * .055);
+        /* Cielo: recuadros de lila y, cerca del sol, cada columna se ordena hacia el naranja */
+        const v = y / alto, dx = (u - SOL) / rx, dy = (v - alturaSol) / (ry * (.85 + azar2 * .3));
+        const disco = Math.exp(-(dx * dx + dy * dy)) * .37;
+        const z = Math.max(horizonte - v, 0) / alza, bruma = z > 3 ? 0 : Math.exp(-Math.pow(z, 1.5)) * (.07 + .16 * franjaSol);
+        return -(Math.min((disco + bruma) * (1 + r * .07), .46) + .3 + .06 * limitar(v / horizonte, 0, 1) + (celda - .5) * .055);
       };
     };
 
@@ -173,7 +178,7 @@
         const p = (t - b.desde) / b.dura, f = p > 0 && p < 1 ? Math.sin(p * Math.PI) ** 2 * b.fuerza : 0;
         for (let j = b.filas[0]; j < b.filas[1]; j++) {
           const n = j * N + b.i, calor = base[n];
-          if (calor < 0) color(n, -calor + f);
+          if (calor < 0) color(n, Math.min(-calor + f, .82));
         }
         if (p >= 1) nuevoBrillo(b, t);
       });
@@ -188,8 +193,10 @@
       let x = 0;
       PIEDRA.forEach(([w, a, b], n) => {
         const x0 = Math.round(x * e * dpr), x1 = Math.round((x + w) * e * dpr);
+        const p = (x + w / 2) / 589, sombra = mezcla(p, suave(p), .4), brillo = .2 * (1 - p) ** 3 + .05;      // el sol le da de la izquierda
         for (let y = a * e * dpr; y < b * e * dpr; y += paso) {
-          const q = limitar(franja(DE_SIERRA + DE_CIUDAD + n, (y / e / dpr - a) / (b - a) * LARGO) * 255, 0, 255) | 0;
+          const f = franja(DE_SIERRA + DE_CIUDAD + n, (y / e / dpr - a) / (b - a) * LARGO);
+          const q = limitar((f * mezcla(.96, .44, sombra) + brillo + (y < a * e * dpr + paso * 2 ? .12 : 0)) * 255, 0, 255) | 0;
           gm.fillStyle = `rgb(${CALOR[q * 3]},${CALOR[q * 3 + 1]},${CALOR[q * 3 + 2]})`;
           gm.fillRect(x0, Math.round(y), x1 - x0, Math.round(Math.min(y + paso, b * e * dpr)) - Math.round(y));
         }
@@ -200,26 +207,12 @@
       capa.margen = m * dpr; capa.escala = e * dpr;
     };
     const moverPiedra = t => {
-      const modo = lugar.dataset.piedra;
-      if (modo !== capa.modo) { capa.modo = modo; capa.inicio = t; }
-      t -= capa.inicio;
-      const giro = !quieto.matches && BALANCEO[modo], e = capa.escala, m = capa.margen;
+      const e = capa.escala, m = capa.margen, px = APOYO_X * e, py = APOYO_Y * e;
       gp.setTransform(1, 0, 0, 1, 0, 0);
       gp.clearRect(0, 0, capa.width, capa.height);
-      const px = APOYO_X * e, py = APOYO_Y * e;
-      if (giro && (modo === "entera" || modo === "envion")) {
-        const a = giro(t);
-        gp.translate(m + px, m + py);
-        gp.rotate(a);
-        gp.drawImage(molde, -px, -py);
-        return;
-      }
-      let x = 0;
-      PIEDRA.forEach(([w]) => {
-        const x0 = Math.round(x * e), x1 = Math.round((x + w) * e), dx = (x0 + x1) / 2 - px;
-        if (x1 > x0) gp.drawImage(molde, x0, 0, x1 - x0, molde.height, m + x0, m + (giro ? giro(t, Math.abs(dx) / px) * dx : 0), x1 - x0, molde.height);
-        x += w;
-      });
+      gp.translate(m + px, m + py);
+      if (!quieto.matches) gp.rotate(mecer(t));
+      gp.drawImage(molde, -px, -py);
     };
 
     const pintar = t => {
