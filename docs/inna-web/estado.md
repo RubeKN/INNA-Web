@@ -11,7 +11,7 @@ Está en `rediseno-pruebas`, `rediseno-inna` y `main`. La fase 3 (Proyectos y Cl
 - Sitio estático HTML + CSS + JS vanilla en `public/`, sin build ni dependencias. Vercel sirve `public/` con `cleanUrls: true`. Publicado en `nyn-web.vercel.app` desde `main`.
 - 5 páginas (`/`, `/servicios`, `/quienes-somos`, `/como-trabajamos`, `/contacto`) más `404.html`, según la maqueta de Figma en escritorio y con versión propia de celular.
 - Estética: degradados térmicos sobre granito, naranja como color principal, Space Grotesk servida desde el repo y logo ámbar. Cada sección tiene un fondo térmico de `public/img/fondos/` y hay una sola sección clara (arena). Todo explicado en `DESIGN.md`.
-- WhatsApp: `+54 249 437-1168`, definido solo en `public/js/data/contacto.js`. El formulario de contacto abre WhatsApp con el mensaje armado.
+- Contacto oficial: email `INNA.tandil@gmail.com`, Nicolás `+54 9 249 437-1168`, Nahuel `+54 9 2267 63-4181`, Instagram `@estudio.inna`. Definido en `public/js/data/contacto.js`. El formulario de contacto abre WhatsApp con el mensaje armado.
 - Peso medido en la primera visita (antes de los fondos nuevos): Inicio 167 KB, Servicios 100 KB, Contacto 54 KB. Los fondos nuevos pesan entre 18 y 77 KB cada uno y se cargan al bajar, salvo el de la portada.
 - Ramas: `rediseno-inna` es la principal del rediseño y `rediseno-pruebas` es donde se desarrolla y se prueba. `main` es lo publicado. `respaldo-landing-anterior` guarda la landing vieja; `benja` y `claude/great-davinci-6x4ap0` son idénticas a ese respaldo. `estilo-dev` y `steampunk` son pruebas de estilo no mergeadas. `Nahue`, `NahueNicoo`, `nicorm` y `santukaPGR` son versiones viejas con servidor Go.
 
@@ -109,7 +109,8 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Paleta:** once colores sacados de esas imágenes. Están en la sección "Paleta" del tablero y en `:root` de `rubeka.css`. Los nombres viejos de los tokens (`--granito`, `--violeta`…) se mantienen con valores nuevos.
 - **Imágenes:** `public/img/mosaico/` sale del tablero (tarjetas de Inicio, atardecer, piedra). El mate, el termo y la bombilla se pasaron al mismo mosaico.
 - Se fue la sección clara. `?v=` a 27.
-- **Antes de publicar:** esta rama está 23 commits atrás de `main`. Falta traer los datos de contacto nuevos (email, Instagram, dos teléfonos; el WhatsApp de `main` lleva el 9: `5492494371168`), el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
+- **Contactos (mismo día):** se trajeron de `main` los datos oficiales a `/contacto`, el pie de las 6 páginas y los datos para Google. Igual que en `main`, los botones escriben a Nicolás y el formulario arranca en Nahuel y deja elegir. `?v=` a 28.
+- **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
 ## Pendientes para confirmar con Nahuel

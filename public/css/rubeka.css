@@ -172,6 +172,7 @@
   .closing-copy h2 { font-size: calc(92 * var(--u)); }
   .closing-actions { margin-top: calc(42 * var(--u)); }
   .footer { padding-top: calc(40 * var(--u)); }
+  .footer-inner { grid-template-columns: 1.5fr .8fr 1.5fr; }
 }
 
 
