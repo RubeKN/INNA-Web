@@ -124,7 +124,7 @@ Directrices para cualquiera que diseñe o programe algo de INNA, sea una persona
 > - **Arte con medida:** va de fondo en la portada de Inicio, en los cierres y como mucho en una imagen por página. Nunca en menús, tarjetas ni estados de botones: lo elegido se marca en crema tenue. El ámbar queda para la acción principal y datos puntuales.
 > - **Recorrido de Inicio (`.ruta`):** paneles grandes y lisos que toman la paleta en orden, de frío a caliente: Granito claro `#1b212d`, Penumbra, Violeta, Ciruela y Terracota honda `#8c4649`. El cierre termina en brasa. Un panel, un color, una idea: etiqueta, título, un párrafo con su enlace y una ventana oscura apoyada en el borde de abajo. A la izquierda, una línea une las paradas y una franja de pixel sorting acompaña la bajada (`position: sticky`, sin JavaScript). Nunca dos paneles seguidos del mismo color ni degradados dentro de un panel.
 > - Los pasos van en celdas separadas por líneas; los datos (`.tira`), en una grilla de líneas de borde a borde.
-> - Tarjetas y paneles con esquinas de 12 px; campos e imágenes, de 8 px. Los botones siguen siendo píldora.
+> - Tarjetas y paneles con esquinas de 12 px; campos e imágenes, de 8 px. Los botones siguen siendo píldora; el oscuro (`.btn-line`) se llena de crema con texto oscuro al pasar el puntero.
 > - Títulos en peso 500 y dos tonos (`.tono`, `.punto`). No hay sección clara.
 
 ## Overview

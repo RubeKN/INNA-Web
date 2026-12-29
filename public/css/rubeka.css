@@ -41,7 +41,7 @@
   --peso-titulo: 500;
   --r-tarjeta: 12px;
   --r-campo: 8px;
-  --t-portada: clamp(2.25rem, 11.4vw, 4.25rem);
+  --t-portada: clamp(2rem, 10vw, 3.75rem);
   --marco: 10px;                            /* aire entre el arte y el borde de la pantalla */
   --r-marco: 26px;                         /* esquina de las imágenes y paneles grandes */
   --ventana: #10141d;
@@ -51,7 +51,7 @@
   :root {
     --r-tarjeta: 12px;
     --margen: clamp(40px, 8.4vw, 220px);
-    --t-portada: calc(74 * var(--u));
+    --t-portada: calc(60 * var(--u));
     --t-titulo: calc(66 * var(--u));
     --t-sub: max(1.25rem, calc(25 * var(--u)));
     --marco: 20px;
@@ -266,11 +266,18 @@
 
 .btn-crema { background: var(--crema); color: var(--granito); }
 .btn-crema::before { background: #fff8e8; }
+/* El botón oscuro se llena de crema al pasar el puntero, y queda igual que el principal */
+.btn-line, .nav-cta.btn { transition: transform 140ms var(--ease-out), color 160ms ease, border-color 160ms ease; }
+.btn-line::before, .nav .nav-cta.btn::before { background: var(--crema); }
+.btn-line.is-pressed { color: var(--granito); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-line:hover, .nav .nav-cta.btn:hover { border-color: var(--crema); color: var(--granito); }
+}
 .hero-home { display: block; min-height: 0; }
 .hero-home .hero-inner { padding-block: 48px 0; }
 .hero-home h1 { margin: 0; letter-spacing: -.045em; line-height: 1.06; }
 .hero-copy { text-align: center; }
-.hero-copy .lead { max-width: 30ch; margin: 18px auto 0; color: rgb(255 240 211 / .86); font-size: 1.125rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-wrap: balance; }
+.hero-copy .lead { max-width: 30ch; margin: 16px auto 0; color: rgb(255 240 211 / .72); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-wrap: balance; }
 .hero-copy .hero-actions { justify-content: center; margin-top: 28px; gap: 12px; }
 .hero-copy .btn { min-width: 0 !important; justify-content: center; }
 .hero-home > .mosaico { bottom: 110px; }
@@ -282,14 +289,14 @@
 .recuadro { display: grid; min-height: 200px; overflow: hidden; border-radius: var(--r-marco); background: var(--noche); }
 
 @media (min-width: 960px) {
-  .hero-home .hero-inner { padding-block: calc(150 * var(--u)) 0; }
+  .hero-home .hero-inner { padding-block: calc(166 * var(--u)) 0; }
   .hero-home h1 { margin: 0; }
-  .hero-copy .lead { max-width: 25em; margin: calc(24 * var(--u)) auto 0; font-size: max(1.0625rem, calc(20 * var(--u))); }
+  .hero-copy .lead { max-width: 25em; margin: calc(20 * var(--u)) auto 0; font-size: max(1.0625rem, calc(19 * var(--u))); }
   .hero-copy .hero-actions { margin-top: calc(38 * var(--u)); }
-  .hero-copy .btn { min-height: max(46px, calc(50 * var(--u))); padding-inline: calc(26 * var(--u)); font-size: max(1rem, calc(17 * var(--u))); }
+  .hero-copy .btn { min-height: max(44px, calc(46 * var(--u))); padding-inline: calc(24 * var(--u)); font-size: max(.9375rem, calc(16 * var(--u))); }
   .hero-home > .mosaico { bottom: calc(200 * var(--u)); }
   .hero-lost .hero-inner { padding-bottom: calc(330 * var(--u)); }
-  .demo { margin-top: calc(190 * var(--u)); }
+  .demo { margin-top: calc(210 * var(--u)); }
 
   .recuadro { min-height: calc(340 * var(--u)); max-width: calc(1060 * var(--u)); margin-inline: auto; }
 }

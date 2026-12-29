@@ -124,6 +124,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Portada más baja (mismo día):** menos cielo, sin reflejos claros debajo de las sierras y recuadro del color de la página. La 404 acompaña. Después se llevó a una altura intermedia (unos 745 px en 1440). Esquinas más redondas (`--r-marco`) y línea fina en el borde. `?v=` a 42.
 - **Logo sin monograma (mismo día):** pedido del equipo. En encabezado y pie, "INNA" va como texto en Space Grotesk 700, más grande. `logo.svg` sigue en el repo sin uso. `?v=` a 43.
 - **Letra de píxeles en botones y textos chicos (a prueba):** pedido del equipo, vhs/vcr osd de DaFont. DaFont la lista como dominio público/GPL/OFL, pero el archivo dice CC BY-SA 3.0: se guardó la autoría en `public/fonts/`. Se corrigieron A, H, Y y el punto medio, que se leían mal. `?v=` a 44.
+- **Portada con más jerarquía (mismo día):** título más chico, bajada más apagada y botones oscuros que se llenan de crema con el puntero, como en railway.com. `?v=` a 45.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
