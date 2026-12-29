@@ -131,6 +131,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **La muestra, más completa y neutra (mismo día):** catálogo, ficha, carrito, pago, paso al panel, pedidos, productos y ventas, con recorrido tomado de una tienda real del equipo y datos inventados. `?v=` a 48.
 - **Muestra, segunda vuelta (mismo día):** marco Campo, silueta de persona, panel con conversación y lienzo, y tienda oscura con portada, categorías, filtros, ficha y 16 productos. Por pedido del equipo no dice "ejemplo" ni se puede pausar: es una excepción a la regla de CLAUDE.md. `?v=` a 49.
 - **Muestra, tercera vuelta (mismo día):** la segunda era demasiado compleja. Vuelve a la estructura de la primera (menú con texto, tabla de pedidos, etapas), toda oscura y en grises, con marco Campo más ancho, 8 productos y una frase que cuenta quién hace qué. `?v=` a 50.
+- **Muestra, color (mismo día):** productos como siluetas lisas con la paleta, tarjetas y panel con más detalle, acciones en Ciruela y verde para lo aceptado. `?v=` a 51.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
