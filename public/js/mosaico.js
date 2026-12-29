@@ -2,12 +2,12 @@
    Dibuja en cada [data-mosaico] el estilo del tablero "Visuales" de Figma: columnas de ancho
    irregular, escalones, grilla fina y la escala de calor de la paleta.
 
-   Tipos:  cinta      onda de calor (portadas)
-           horizonte  la misma onda, más baja y tranquila (cierres)
+   Tipos:  valle      dos sierras, el atardecer y la Piedra Movediza (Inicio y página de error)
+           horizonte  onda de calor (cierres)
            sol        disco de calor (Cómo trabajamos)
            grilla     noche con algunas celdas tibias (Servicios y Contacto)
 
-   La cinta respira y cada 9 s la cruza un pulso. No sigue al puntero. Sólo trabaja si se ve en
+   La onda respira y cada 9 s la cruza un pulso. No sigue al puntero. Sólo trabaja si se ve en
    pantalla; con "menos movimiento" dibuja un cuadro y se queda quieto. */
 (() => {
   "use strict";
@@ -32,11 +32,12 @@
 
   const azar = semilla => () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
 
-  /* Recorrido de la cinta: [x, y] de 0 a 1. A la izquierda va baja para que el texto respire */
-  const PERFILES = {
-    cinta: [[-.1, .92], [0, .94], [.2, 1.03], [.41, .95], [.6, .66], [.78, .43], [.92, .42], [1.1, .6]],
-    horizonte: [[-.1, .76], [0, .79], [.2, .87], [.42, .82], [.64, .66], [.84, .56], [1.1, .7]]
-  };
+  /* Recorrido de la onda: [x, y] de 0 a 1. Baja en el medio para dejarle lugar al texto */
+  const ONDA = [[-.1, .56], [.06, .6], [.27, .82], [.5, .9], [.73, .83], [.93, .58], [1.1, .52]];
+  /* Valle: cumbres medidas desde el horizonte. El medio queda abierto para el título */
+  const SIERRA = [[0, -.25], [.07, -.33], [.17, -.24], [.29, -.06], [.42, .015], [.58, .015], [.7, -.05], [.8, -.21], [.87, -.25], [.94, -.23], [1, -.3]];
+  const LOMA = [[0, -.06], [.12, -.02], [.3, .09], [.5, .14], [.72, .08], [.9, -.03], [1, -.07]];
+
   const altura = (perfil, x) => {
     let i = 0;
     while (i < perfil.length - 2 && x > perfil[i + 1][0]) i++;
@@ -45,21 +46,43 @@
   };
 
   const crear = lugar => {
-    const tipo = lugar.dataset.mosaico || "cinta";
+    const tipo = lugar.dataset.mosaico;
     const lienzo = document.createElement("canvas"), g = lienzo.getContext("2d");
     const chico = document.createElement("canvas"), c = chico.getContext("2d");
     if (!g || !c) return;
     lugar.append(lienzo);
 
-    let ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, ruido, pixeles;
+    let horizonte = .7, ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, ruido, pixeles;
 
-    const cinta = (x, t) => {
+    const onda = (x, t) => {
       const u = vertical ? .4 + x * .62 : x;
-      let y = altura(PERFILES[tipo], u);
-      if (vertical) y = (tipo === "cinta" ? .77 : .8) + (y - .6) * .44;
+      let y = altura(ONDA, u);
+      if (vertical) y = .8 + (y - .6) * .44;
       y += Math.sin(u * 5 + t * .28) * .016 + Math.sin(u * 11 - t * .2) * .007;
       const k = vertical ? .62 : 1;
       return [y, (.105 + .035 * Math.sin(u * 4.6 + .6 + t * .11)) * k, (.2 + .06 * Math.sin(u * 5.2 + 2.4 - t * .09)) * k];
+    };
+
+    /* Un punto del valle. vt es el centro de su bloque: el cielo va en bloques grandes */
+    const valle = (i, u, v, vt, r, a, t) => {
+      const k = vertical ? .3 : 1, h = horizonte, cerca = Math.exp(-(((u - .5) / .34) ** 2));
+      const salto = (ruido[i * 7 % ruido.length] - .5) * .022 * k;
+      const loma = h + altura(LOMA, u) * k + salto;
+      if (v > loma) return .1 + .3 * Math.exp(-(v - loma) / .012) + .13 * Math.exp(-(v - loma) / .09) + r * .05;
+
+      const pu = vertical ? .84 : .87, rx = vertical ? .085 : .05, ry = rx * ancho * .74 / alto;
+      const cima = h + altura(SIERRA, pu) * k, dx = (u - pu) / rx, dy = (v - (cima - ry * .62)) / ry;
+      if (Math.abs(dx) ** 3 + Math.abs(dy) ** 3 * (dy > 0 ? 1.3 : 1) < 1) return .8 - dx * .22 - Math.max(dy, 0) * .3 + r * .14;
+
+      const sierra = h + altura(SIERRA, u) * k + salto;
+      if (v > sierra) {
+        const d = (v - sierra) / k;
+        return .15 + (.34 + .3 * cerca) * Math.exp(-d / .022) + .25 * Math.exp(-d / .12) + r * (.05 + .16 * Math.exp(-d / .1));
+      }
+      const alza = .1 * (1 + Math.sin(t * .4) * .05), z = (vt - h) / (vertical ? alza * .55 : alza);
+      const brillo = Math.exp(-z * z) * (.5 + .5 * cerca) * .98;
+      const estrella = a > .972 && vt < h - .16 ? .3 * (.55 + .45 * Math.sin(t * .8 + a * 900)) : 0;
+      return Math.max(brillo + (a - .5) * .1 * brillo, .075 + a * .035, estrella);
     };
 
     const pintar = t => {
@@ -68,13 +91,17 @@
       const cx = vertical ? 1 : .855, cy = vertical ? 200 / alto : .355, radio = vertical ? 84 : Math.min(alto * .235, ancho * .15);
       for (let i = 0; i < N; i++) {
         const u = (columnas[i][0] + columnas[i][1] / 2) / ancho;
-        const [y0, arriba, abajo] = tipo === "sol" || tipo === "grilla" ? [0, 0, 0] : cinta(u, t);
+        const [y0, arriba, abajo] = tipo !== "horizonte" ? [0, 0, 0] : onda(u, t);
         const golpe = Math.exp(-(((u - pulso) / .045) ** 2)) * .17;
         let tramo = 0;
         for (let j = 0; j < filas; j++) {
           const v = (j + .5) / filas, r = ruido[(i * 131 + j * 17) % ruido.length] - .5;
           let calor = 0;
-          if (tipo === "sol") {
+          if (tipo === "valle") {
+            while (tramo < lineas.length - 1 && v * alto > lineas[tramo + 1]) tramo++;
+            const fin = tramo < lineas.length - 1 ? lineas[tramo + 1] : alto;
+            calor = valle(i, u, v, (lineas[tramo] + fin) / 2 / alto, r, ruido[(i * 37 + tramo * 71) % ruido.length], t);
+          } else if (tipo === "sol") {
             const dist = Math.hypot((u - cx) * ancho, (v - cy) * alto) / radio;
             calor = dist < 1.35 ? 1.16 - dist * (.86 + Math.sin(t * .5) * .025) : 0;
             if (calor > 0) calor += r * .05;
@@ -98,11 +125,12 @@
       lineas.forEach(y => g.fillRect(0, y, ancho, 1));
     };
 
+    const ritmo = tipo === "valle" ? 125 : 40;   // la onda va a 25 cuadros por segundo; el valle cambia tan lento que alcanza con 8
     let reloj = 1.5, antes = 0, pedido = 0, aLaVista = false;
     const cuadro = ahora => {
       pedido = requestAnimationFrame(cuadro);
-      if (ahora - antes < 40) return;           // 25 cuadros por segundo: el movimiento es por escalones
-      reloj += Math.min((ahora - antes) / 1000, .1);
+      if (ahora - antes < ritmo) return;
+      reloj += Math.min((ahora - antes) / 1000, .15);
       antes = ahora;
       pintar(reloj);
     };
@@ -116,6 +144,8 @@
       const a = lugar.clientWidth, b = lugar.clientHeight;
       if (!a || !b || (a === ancho && b === alto)) return;
       ancho = a; alto = b;
+      const texto = lugar.parentElement.querySelector(".hero-copy");      // el horizonte pasa justo debajo de los botones
+      if (texto) horizonte = (texto.getBoundingClientRect().bottom - lugar.getBoundingClientRect().top + (ancho < 960 ? 128 : alto * .05)) / alto;
       vertical = ancho < 960 && alto > ancho * .8;
       const dado = azar(4371), modulo = vertical ? 5 : Math.max(8, Math.round(ancho / 170));
       columnas = [];

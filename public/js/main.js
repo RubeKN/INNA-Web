@@ -104,6 +104,11 @@
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && menuAbierto()) { abrirMenu(false); boton.focus(); }
   });
+  /* Panel de Servicios (escritorio): se abre con CSS; Escape lo cierra hasta volver a entrar */
+  const grupo = $(".nav-grupo");
+  document.addEventListener("keydown", e => { if (e.key === "Escape") grupo.classList.add("is-cerrado"); });
+  ["pointerenter", "focusin"].forEach(tipo => grupo.addEventListener(tipo, () => grupo.classList.remove("is-cerrado")));
+
   document.addEventListener("pointerdown", e => {
     if (menuAbierto() && !nav.contains(e.target)) abrirMenu(false);
   });

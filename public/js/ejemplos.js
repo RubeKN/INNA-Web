@@ -53,6 +53,7 @@
     const comprar = $("[data-comprar]", tienda);
     const lista = $("[data-avisos]", aviso);
     const primero = lista.innerHTML;
+    const pasos = $$("[data-accion]", circuito);
 
     const quedan = n => n === 0 ? "Sin stock" : n === 1 ? "Queda 1" : "Quedan " + n;
 
@@ -62,6 +63,7 @@
       comprar.setAttribute("aria-disabled", String(e.stock === 0));
       $("span", comprar).textContent = e.stock === 0 ? "Sin stock" : "Comprar";
       $("svg", comprar).style.visibility = e.stock === 0 ? "hidden" : "";
+      pasos[0].setAttribute("aria-disabled", String(e.stock === 0));
     };
     const pintarSistema = e => {
       poner($("[data-precio]", sistema), plata(e.precio));
@@ -119,7 +121,7 @@
     };
     comprar.addEventListener("click", vender);
 
-    const cambiar = (clave, paso, minimo) => {
+    const cambiar = (clave, paso, minimo, contar) => {
       const nuevo = Math.max(minimo, hoy[clave] + paso);
       if (nuevo === hoy[clave]) return;
       hoy[clave] = nuevo;
@@ -127,7 +129,12 @@
       const esta = tanda;
       pintarSistema(foto);
       calentar(sistema);
-      pulso(cable1, true, () => { if (esta === tanda) { pintarTienda(foto); calentar(tienda); } });
+      pulso(cable1, true, () => {
+        if (esta !== tanda) return;
+        pintarTienda(foto);
+        calentar(tienda);
+        if (contar) pulso(cable2, false, () => { if (esta === tanda) { calentar(aviso); avisar(contar(foto)); } });
+      });
     };
     $$("[data-cambiar]", sistema).forEach(b => b.addEventListener("click", () => {
       const suma = Number(b.dataset.paso);
@@ -135,30 +142,48 @@
       else cambiar("stock", suma, 0);
     }));
 
+    /* Barra debajo de la ventana: cada botón dispara una acción del circuito */
+    const ACCIONES = {
+      vender,
+      precio: () => cambiar("precio", 500, 500, e => `Precio nuevo en la tienda: ${plata(e.precio)}.`),
+      stock: () => cambiar("stock", 1, 0, e => `Entró mercadería. ${quedan(e.stock)}.`)
+    };
+    const marcar = elegido => pasos.forEach(b => b.classList.toggle("is-on", b === elegido));
+    pasos.forEach(b => b.addEventListener("click", () => { marcar(b); ACCIONES[b.dataset.accion](); }));
+
     $("[data-reiniciar]", circuito).addEventListener("click", () => {
       tanda += 1;
       hoy = { ...INICIO };
+      marcar(null);
       pintarTienda(hoy);
       pintarSistema(hoy);
       lista.innerHTML = primero;
     });
 
-    /* La primera vez que se ve, compra sola para mostrar qué hace. Si ya la tocaron, no interviene */
-    let tocada = false;
-    ["pointerdown", "keydown"].forEach(tipo => circuito.addEventListener(tipo, () => { tocada = true; }, { once: true }));
+    /* La primera vez que se ve recorre las tres acciones, una sola vez. Si la tocan, se detiene */
+    const DURA = 4200;
+    let tocada = false, turno = 0;
+    const soltar = () => {
+      clearTimeout(turno);
+      pasos.forEach(b => b.classList.remove("is-auto"));
+      lista.removeAttribute("aria-live");
+    };
+    ["pointerdown", "keydown"].forEach(tipo => circuito.addEventListener(tipo, () => { tocada = true; soltar(); }, { once: true }));
     if (!menosMovimiento.matches) {
+      const seguir = n => {
+        soltar();
+        if (tocada || n === pasos.length) { marcar(null); return; }
+        lista.setAttribute("aria-live", "off");          /* nadie la pidió: el lector de pantalla no la anuncia */
+        marcar(pasos[n]);
+        pasos[n].classList.add("is-auto");
+        ACCIONES[pasos[n].dataset.accion]();
+        turno = setTimeout(() => seguir(n + 1), DURA);
+      };
       let espera = 0;
       const espia = new IntersectionObserver(([e]) => {
         clearTimeout(espera);
         if (!e.isIntersecting) return;
-        espera = setTimeout(() => {
-          espia.disconnect();
-          if (tocada) return;
-          lista.setAttribute("aria-live", "off");        /* nadie la pidió: el lector de pantalla no la anuncia */
-          comprar.classList.add("is-pressed");
-          setTimeout(() => { comprar.classList.remove("is-pressed"); vender(); }, 200);
-          setTimeout(() => lista.removeAttribute("aria-live"), 2000);
-        }, 800);
+        espera = setTimeout(() => { espia.disconnect(); if (!tocada) seguir(0); }, 800);
       }, { threshold: .75 });
       espia.observe(sistema);
     }

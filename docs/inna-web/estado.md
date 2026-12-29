@@ -110,6 +110,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Imágenes:** `public/img/mosaico/` sale del tablero (tarjetas de Inicio, atardecer, piedra). El mate, el termo y la bombilla se pasaron al mismo mosaico.
 - Se fue la sección clara. `?v=` a 27.
 - **Contactos (mismo día):** se trajeron de `main` los datos oficiales a `/contacto`, el pie de las 6 páginas y los datos para Google. Igual que en `main`, los botones escriben a Nicolás y el formulario arranca en Nahuel y deja elegir. `?v=` a 28.
+- **Orden de la interfaz (mismo día):** pedido con capturas de railway.com como referencia de limpieza. Arte enmarcado, Inicio centrado con la escena `valle`, ejemplo de compra dentro de una ventana (antes era una sección aparte), tira de datos, menú con panel en Servicios y cierres centrados. Donde la referencia muestra logos de clientes van datos de INNA, porque no se inventan clientes. El tipo `cinta` de `mosaico.js` se quitó. `?v=` a 29.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

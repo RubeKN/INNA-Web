@@ -106,10 +106,13 @@ Directrices para cualquiera que diseñe o programe algo de INNA, sea una persona
 > - **Referencia:** el tablero "Visuales" del archivo de Figma "INNA (Copia)".
 > - **Paleta, de frío a caliente:** Noche `#0b0f18`, Granito `#141923`, Penumbra `#302739`, Violeta `#523350`, Ciruela `#794361`, Terracota `#b05957`, Brasa `#e86e4a`, Naranja `#fba951`, Ámbar `#ffc06a`, Luz `#ffd290` y Crema `#fff0d3` para textos.
 > - **Lenguaje:** mosaico térmico. Bloques, escalones y grilla fina; nada difuminado.
-> - **Un solo elemento vivo por pantalla:** `<div class="mosaico" data-mosaico="cinta">` (o `horizonte`, `sol`, `grilla`), que dibuja `public/js/mosaico.js`.
-> - Las secciones van en noche lisa. Las imágenes del tablero van en tarjetas o en una `.franja` a todo el ancho, una por página como mucho.
-> - Tarjetas, paneles e imágenes con esquinas de 4 px. Lo que se aprieta sigue siendo píldora.
-> - Títulos en peso 700 y dos tonos (`.tono`, `.punto`). No hay sección clara.
+> - **Marco (referencia: el orden de railway.com, no su arte):** el arte vive en paneles con esquinas de 16 a 20 px y aire alrededor (`--marco`, `--r-marco`). La interfaz queda callada: fondos lisos (`--ventana`, `--placa`), líneas de 1 px, sin brillos ni sombras de color.
+> - **Un solo elemento vivo por pantalla:** `<div class="mosaico" data-mosaico="valle">` (o `horizonte`, `sol`, `grilla`), que dibuja `public/js/mosaico.js`. `valle` es la escena de Tandil: dos sierras, el atardecer y la Piedra Movediza.
+> - **Inicio:** título centrado, botón crema y el ejemplo de compra dentro de una `.ventana` que se monta sobre la escena, con sus acciones en la barra `.guion`.
+> - **Menú:** textos apagados que se encienden, sin subrayado. Servicios abre un panel con miniaturas del mosaico (sólo escritorio).
+> - Datos en fila (`.tira`) y pasos van en celdas separadas por líneas.
+> - Tarjetas y paneles con esquinas de 12 px; campos e imágenes, de 8 px. Los botones siguen siendo píldora.
+> - Títulos en peso 500 y dos tonos (`.tono`, `.punto`). No hay sección clara.
 
 ## Overview
 
