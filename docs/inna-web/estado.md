@@ -126,6 +126,8 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Letra de píxeles en botones y textos chicos (a prueba):** pedido del equipo, vhs/vcr osd de DaFont. DaFont la lista como dominio público/GPL/OFL, pero el archivo dice CC BY-SA 3.0: se guardó la autoría en `public/fonts/`. Se corrigieron A, H, Y y el punto medio, que se leían mal. `?v=` a 44.
 - **Portada con más jerarquía (mismo día):** título más chico, bajada más apagada y botones oscuros que se llenan de crema con el puntero, como en railway.com. `?v=` a 45.
 - **Letras cruzadas (mismo día):** títulos grandes en la letra de píxeles; botones, menú y nombres de sección en Space Grotesk. `?v=` a 46.
+- **Recuadro de Inicio (mismo día):** en Violeta, más chico, y crece un poco al bajar (sólo CSS). `?v=` a 47.
+- **Compra de muestra en Inicio (mismo día):** el recuadro muestra una tienda, el carrito y el panel del negocio (`js/tienda.js`), con pausa y pestañas. Se quitó la letra de píxeles de todo el sitio: los títulos vuelven a Space Grotesk. El título de Inicio va sin punto.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

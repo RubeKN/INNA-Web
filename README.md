@@ -19,6 +19,7 @@ public/
 │   ├── data/               WhatsApp y equipo: lo que se edita seguido
 │   ├── main.js             común a todas las páginas
 │   ├── mosaico.js          mosaico térmico animado
+│   ├── tienda.js           compra de muestra de Inicio
 │   └── ejemplos.js         ejemplos interactivos de Inicio y Servicios
 ├── fonts/
 └── img/
@@ -40,7 +41,7 @@ y abrí la dirección que muestra la terminal (http://localhost:3000, u otra si 
 - **Integrantes y fotos:** `public/js/data/equipo.js`.
 - **Colores, tipografía y medidas:** `:root`, al principio de `public/css/styles.css`. Las reglas para usarlos están en `DESIGN.md`.
 - **Encabezado y pie:** se repiten en los 6 HTML. Si cambiás uno, cambiá todos.
-- **Después de tocar CSS o JS:** subí el número de `?v=46` en todos los HTML, así nadie queda viendo la versión vieja.
+- **Después de tocar CSS o JS:** subí el número de `?v=47` en todos los HTML, así nadie queda viendo la versión vieja.
 
 ## Formulario de contacto
 
