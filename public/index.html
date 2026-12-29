@@ -34,13 +34,13 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=34" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=34" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=34">
+  <link rel="icon" href="/img/favicon.png?v=35" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=35" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=35">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/mosaico/franjas-tandil.png" as="image">
-  <link rel="stylesheet" href="/css/styles.css?v=34">
-  <link rel="stylesheet" href="/css/rubeka.css?v=34">
+  <link rel="stylesheet" href="/css/styles.css?v=35">
+  <link rel="stylesheet" href="/css/rubeka.css?v=35">
   <script>
     (function (d) {
       d.classList.add("js");
@@ -62,7 +62,7 @@
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=34" width="132" height="42" alt=""></a>
+      <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=35" width="132" height="42" alt=""></a>
       <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
         <a href="/" aria-current="page">Inicio</a>
@@ -111,81 +111,98 @@
       <li><strong>Primera reunión</strong> Sin costo ni compromiso</li>
     </ul>
 
-    <!-- Servicios -->
-    <section class="section section-services" id="que-hacemos" aria-labelledby="t-servicios">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="h2" id="t-servicios">Sitios, sistemas y tareas<span class="tono"> que se hacen solas</span><span class="punto">.</span></h2>
-        </div>
-        <div class="cards">
-          <a class="card" href="/servicios#desarrollo-web">
-            <span class="card-num">01</span>
-            <svg class="card-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg>
-            <h3>Desarrollo web</h3>
-            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular.</p>
-            <span class="card-foot">Sitios, tiendas online y landing pages</span>
-          </a>
-          <a class="card" href="/servicios#sistemas">
-            <span class="card-num">02</span>
-            <svg class="card-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg>
-            <h3>Sistemas de gestión</h3>
-            <p>Toda la operación en un mismo lugar, al día y a mano para el equipo.</p>
-            <span class="card-foot">Pedidos, stock, clientes y turnos</span>
-          </a>
-          <a class="card" href="/servicios#automatizacion">
-            <span class="card-num">03</span>
-            <svg class="card-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg>
-            <h3>Automatización</h3>
-            <p>Lo que repetís todos los días se hace solo, sin que tengas que acordarte.</p>
-            <span class="card-foot">Avisos, planillas y mensajes</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- Recorrido: cada panel toma el color siguiente de la paleta, de frío a caliente.
+         La línea los une y la franja de color baja con la página (sólo CSS) -->
+    <div class="ruta">
+      <div class="ruta-linea" aria-hidden="true"><i></i></div>
 
-    <!-- Cómo trabajamos -->
-    <section class="section section-steps" aria-labelledby="t-proceso">
-      <div class="container">
-        <div class="section-head section-head-wide">
-          <h2 class="h2" id="t-proceso">Siempre sabés<span class="tono"> en qué punto está tu proyecto</span><span class="punto">.</span></h2>
-          <a class="link" href="/como-trabajamos"><span>Ver cómo trabajamos</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg></a>
+      <section class="tramo tramo-web" aria-labelledby="t-web">
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Desarrollo web</p>
+            <h2 class="h2" id="t-web">Un sitio que se acomoda<br> a cada pantalla<span class="punto">.</span></h2>
+            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a></p>
+          </div>
+          <div class="ventana ventana-sitio reveal" role="img" aria-label="Un mismo sitio de ejemplo en una computadora y en un celular">
+            <div class="sitio">
+              <div class="sitio-barra"><b>tu negocio</b><span>Productos</span><span>Nosotros</span><span>Contacto</span></div>
+              <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
+              <div class="sitio-grilla"><i></i><i></i><i></i></div>
+            </div>
+            <div class="sitio sitio-celular">
+              <div class="sitio-barra"><b>tu negocio</b><u></u></div>
+              <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
+              <div class="sitio-grilla"><i></i><i></i><i></i></div>
+            </div>
+          </div>
         </div>
-        <ol class="steps" data-heat>
-          <li class="step">
-            <span class="step-num">01</span>
-            <h3>Escuchamos</h3>
-            <p>Nos contás cómo trabajás hoy y qué te frena.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <h3>Diseñamos</h3>
-            <p>Ves una propuesta clara antes de decidir.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <h3>Desarrollamos</h3>
-            <p>Te mostramos avances reales mientras lo construimos.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">04</span>
-            <h3>Acompañamos</h3>
-            <p>Publicamos, te enseñamos a usarlo y seguimos cerca.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
+      </section>
 
-    <!-- Equipo: los integrantes salen de js/data/equipo.js -->
-    <section class="section section-team" aria-labelledby="t-equipo">
-      <div class="container split split-center">
-        <div class="prose">
-          <h2 class="h2" id="t-equipo">Hablás directo<span class="tono"> con quien escribe el código</span><span class="punto">.</span></h2>
-          <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas, te mostramos los avances sobre la marcha y seguimos cerca después de la entrega.</p>
-          <a class="link" href="/quienes-somos"><span>Conocé al equipo</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg></a>
+      <section class="tramo tramo-sistemas" aria-labelledby="t-sistemas">
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Sistemas de gestión</p>
+            <h2 class="h2" id="t-sistemas">Toda la operación<br> en un solo lugar<span class="punto">.</span></h2>
+            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a></p>
+          </div>
+          <div class="ventana ventana-pedidos reveal">
+            <table class="orders">
+              <caption>Pedidos <span>de muestra</span></caption>
+              <thead><tr><th scope="col">Pedido</th><th scope="col">Detalle</th><th scope="col">Total</th><th scope="col">Estado</th></tr></thead>
+              <tbody>
+                <tr><td>1047</td><td>1 termo de acero</td><td>$&nbsp;42.000</td><td><span class="status" data-estado="pendiente"><i></i>Pendiente</span></td></tr>
+                <tr><td>1045</td><td>3 bombillas</td><td>$&nbsp;36.000</td><td><span class="status" data-estado="listo"><i></i>Listo</span></td></tr>
+                <tr><td>1044</td><td>1 mate y 1 bombilla</td><td>$&nbsp;30.500</td><td><span class="status" data-estado="listo"><i></i>Listo</span></td></tr>
+                <tr><td>1043</td><td>2 termos de acero</td><td>$&nbsp;84.000</td><td><span class="status" data-estado="entregado"><i></i>Entregado</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="team reveal" data-equipo></div>
-      </div>
-    </section>
+      </section>
+
+      <section class="tramo tramo-auto" aria-labelledby="t-auto">
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Automatización</p>
+            <h2 class="h2" id="t-auto">Que lo repetitivo<br> se haga solo<span class="punto">.</span></h2>
+            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a></p>
+          </div>
+          <ol class="ventana ventana-cadena reveal" aria-label="Ejemplo de una automatización">
+            <li><small>Cuando</small>Entra un pedido</li>
+            <li><small>Entonces</small>Se anota en tu planilla</li>
+            <li><small>Y además</small>Le sale un mensaje a tu cliente</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="tramo tramo-proceso" aria-labelledby="t-proceso">
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Cómo trabajamos</p>
+            <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto<span class="punto">.</span></h2>
+            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a></p>
+          </div>
+          <ol class="ventana etapas reveal">
+            <li><span>01</span><h3>Escuchamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
+            <li><span>02</span><h3>Diseñamos</h3><p>Ves una propuesta clara antes de decidir.</p></li>
+            <li><span>03</span><h3>Desarrollamos</h3><p>Te mostramos avances reales mientras lo construimos.</p></li>
+            <li><span>04</span><h3>Acompañamos</h3><p>Publicamos, te enseñamos a usarlo y seguimos cerca.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Equipo: los integrantes salen de js/data/equipo.js -->
+      <section class="tramo tramo-equipo" aria-labelledby="t-equipo">
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Quiénes somos</p>
+            <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código<span class="punto">.</span></h2>
+            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a></p>
+          </div>
+          <div class="team reveal" data-equipo></div>
+        </div>
+      </section>
+    </div>
 
     <!-- Cierre -->
     <section class="closing" aria-labelledby="t-cierre" data-sin-flotante>
@@ -195,8 +212,8 @@
           <h2 class="h2" id="t-cierre">Contanos qué<br> necesitás<span class="punto">.</span></h2>
           <p>La primera reunión es sin costo. Nos escribís, coordinamos un horario y vemos tu proyecto juntos.</p>
           <div class="closing-actions">
-            <a class="btn btn-amber" href="/contacto" data-wa="general">Escribinos por WhatsApp <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg></a>
-            <a class="link" href="/contacto"><span>Prefiero el formulario</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=34#flecha"/></svg></a>
+            <a class="btn btn-amber" href="/contacto" data-wa="general">Escribinos por WhatsApp <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a>
+            <a class="link" href="/contacto"><span>Prefiero el formulario</span> <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=35#flecha"/></svg></a>
           </div>
         </div>
       </div>
@@ -208,7 +225,7 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=34" width="132" height="42" alt=""></a>
+          <a class="logo" href="/" aria-label="INNA, ir al inicio"><img src="/img/logo.svg?v=35" width="132" height="42" alt=""></a>
           <p>Desde las sierras<span class="punto">.</span><span class="tono"> Conectamos ideas y negocios.</span></p>
         </div>
         <nav class="footer-links" aria-label="Pie de página">
@@ -237,17 +254,17 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
-        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=34#arriba"/></svg></a>
+        <a href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=35#arriba"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=34#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=34#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=35#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=35#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=34" defer></script>
-  <script src="/js/data/equipo.js?v=34" defer></script>
-  <script src="/js/main.js?v=34" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="/js/mosaico.js?v=34" defer></script>
+  <script src="/js/data/contacto.js?v=35" defer></script>
+  <script src="/js/data/equipo.js?v=35" defer></script>
+  <script src="/js/main.js?v=35" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/mosaico.js?v=35" defer></script>
 </body>
 </html>

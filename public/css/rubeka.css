@@ -11,7 +11,7 @@
 
     1. Tokens      3. Mosaico       5. Tarjetas y pasos   7. Cierre y pie
     2. Títulos     4. Portadas      6. Franjas            8. Celular
-    9. Menú       10. Portada de Inicio   11. Tira y pasos
+    9. Menú       10. Portada de Inicio   11. Tira y pasos   13. Recorrido de Inicio
    ========================================================================== */
 
 
@@ -289,14 +289,14 @@
 
 /* ---------- 11. Tira y pasos ---------- */
 
-.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 64px var(--margen) 0; padding: 0; list-style: none; }
-.tira li { padding: 14px 10px 14px 0; color: var(--ceniza); font-size: var(--t-chico); line-height: 1.4; }
+/* Grilla de líneas finas, de borde a borde */
+.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 72px var(--marco) 0; padding: 0; overflow: hidden; border-block: 1px solid var(--linea); list-style: none; }
+.tira li { margin: 0 0 -1px -1px; padding: 22px 14px; border: solid var(--linea); border-width: 0 0 1px 1px; color: var(--ceniza); font-size: var(--t-chico); line-height: 1.4; text-align: center; text-wrap: balance; }
 .tira strong { display: block; margin-bottom: 4px; color: var(--crema); font-size: max(1.0625rem, calc(20 * var(--u))); font-weight: 500; }
-.tira + .section { padding-top: var(--seccion); }
 
 @media (min-width: 960px) {
-  .tira { grid-template-columns: repeat(4, 1fr); margin-top: calc(100 * var(--u)); }
-  .tira li { padding: calc(34 * var(--u)) calc(24 * var(--u)); text-align: center; }
+  .tira { grid-template-columns: repeat(4, 1fr); margin-top: calc(120 * var(--u)); }
+  .tira li { padding: calc(40 * var(--u)) calc(24 * var(--u)); }
 
   .section .steps { gap: 0; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); background: var(--ventana); }
   .section .step { padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(34 * var(--u)); }
@@ -326,4 +326,157 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
   .hero h1, .hero-contact h1, .hero-team h1 { font-size: var(--t-titulo); line-height: 1.1; }
   .hero-home h1 { font-size: var(--t-portada); }
   .step :is(h2, h3) { font-size: max(1.25rem, calc(25 * var(--u))); }
+}
+
+
+/* ---------- 13. Recorrido de Inicio ----------
+   Paneles grandes y lisos. Cada uno toma el color siguiente de la paleta, de frío a caliente,
+   y el cierre termina en brasa. La línea de la izquierda los une. */
+
+.ruta { --riel: 30px; --sangria: 30px; position: relative; isolation: isolate; display: grid; gap: var(--marco); margin: 72px var(--marco) 0; }
+.tramo { overflow: hidden; border-radius: var(--r-marco); background: var(--fondo); box-shadow: inset 0 0 0 1px rgb(255 240 211 / .07); }
+.tramo-web { --fondo: var(--campo); }
+.tramo-sistemas { --fondo: var(--penumbra); }
+.tramo-auto { --fondo: var(--violeta); }
+.tramo-proceso { --fondo: var(--lila); }
+.tramo-equipo { --fondo: #8c4649; }           /* Terracota de la paleta (#b05957), más honda para que el texto se lea */
+.tramo > .container { padding: 64px 20px 0; }
+
+.tramo-copy { position: relative; padding-left: var(--sangria); }
+.etiqueta { position: relative; width: fit-content; padding: 7px 13px; border-radius: 8px; background: rgb(255 240 211 / .1); font-size: var(--t-chico); font-weight: 500; line-height: 1.3; }
+.tramo .h2 { margin-top: 26px; }
+.tramo .h2 br { display: none; }
+.tramo-copy > p:last-child { max-width: 34em; margin-top: 18px; color: rgb(255 240 211 / .8); font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+.tramo-copy strong { color: var(--crema); font-weight: 500; }
+.mas { color: var(--crema); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.mas .icon { display: inline-block; margin-left: .2em; vertical-align: baseline; }
+@media (hover: hover) { .mas:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; } }
+
+/* La línea, una parada por panel y la franja que baja con la página */
+.ruta-linea { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(var(--riel) - 10px - 8px); width: 16px; overflow: clip; pointer-events: none; }
+.ruta-linea::before { content: ""; position: absolute; inset: 0 6px; background: rgb(255 240 211 / .13); }
+.ruta-linea i {
+  position: sticky;
+  top: 44vh;
+  display: block;
+  height: 112px;
+  margin-inline: 2px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--granito);
+  background: linear-gradient(
+    var(--violeta) 0 7%, var(--lila) 0 12%, var(--violeta) 0 17%, var(--lila) 0 27%, #b05957 0 31%, var(--lila) 0 35%, #b05957 0 46%,
+    var(--terracota) 0 51%, #b05957 0 54%, var(--terracota) 0 67%, var(--naranja) 0 71%, var(--terracota) 0 75%, var(--naranja) 0 88%, var(--ambar) 0 92%, var(--naranja) 0 95%, var(--ambar) 0);
+}
+.etiqueta::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--riel) - var(--marco) - 20px - var(--sangria) - 7px);
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 2px solid var(--crema);
+  border-radius: 50%;
+  background: var(--fondo);
+}
+
+/* Ventana con el ejemplo: apoya en el borde de abajo del panel y tapa la línea */
+.ventana, .tramo .team { position: relative; z-index: 1; margin-top: 44px; }
+.ventana { margin-inline: -10px; overflow: hidden; border: 1px solid var(--linea-suave); border-bottom: 0; border-radius: var(--r-tarjeta) var(--r-tarjeta) 0 0; background: var(--ventana); }
+
+/* Desarrollo web: el mismo sitio en dos pantallas. Las medidas salen del ancho de la ventana */
+.ventana-sitio { container-type: inline-size; height: 330px; background: none; border: 0; }
+.sitio { position: absolute; inset: 0 14% 0 0; display: flex; flex-direction: column; gap: 2cqi; padding: 2.4cqi; overflow: hidden; border-radius: var(--r-tarjeta) var(--r-tarjeta) 0 0; background: var(--crema); color: var(--granito); font-size: max(9px, 1.35cqi); line-height: 1.3; }
+.sitio-barra { display: flex; align-items: center; gap: 2.4em; }
+.sitio-barra b { margin-right: auto; font-size: 1.4em; letter-spacing: -.03em; }
+.sitio-barra u { width: 16px; height: 6px; border: solid; border-width: 1.5px 0; }
+.sitio-portada { display: flex; flex: 1 0 58%; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.4em; padding: 2.6em; border-radius: 8px; background: var(--campo); color: var(--crema); }
+.sitio-portada strong { font-size: 2.9em; font-weight: 500; letter-spacing: -.045em; line-height: 1; }
+.sitio-portada em { padding: .7em 1.2em; border-radius: 99px; background: var(--ambar); color: var(--granito); font-style: normal; font-weight: 500; }
+.sitio-grilla { display: grid; flex: 1 0 34%; grid-template-columns: repeat(3, 1fr); gap: 2cqi; }
+.sitio-grilla i { border-radius: 8px; background: #e6cfb4; }
+.sitio-grilla i:nth-child(2) { background: #dcb99c; }
+.sitio-celular { inset: 74px 0 0 auto; width: 148px; gap: 9px; padding: 13px 10px; border: 5px solid var(--granito); border-bottom: 0; border-radius: 20px 20px 0 0; font-size: 10px; }
+.sitio-celular .sitio-portada { flex: 0 0 150px; padding: 12px; }
+.sitio-celular strong { font-size: 2.3em; }
+.sitio-celular .sitio-grilla { flex: 1; grid-template-columns: 1fr; gap: 8px; }
+
+/* Sistemas: pedidos de muestra */
+.ventana-pedidos { padding: 20px 18px 12px; }
+.ventana-pedidos .orders { margin-top: 0; }
+.ventana-pedidos caption { padding-bottom: 8px; font-size: 1.125rem; font-weight: 500; text-align: left; }
+.ventana-pedidos caption span { color: var(--ceniza); font-weight: 400; }
+.ventana-pedidos .orders th:last-child { padding-left: 48px; }
+.ventana-pedidos .status { min-height: 36px; }
+.ventana-pedidos .status i { box-shadow: none; }
+
+/* Automatización: qué pasa y qué sigue */
+.ventana-cadena { display: grid; gap: 0; padding: 0; list-style: none; }
+.ventana-cadena li { position: relative; padding: 22px; font-size: 1.1875rem; font-weight: 500; line-height: 1.3; }
+.ventana-cadena li + li { border-top: 1px solid var(--linea-suave); }
+.ventana-cadena small { display: block; margin-bottom: 6px; color: var(--ceniza); font-size: var(--t-chico); font-weight: 400; }
+
+@media (max-width: 599.98px) { .ventana-pedidos caption { display: block; } }
+
+/* Etapas */
+.etapas { display: grid; padding: 0; list-style: none; }
+.etapas li { display: grid; grid-template-columns: 40px 1fr; padding: 20px 22px; }
+.etapas li + li { border-top: 1px solid var(--linea-suave); }
+.etapas span { color: var(--ceniza); font-size: var(--t-chico); line-height: 1.7; }
+.etapas h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; }
+.etapas p { grid-column: 2; margin-top: 4px; color: var(--ceniza); line-height: 1.45; }
+
+.tramo .team { padding: 0 0 48px var(--sangria); }
+.tramo .member figcaption small { color: rgb(255 240 211 / .8); }
+
+@media (min-width: 960px) {
+  .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); margin-top: calc(120 * var(--u)); }
+  .ruta-linea { left: calc(var(--riel) - var(--marco) - 8px); }
+  .ruta-linea i { height: calc(136 * var(--u)); }
+  .tramo > .container { max-width: none; padding: calc(116 * var(--u)) calc(var(--margen) - var(--marco)) 0; }
+  .etiqueta::before { left: calc(8 * var(--u) - var(--sangria) - 8px); width: 16px; height: 16px; margin-top: -8px; }
+  .tramo .h2 { margin-top: calc(34 * var(--u)); font-size: max(2.25rem, calc(54 * var(--u))); line-height: 1.1; }
+  .tramo .h2 br { display: inline; }
+  .tramo-copy > p:last-child { max-width: 32em; margin-top: calc(24 * var(--u)); font-size: max(1.0625rem, calc(20 * var(--u))); }
+  .ventana, .tramo .team { margin-top: calc(84 * var(--u)); }
+  .ventana { margin-inline: 0; }
+
+  .ventana-sitio { height: calc(520 * var(--u)); }
+  .sitio { right: 9%; }
+  .sitio-portada strong { font-size: 4.2em; }
+  .sitio-celular { top: calc(96 * var(--u)); right: 0; width: calc(250 * var(--u)); padding: calc(20 * var(--u)) calc(15 * var(--u)); border-width: calc(8 * var(--u)); border-radius: calc(34 * var(--u)) calc(34 * var(--u)) 0 0; font-size: calc(14 * var(--u)); }
+  .sitio-celular .sitio-portada { flex-basis: calc(230 * var(--u)); padding: calc(18 * var(--u)); }
+  .sitio-celular strong { font-size: calc(35 * var(--u)); }
+
+  .ventana-pedidos { padding: calc(30 * var(--u)) calc(36 * var(--u)) calc(18 * var(--u)); }
+  .ventana-pedidos .orders td { padding-block: calc(13 * var(--u)); font-size: max(1rem, calc(18 * var(--u))); }
+  .ventana-pedidos caption { font-size: calc(22 * var(--u)); }
+
+  .ventana-cadena { grid-template-columns: repeat(3, 1fr); }
+  .ventana-cadena li { padding: calc(44 * var(--u)) calc(36 * var(--u)) calc(64 * var(--u)); font-size: calc(25 * var(--u)); letter-spacing: -.02em; }
+  .ventana-cadena li + li { border-top: 0; border-left: 1px solid var(--linea-suave); }
+  .ventana-cadena li + li::before {       /* el paso de una celda a la otra */
+    content: "";
+    position: absolute;
+    top: calc(50% - 5px);
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--naranja);
+  }
+
+  .etapas { grid-template-columns: repeat(4, 1fr); }
+  .etapas li { display: block; padding: calc(34 * var(--u)) calc(30 * var(--u)) calc(56 * var(--u)); }
+  .etapas li + li { border-top: 0; border-left: 1px solid var(--linea-suave); }
+  .etapas h3 { margin-top: calc(26 * var(--u)); font-size: max(1.25rem, calc(24 * var(--u))); }
+  .etapas p { margin-top: calc(10 * var(--u)); font-size: max(1rem, calc(17 * var(--u))); }
+
+  .ventana-pedidos .orders td:last-child { width: 12em; padding-left: 48px; }
+
+  .tramo-equipo > .container { display: grid; grid-template-columns: 1.25fr .75fr; gap: calc(72 * var(--u)); align-items: start; padding-bottom: calc(116 * var(--u)); }
+  .tramo-equipo .h2 br { display: none; }
+  .tramo .team { margin-top: 0; padding: 0; gap: calc(16 * var(--u)); }
+  .tramo .member-photo { height: calc(340 * var(--u)); }
 }

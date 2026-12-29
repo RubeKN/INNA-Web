@@ -112,7 +112,8 @@ Directrices para cualquiera que diseñe o programe algo de INNA, sea una persona
 > - **Menú:** encabezado bajo, del color de la página, sin línea ni sombra: corta limpio lo que pasa por debajo. Por eso el cielo de `valle` es violeta y no casi negro. Servicios abre un panel de texto (sólo escritorio).
 > - **Movimiento que transmite paz:** el paisaje está quieto. Algunos recuadros del cielo se encienden y se apagan en 6 a 10 segundos, y la Piedra se balancea unos pocos grados sobre su apoyo. Nada recorre ni cruza la pantalla.
 > - **Arte con medida:** va de fondo en la portada de Inicio, en los cierres y como mucho en una imagen por página. Nunca en menús, tarjetas ni estados de botones: lo elegido se marca en crema tenue. El ámbar queda para la acción principal y datos puntuales.
-> - Los pasos van en celdas separadas por líneas; los datos en fila (`.tira`), sin líneas.
+> - **Recorrido de Inicio (`.ruta`):** paneles grandes y lisos que toman la paleta en orden, de frío a caliente: Granito claro `#1b212d`, Penumbra, Violeta, Ciruela y Terracota honda `#8c4649`. El cierre termina en brasa. Un panel, un color, una idea: etiqueta, título, un párrafo con su enlace y una ventana oscura apoyada en el borde de abajo. A la izquierda, una línea une las paradas y una franja de pixel sorting acompaña la bajada (`position: sticky`, sin JavaScript). Nunca dos paneles seguidos del mismo color ni degradados dentro de un panel.
+> - Los pasos van en celdas separadas por líneas; los datos (`.tira`), en una grilla de líneas de borde a borde.
 > - Tarjetas y paneles con esquinas de 12 px; campos e imágenes, de 8 px. Los botones siguen siendo píldora.
 > - Títulos en peso 500 y dos tonos (`.tono`, `.punto`). No hay sección clara.
 

@@ -117,6 +117,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Piedra Movediza fiel (mismo día):** el contorno, las luces y el cerro de apoyo salen de una foto histórica que pasó el equipo, anterior a la caída de 1912. Cada columna guarda su tramo de la foto en `franjas-tandil.png`.
 - **Una sola luz (mismo día):** el sol pasó del centro a la sierra izquierda, más chico y menos brillante. Laderas, filos y Piedra se iluminan según dónde está (`SOL` en `mosaico.js`). `?v=` a 33.
 - **Ladera más fina (mismo día):** la bajada de la sierra izquierda se parte en columnas finas (`afinar` en `mosaico.js`), para que caiga de a poco como la derecha. `?v=` a 34.
+- **Recorrido de color en Inicio (mismo día):** Servicios, Cómo trabajamos y Equipo pasan a cinco paneles que despliegan la paleta de frío a caliente, unidos por una línea (`.ruta` en `rubeka.css`). Reemplazan a las tarjetas, los pasos y el bloque de equipo. Los ejemplos de las ventanas son fijos; los que se tocan siguen en Servicios. `?v=` a 35.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
