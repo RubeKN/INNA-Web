@@ -182,7 +182,7 @@
 /* El marco: un arco de piedra con su clave */
 .puerta::before {
   content: ""; position: absolute; inset: -33.8px -33.8px 0; pointer-events: none;
-  background: url("/img/recorrido/arco.svg?v=29") 0 0 / 100% 100% no-repeat;
+  background: url("/img/recorrido/arco.svg?v=30") 0 0 / 100% 100% no-repeat;
 }
 .puerta:active { transform: scale(.985); }
 .puerta:focus-visible { outline-offset: 8px; }
@@ -275,13 +275,14 @@
 
 
 /* ---------- 9. La gota y las ondas del lago ---------- */
-.recorrido { position: relative; }
-.gota { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.recorrido { position: relative; overflow-x: clip; }
+.gotas { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; }
+.gota { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .gota::before, .gota::after { content: ""; position: absolute; border-radius: 50%; }
 .gota::before { inset: -92px; background: radial-gradient(closest-side, rgb(255 229 183 / .55), rgb(255 182 83 / .26) 26%, rgb(232 102 73 / .12) 58%, rgb(232 102 73 / 0)); }
 .gota::after { inset: -9px; background: radial-gradient(closest-side, #fffaf0 0 42%, rgb(255 229 183 / .85) 62%, rgb(255 205 134 / 0)); }
 .tramo .onda { position: absolute; z-index: 1; width: 1500px; height: 840px; border: 2px solid rgb(255 205 134 / .85); border-radius: 50%; opacity: 0; }
-.section-circuit > .tramo { overflow: clip; }
+.section-circuit > .tramo { overflow: hidden; }
 @media (max-width: 959.98px) {
   .gota::before { inset: -54px; }
   .gota::after { inset: -6px; }

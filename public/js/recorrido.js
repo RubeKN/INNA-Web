@@ -93,11 +93,15 @@
     const despertar = () => { if (!cuadro) { antes = 0; cuadro = requestAnimationFrame(mover); } };
 
     medir();
+    /* las gotas van en una capa que recorta: el halo pegado al borde ensanchaba la página en el celular */
+    const capa = document.createElement("div");
+    capa.className = "gotas";
+    capa.setAttribute("aria-hidden", "true");
+    main.append(capa);
     gotas.forEach(g => {
       g.el = document.createElement("i");
       g.el.className = "gota";
-      g.el.setAttribute("aria-hidden", "true");
-      main.append(g.el);
+      capa.append(g.el);
     });
     new ResizeObserver(() => { medir(); despertar(); }).observe(main);
     addEventListener("scroll", despertar, { passive: true });
