@@ -222,14 +222,14 @@
       for (let i = 0; i < N; i++) {
         const u = (columnas[i][0] + columnas[i][1] / 2) / ancho;
         const [y0, arriba, abajo] = tipo !== "horizonte" ? [0, 0, 0] : onda(u, t);
-        const punto = tipo === "valle" && valle(i, u);
+        const id = columnas[i][2], punto = tipo === "valle" && valle(id, u);
         let tramo = 0;
         for (let j = 0; j < filas; j++) {
-          const v = (j + .5) / filas, r = ruido[(i * 131 + j * 17) % ruido.length] - .5;
+          const v = (j + .5) / filas, r = ruido[(id * 131 + j * 17) % ruido.length] - .5;
           let calor = 0;
           if (tipo === "valle") {
             while (tramo < lineas.length - 1 && v * alto > lineas[tramo + 1]) tramo++;
-            calor = punto(v * alto, r, ruido[(i * 37 + tramo * 71) % ruido.length]);
+            calor = punto(v * alto, r, ruido[(id * 37 + tramo * 71) % ruido.length]);
           } else if (tipo === "sol") {
             const dist = Math.hypot((u - cx) * ancho, (v - cy) * alto) / radio;
             calor = dist < 1.35 ? 1.16 - dist * (.86 + Math.sin(t * .5) * .025) : 0;
@@ -262,6 +262,22 @@
       if (!andar && pedido) { cancelAnimationFrame(pedido); pedido = 0; }
     };
 
+    /* La bajada de la sierra izquierda va en columnas finas, para que caiga de a poco como la derecha.
+       Cada columna lleva un número propio, que decide su textura: así, partir unas no cambia las demás */
+    const afinar = () => {
+      const fina = Math.max(5, ancho / 1440 * 13), pesos = [1, .62, 1.3, .8, 1.15, .7];
+      columnas = columnas.flatMap(([x, w, id]) => {
+        const u = (x + w / 2) / ancho, partes = u > .13 && u < .37 ? Math.round(w / fina) : 1;
+        if (partes < 2) return [[x, w, id]];
+        const p = Array.from({ length: partes }, (_, k) => pesos[(k + id) % pesos.length]), total = p.reduce((a, b) => a + b);
+        let va = 0;
+        return p.map((peso, k) => {
+          const a = Math.round(x + w * va / total), b = Math.round(x + w * (va += peso) / total);
+          return [a, b - a, k ? id + k * 211 : id];
+        }).filter(c => c[1] > 0);
+      });
+    };
+
     const medir = () => {
       const a = lugar.clientWidth, b = lugar.clientHeight;
       if (!a || !b || (a === ancho && b === alto)) return;
@@ -275,7 +291,7 @@
       escalaPiedra = tipo === "valle" ? anchoPiedra / 589 : 0;
       apoyo = horizonte * alto - (vertical ? 30 : alto * .2);
       columnas = [];
-      const sumar = (x, w) => { const a = Math.round(x), b = Math.round(Math.min(x + w, ancho)); if (b > a) columnas.push([a, b - a]); };
+      const sumar = (x, w) => { const a = Math.round(x), b = Math.round(Math.min(x + w, ancho)); if (b > a) columnas.push([a, b - a, columnas.length]); };
       let x = 0, n = 3;
       while (x < ancho) {
         let w = Math.max(2, ANCHOS[n++ % ANCHOS.length] * escala);
@@ -289,6 +305,7 @@
         sumar(x, w);
         x += w;
       }
+      if (tipo === "valle") afinar();
       lineas = [];
       const paso = vertical ? 5 : 9;
       for (let y = 0; y < alto; y += y > alto * .86 ? paso * (.6 + dado()) : paso * (6 + dado() * 5)) lineas.push(Math.round(y));

@@ -116,6 +116,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Movimiento en calma (mismo día):** se quitó el vaivén de las líneas y el pulso de los cierres. Ahora se encienden recuadros sueltos del cielo y la Piedra se balancea. Se probaron cuatro balanceos y se eligió el de una pieza. `?v=` a 32.
 - **Piedra Movediza fiel (mismo día):** el contorno, las luces y el cerro de apoyo salen de una foto histórica que pasó el equipo, anterior a la caída de 1912. Cada columna guarda su tramo de la foto en `franjas-tandil.png`.
 - **Una sola luz (mismo día):** el sol pasó del centro a la sierra izquierda, más chico y menos brillante. Laderas, filos y Piedra se iluminan según dónde está (`SOL` en `mosaico.js`). `?v=` a 33.
+- **Ladera más fina (mismo día):** la bajada de la sierra izquierda se parte en columnas finas (`afinar` en `mosaico.js`), para que caiga de a poco como la derecha. `?v=` a 34.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
