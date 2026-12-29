@@ -1,34 +1,53 @@
 /* ==========================================================================
    INNA · capa "Rubeka" (sale de la variante Estudio de la rama steampunk)
 
-   Va después de styles.css. Vuelve a la maqueta y baja el ruido:
+   Va después de styles.css. Aplica el tablero "Visuales" de Figma sobre la estructura de la maqueta:
 
-   - Un solo elemento vivo: el relieve térmico (js/relieve.js), en la portada y en el cierre.
-   - El resto es granito liso, con aire. Sin imágenes de fondo, grano ni líneas de columna.
-   - Se conservan de Estudio los títulos en dos tonos (.tono) y el punto de calor (.punto).
-   - Una sola sección clara, de papel, con corte limpio: el equipo.
+   - Los colores son la paleta sacada de esas imágenes (sección "Paleta" del mismo tablero).
+   - El lenguaje es el mosaico térmico: bloques, escalones y grilla fina. Nada difuminado.
+   - Un solo elemento vivo por pantalla (js/mosaico.js). El resto es noche lisa, con aire.
 
-    1. Tokens      3. Relieve       5. Tarjetas y pasos   7. Cierre y pie
-    2. Títulos     4. Portadas      6. Sección clara      8. Menos movimiento
-                                                          9. Celular
+    1. Tokens      3. Mosaico       5. Tarjetas y pasos   7. Cierre y pie
+    2. Títulos     4. Portadas      6. Franjas            8. Celular
    ========================================================================== */
 
 
 /* ---------- 1. Tokens ---------- */
 
 :root {
-  --tono: rgb(255 229 183 / .56);           /* continuación de los títulos */
-  --brasa: #c8431f;                         /* punto de calor sobre papel */
-  --peso-titulo: 600;
+  /* Paleta de Figma, de frío a caliente */
+  --granito: #0b0f18;                       /* Noche: fondo, y texto sobre ámbar */
+  --noche: #0b0f18;
+  --placa: #141923;                         /* Granito: tarjetas y paneles */
+  --campo: #302739;                         /* Penumbra */
+  --violeta: #523350;
+  --lila: #794361;                          /* Ciruela */
+  --terracota: #e86e4a;                     /* Brasa */
+  --naranja: #fba951;
+  --ambar: #ffc06a;
+  --crema: #fff0d3;
+  --papel: #fff0d3;
+  --ceniza: #b9adab;
+
+  --linea: rgb(255 240 211 / .16);
+  --linea-suave: rgb(255 240 211 / .12);
+  --linea-fuerte: rgb(255 240 211 / .5);
+  /* La escala va por escalones, como el mosaico */
+  --escala: linear-gradient(90deg, #302739 0 12%, #523350 0 25%, #794361 0 38%, #b05957 0 50%, #e86e4a 0 64%, #fba951 0 82%, #ffc06a 0);
+
+  --tono: rgb(255 240 211 / .56);           /* continuación de los títulos */
+  --peso-titulo: 700;
+  --r-tarjeta: 4px;
+  --r-campo: 4px;
   --t-portada: clamp(2.5rem, min(12.9vw, 15.5vh), 6rem);
-  --linea: rgb(255 229 183 / .18);
 }
 
 @media (min-width: 960px) {
   :root {
+    --r-tarjeta: 4px;
     --t-portada: calc(122 * var(--u));
     --t-seccion: max(2.5rem, 60 * var(--u));
-    --interlineado-titulo: 1.04;
+    --interlineado-titulo: 1.02;
     --seccion: max(104px, 138 * var(--u));
   }
 }
@@ -41,25 +60,34 @@
 .punto { color: var(--naranja); }
 
 
-/* ---------- 3. Relieve térmico ----------
-   Dos lienzos que dibuja relieve.js. El degradado de CSS queda si no hay JavaScript. */
+/* ---------- 3. Mosaico térmico ----------
+   Un lienzo que dibuja mosaico.js. Sin JavaScript queda la noche lisa. */
 
-.relieve {
+.mosaico {
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(170deg, #575069 0, #6a5764 38%, #8f4b41 62%, #4a3049 76%, var(--granito) 90%);
+  background: var(--granito);
 }
-.relieve canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.relieve::after {                    /* la base se apoya en el granito de la página */
+.mosaico canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* La grilla se apaga abajo: la portada pasa a la sección siguiente sin una línea */
+.mosaico::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: var(--grano), linear-gradient(to top, var(--granito) 0, rgb(34 42 53 / 0) 16%);
+  inset: auto 0 0;
+  height: 20%;
+  background: linear-gradient(to top, var(--granito), rgb(11 15 24 / 0));
 }
-.relieve[data-relieve="horizonte"] { background: linear-gradient(to bottom, var(--granito) 40%, #4a3049 68%, #8f4b41 78%, var(--granito) 96%); }
+.closing .mosaico::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 30%;
+  background: linear-gradient(to bottom, var(--granito), rgb(11 15 24 / 0));
+}
 
 
 /* ---------- 4. Portadas ---------- */
@@ -74,22 +102,10 @@
   .hero-home .lead { max-width: 23em; margin-top: calc(32 * var(--u)); font-size: max(1.1875rem, calc(25 * var(--u))); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
 }
 
-/* Sobre el relieve, el botón de línea lleva un velo para leerse siempre */
-.hero .btn-line { background: rgb(34 42 53 / .42); }
+/* Sobre el mosaico, el botón de línea lleva un velo para leerse siempre */
+.hero .btn-line { background: rgb(11 15 24 / .6); }
 
-/* Brasas de la maqueta de Servicios, a media voz */
-.section .embers { opacity: .7; }
-
-/* Foco de calor de Cómo trabajamos, quieto en el lugar de la maqueta */
-.hero-process .heat { z-index: -1; right: calc(var(--margen) + 90px); top: 200px; --foco: 74px; opacity: .8; }
-@media (min-width: 960px) {
-  .hero-process .heat { right: calc(var(--margen) + 140 * var(--u)); top: calc(330 * var(--u)); --foco: calc(140 * var(--u)); opacity: 1; }
-}
-@media (max-width: 959.98px) { .hero-process .heat { right: 0; top: 150px; opacity: .3; } }
-
-/* En Quiénes somos la maqueta apaga el paisaje para que manden los retratos */
-.hero-team { background: var(--granito); }
-.hero-team .relieve { opacity: .72; }
+.hero { background: var(--granito); }
 
 
 /* ---------- 5. Tarjetas y pasos ---------- */
@@ -97,10 +113,10 @@
 /* En reposo, un borde fino. El calor aparece sólo donde está el puntero */
 .card, .card:nth-child(2) { --borde: var(--linea); }
 .card::before { content: none; }
-.card::after { box-shadow: 0 0 0 1px var(--ambar), 0 18px 50px -18px rgb(232 102 73 / .6); }
-.warm i { background: radial-gradient(closest-side, rgb(232 102 73 / .3), rgb(115 63 103 / .2) 45%, rgb(115 63 103 / 0)); }
-.card :is(h2, h3), .step :is(h2, h3) { font-weight: 600; }
-.card p { color: rgb(248 241 230 / .84); text-wrap: pretty; }
+.card::after { box-shadow: 0 0 0 1px var(--ambar), 0 18px 50px -18px rgb(232 110 74 / .6); }
+.warm i { background: radial-gradient(closest-side, rgb(232 110 74 / .3), rgb(121 67 97 / .2) 45%, rgb(121 67 97 / 0)); }
+.card :is(h2, h3), .step :is(h2, h3) { font-weight: 700; }
+.card p { color: rgb(255 240 211 / .84); text-wrap: pretty; }
 @media (min-width: 960px) {
   .card { min-height: calc(320 * var(--u)); padding: calc(28 * var(--u)) calc(28 * var(--u)) 0; }
   .card-arrow { right: calc(30 * var(--u)); }
@@ -110,28 +126,43 @@
   .step p { max-width: 24ch; margin-top: calc(10 * var(--u)); font-size: max(1.0625rem, calc(18 * var(--u))); line-height: 1.42; }
 }
 
+/* Imagen del tablero arriba de cada tarjeta. Al pasar el puntero se acerca apenas */
+.card { background: var(--placa); }
+.card-img { width: calc(100% + 44px); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: -20px -22px 20px; object-fit: cover; border-radius: 3px 3px 0 0; }
+.card:has(.card-img) .card-arrow { top: auto; bottom: 16px; }
+.card:has(.card-img) :is(h2, h3) { margin-top: 10px; }
+:is(.section, .hero) :is(.form, .colaborador) { border-radius: 4px; background: var(--placa); }
+.viewer-frame { box-shadow: 0 0 0 1px var(--ambar); }
+.product-img, .notice, .member-photo, .colaborador-foto, .viewer-frame, .mini-hero, .mini-item img { border-radius: 3px; }
+@media (min-width: 960px) {
+  .card-img { width: calc(100% + 56 * var(--u)); margin: calc(-28 * var(--u)) calc(-28 * var(--u)) calc(26 * var(--u)); }
+  .card:has(.card-img) .card-arrow { bottom: calc(21 * var(--u)); }
+  .card:has(.card-img) :is(h2, h3) { margin-top: calc(12 * var(--u)); }
+  .card-foot { margin-top: calc(26 * var(--u)); }
+  .card p { margin-bottom: auto; }
+}
+
 /* Sin llamas al pie, estas secciones no necesitan lugar extra */
 .section-steps, #etapas, #despues { padding-bottom: var(--seccion); }
 
 /* Secciones oscuras seguidas: el aire de una alcanza para separar las dos */
-.section:not(.tono-claro) + .section:not(.tono-claro) { padding-top: 0; }
+.section + .section { padding-top: 0; }
 
-.product-img { filter: saturate(.85); }
-.panel::after { box-shadow: 0 0 34px 0 rgb(232 102 73 / .6), 0 0 0 1px var(--ambar); }
+.panel::after { box-shadow: 0 0 34px 0 rgb(232 110 74 / .6), 0 0 0 1px var(--ambar); }
 
 
-/* ---------- 6. Sección clara: papel, con corte limpio ---------- */
+/* ---------- 6. Franjas: una imagen del tablero, a todo el ancho ---------- */
 
-.section.tono-claro { background: var(--papel); }
-.tono-claro .tono { color: rgb(34 42 53 / .62); }
-.tono-claro .punto { color: var(--brasa); }
-.tono-claro .member-photo { box-shadow: none; }
+.franja { height: clamp(220px, 40vw, 620px); overflow: hidden; }
+.franja img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.franja-alta { height: clamp(260px, 46vw, 760px); }
+.franja-alta img { object-position: 50% 14%; }
+.franja + .section { padding-top: var(--seccion); }
 
 
 /* ---------- 7. Cierre y pie ---------- */
 
 .closing { padding-block: 84px 210px; background: var(--granito); }
-.tono-claro + .closing { padding-top: 96px; }
 .closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 34px; }
 .closing-copy .link { margin-top: 0; }
 
@@ -144,18 +175,12 @@
 }
 
 
-/* ---------- 8. Menos movimiento ----------
-   relieve.js dibuja un único cuadro quieto; acá no hace falta nada más. */
+/* ---------- 8. Celular ---------- */
 
-
-/* ---------- 9. Celular: más velo donde el texto pisa el relieve ---------- */
-
-.hero { background: var(--granito); }
-@media (max-width: 959.98px) {
-  .hero-team .relieve { opacity: .5; }
-  .hero .relieve::after { background: var(--grano), linear-gradient(to top, var(--granito) 0, rgb(34 42 53 / .8) 9%, rgb(34 42 53 / 0) 24%); }
+@media (max-width: 959.98px) and (orientation: portrait) {
+  .hero-process .mosaico { opacity: .5; }
 }
 @media (max-width: 959.98px) and (orientation: landscape) {
-  .hero .relieve { opacity: .42; }
+  .hero .mosaico { opacity: .4; }
   .hero .lead { max-width: 27ch; }
 }
