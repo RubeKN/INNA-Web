@@ -104,6 +104,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Cómo funciona el fondo:** cada sección trae un `.tramo` con su pedazo del dibujo (`public/img/recorrido/`, AVIF y WebP, versión de escritorio y de celular). La imagen se estira con la sección (`object-fit: fill`) y en las uniones encaja justo con la siguiente. El grano lo pone el CSS. Los tramos `puerta` y `pie` son los mismos en Inicio, Servicios, Quiénes somos y Cómo trabajamos.
 - **Qué es real:** el horizonte de Inicio, Quiénes somos y Trabajos es el perfil de las sierras visto desde el centro de Tandil, y las curvas de nivel de Inicio son las del relieve al sur de la ciudad (datos de elevación públicos, con la altura exagerada para que se lea).
 - **Archivos nuevos:** `css/recorrido.css` (capa sobre `estudio.css`), `js/recorrido.js` (la gota que baja por el hilo, las ondas de la compra de prueba y el interruptor de Trabajos), `js/data/hilos.js` (por dónde pasa el hilo; lo genera el programa que dibuja los fondos), `js/data/trabajos.js`, `trabajos.html` e `img/og/recorrido-*.jpg`.
+- **Las gotas:** en Inicio baja una por cada hilo (ventas, stock y pedidos). Donde los hilos se tocan se unen en una sola, que crece y sigue hasta la puerta (pedido de Nahuel, 2026-12-28).
 - **Trabajos:** se prende en `js/data/trabajos.js` (`visible: true` y al menos un proyecto con `publicado: true`). Apagada no aparece en Inicio, ni en el menú ni en el pie, y `/trabajos` lleva a Inicio. Para mirarla: `/trabajos?ver=borrador`.
 - **Tableta y celular acostado (600 a 959 px):** usan el dibujo de celular, estirado; por eso las piedras y las columnas de texto de los pasos crecen con el ancho. La página de error es la excepción: usa el de escritorio, para no deformar la piedra. La letra chica que puede quedar sobre algo encendido lleva una sombra oscura (`--halo`).
 - **El dibujo esquiva el texto:** los hilos pasan por los huecos entre columnas y, en el celular, por los bordes. Si se agrega un texto donde hoy pasa un hilo, conviene mover el hilo y no taparlo, porque taparlo deja un corte a la vista.
@@ -148,9 +149,9 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
   - *Comprobado:* Chrome headless a 1440 y 390 en `/contacto` y en el pie de Inicio y Servicios: email, los dos teléfonos, WhatsApp e Instagram visibles, sin desborde ni errores de consola. El formulario abre WhatsApp al número elegido y deja el enlace a la vista. Las cinco rutas y la de error cargan.
 - **Sesión 7b (2026-12-23):** Antes de mergear, Nahuel pidió que el formulario mande por defecto a `+54 9 2267 63-4181`. Esa opción queda marcada y primera; `+54 9 249 437-1168` sigue disponible. Los CTA y el botón flotante siguen en el 249. `?v=` a 27.
   - *Comprobado:* Chrome headless en `/contacto`: el envío por defecto abre `wa.me/5492267634181`; al elegir el otro número abre `wa.me/5492494371168`. El enlace de respaldo coincide. Sin errores de consola.
-- **Sesión 8 (2026-12-28):** rama `recorrido`: textos nuevos, fondos continuos, puerta de WhatsApp, vidriera en Contacto, piedras, piezas de las tarjetas, página de error y Trabajos escondida. `?v=` a 28 en esa rama.
+- **Sesión 8 (2026-12-28):** rama `recorrido`: textos nuevos, fondos continuos, puerta de WhatsApp, vidriera en Contacto, piedras, piezas de las tarjetas, página de error y Trabajos escondida. `?v=` a 29 en esa rama.
 - **Para la próxima sesión:**
-  - En `recorrido` son 7 HTML (se suma `trabajos.html`) y la versión es `?v=28`.
+  - En `recorrido` son 7 HTML (se suma `trabajos.html`) y la versión es `?v=29`.
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
   - Al tocar CSS o JS, subir `?v=27` en todos los HTML con buscar y reemplazar.
   - Si el puerto 3000 está ocupado, usar `npx serve@14 public -l 4321`.

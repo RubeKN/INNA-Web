@@ -182,7 +182,7 @@
 /* El marco: un arco de piedra con su clave */
 .puerta::before {
   content: ""; position: absolute; inset: -33.8px -33.8px 0; pointer-events: none;
-  background: url("/img/recorrido/arco.svg?v=28") 0 0 / 100% 100% no-repeat;
+  background: url("/img/recorrido/arco.svg?v=29") 0 0 / 100% 100% no-repeat;
 }
 .puerta:active { transform: scale(.985); }
 .puerta:focus-visible { outline-offset: 8px; }

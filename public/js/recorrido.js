@@ -1,5 +1,6 @@
 /* INNA · el recorrido
-   1. La gota: una chispa baja por el hilo del fondo mientras se recorre la página y termina en la puerta.
+   1. Las gotas: una chispa baja por cada hilo del fondo mientras se recorre la página. Donde los hilos se
+      juntan, las chispas se unen en una sola, más grande, que termina en la puerta.
    2. El lago: cada compra de prueba mueve el agua.
    3. Trabajos: la sección aparece sola cuando haya proyectos reales (js/data/trabajos.js). */
 (() => {
@@ -39,8 +40,11 @@
         const p = puntos.filter(q => tramos[q[0]]).map(([t, y, x]) => [x * ancho, tramos[t][0] + y * tramos[t][1]]);
         const largo = [0];
         for (let k = 1; k < p.length; k++) largo[k] = largo[k - 1] + Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
-        gotas[i] = Object.assign(gotas[i] || { s: 0, luz: 0 }, { p, largo });
+        gotas[i] = Object.assign(gotas[i] || { s: 0, luz: 0, talla: 1 }, { p, largo });
       });
+      /* un hilo es afluente si termina antes que el primero: ahí su gota se suma a la principal */
+      const ultima = g => g.p.length ? g.p[g.p.length - 1][1] : 0;
+      gotas.forEach((g, i) => { g.union = i && ultima(g) < ultima(gotas[0]) - 40 ? ultima(g) : 0; });
       fin = main.offsetHeight;
     };
 
@@ -68,6 +72,7 @@
       const tope = Math.max(fin - innerHeight * .4, 1);
       const y = scrollY + innerHeight * (.42 + .30 * Math.min(scrollY / tope, 1));
       let quieta = true;
+      const alturaPrimera = gotas[0].p.length > 1 ? lugar(gotas[0], gotas[0].s)[1] : 0;
       gotas.forEach(g => {
         if (!g.p || g.p.length < 2) return;
         const meta = avance(g, y), total = g.largo[g.largo.length - 1];
@@ -77,9 +82,11 @@
         const tapada = placas.some(r => x > r[0] && x < r[2] && alto > r[1] && alto < r[3]);
         const luz = g.s < 4 || g.s > total - 6 || tapada ? 0 : 1;
         g.luz += (luz - g.luz) * (1 - Math.exp(-dt * 9));
-        g.el.style.transform = `translate3d(${x.toFixed(1)}px, ${alto.toFixed(1)}px, 0)`;
+        const talla = g === gotas[0] ? 1 + .28 * gotas.filter(o => o.union && alturaPrimera >= o.union - 3).length : 1;
+        g.talla += (talla - g.talla) * (1 - Math.exp(-dt * 6));
+        g.el.style.transform = `translate3d(${x.toFixed(1)}px, ${alto.toFixed(1)}px, 0) scale(${g.talla.toFixed(3)})`;
         g.el.style.opacity = g.luz.toFixed(3);
-        if (Math.abs(falta) > .4 || Math.abs(luz - g.luz) > .01) quieta = false;
+        if (Math.abs(falta) > .4 || Math.abs(luz - g.luz) > .01 || Math.abs(talla - g.talla) > .004) quieta = false;
       });
       cuadro = quieta ? 0 : requestAnimationFrame(mover);
     };
