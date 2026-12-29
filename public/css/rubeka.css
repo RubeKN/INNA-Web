@@ -233,8 +233,8 @@
     top: 100%;
     left: 50%;
     display: grid;
-    width: 366px;
-    margin-left: -183px;
+    width: 316px;
+    margin-left: -158px;
     isolation: isolate;
     padding: 28px 8px 8px;
     opacity: 0;
@@ -499,7 +499,8 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 
 /* ---------- 14. Letra de píxeles ----------
-   vhs/vcr osd: para lo que se toca y los textos chicos. Títulos y párrafos siguen en Space Grotesk.
+   vhs/vcr osd: para los títulos grandes y los textos chicos que acompañan (números, notas, rótulos).
+   Lo que se toca (botones, menú, filtros) y los nombres de sección van en Space Grotesk.
    size-adjust la deja igual de alta que Space Grotesk, así los tamaños se escriben como siempre. */
 
 @font-face {
@@ -514,11 +515,19 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 }
 :root { --pixel: "VHS", var(--fuente); }
 
-.btn, .pill, .segment, .filter, .nav-links a, .nav-panel small,
-.eyebrow, .etiqueta, .card-num, .card-foot, .step-num, .panel-title, .status, .tira li,
+.eyebrow, .card-num, .card-foot, .step-num, .tira li,
 .orders th, .slider-row output, .sample-note, .rule legend, .outcome-to, .stage-gets strong,
 .member figcaption small, .colaborador-rol, .ventana-cadena small, .etapas span,
-.field label, .field-error, .form-note, .form-status, .form-wa legend, .contact-datos dt, .contact-accion,
-.footer-title, .footer-wa, .footer-bottom { font-family: var(--pixel); letter-spacing: 0; }
+.field label, .field-error, .form-note, .form-status, .form-wa legend, .contact-datos dt,
+.footer-bottom span { font-family: var(--pixel); letter-spacing: 0; }
 .tira strong { font-family: var(--fuente); }
-@media (max-width: 959px) { .hero-copy .btn { padding-inline: 17px; font-size: .9375rem; } }      /* es más ancha: así entran los dos en una línea */
+
+/* Títulos. Es más ancha que Space Grotesk: van más chicos. En pantallas grandes el tamaño salta de a
+   20 px, que es donde cada píxel de la letra cae justo en píxeles enteros y se ve nítida */
+main h1, main .h2 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0 !important; line-height: 1.16 !important; }
+main h1 { font-size: clamp(1.75rem, 9.4vw, 3.5rem) !important; }
+main .h2 { font-size: clamp(1.625rem, 7.6vw, 2.5rem) !important; }
+@media (min-width: 960px) {
+  main h1 { font-size: calc(60 * var(--u)) !important; font-size: max(40px, round(60 * var(--u), 20px)) !important; }
+  main .h2 { font-size: max(36px, 42 * var(--u)) !important; font-size: max(40px, round(42 * var(--u), 20px)) !important; }
+}
