@@ -75,7 +75,7 @@
   const APOYO_X = 222, APOYO_Y = 384;         // punto donde la Piedra toca la sierra
 
   const PIXEL = 3;                            // grosor de las líneas en una pantalla de 1440. Más grande, más pixel art
-  const PISO = .86;                           // desde acá, filas apretadas
+  const PISO = .86;                           // desde acá, filas apretadas. El valle no lleva
   const SOL = .24;                           // dónde baja el sol, de 0 a 1 a lo ancho
 
   const DE_SIERRA = 27, DE_CIUDAD = 27, LARGO = 512;
@@ -137,11 +137,6 @@
       const franjaSol = Math.exp(-(((u - SOL) / .34) ** 2)), alza = vertical ? .06 : .1;
 
       return (y, r, celda, medio, tapa) => {
-        if (y > PISO * alto) {      // piso: recuadros lisos y apaisados, con el reflejo del cielo
-          const reflejo = .34 * Math.exp(-(((u - SOL) / .2) ** 2)) + .11;
-          const mancha = .5 + .5 * Math.sin(u * 13 + medio * .035 + 2 * Math.sin(u * 5));
-          return .07 + reflejo * suave(mancha) + celda * .05 + azar1 * .03;
-        }
         if (y > loma) {
           const d = y - loma, f = franja(DE_SIERRA + i * 5 % DE_CIUDAD, d + 9);
           return .08 + f * .46 * Math.exp(-d / (150 * e)) + .24 * Math.exp(-d / ((7 + 16 * azar3) * e)) + solLoma * .36 * Math.exp(-d / (largo * .6));
@@ -165,8 +160,7 @@
       columnas.forEach(([x, w], i) => g.drawImage(chico, i, 0, 1, filas, x, 0, w, filas * px));
       g.fillStyle = `rgba(255, 240, 211, ${tipo === "valle" ? .05 : .04})`;
       columnas.forEach(([x]) => { if (x) g.fillRect(x, 0, 1, alto); });
-      const piso = tipo === "valle" ? horizonte * alto : alto * PISO;
-      lineas.forEach(y => { if (y && (tipo !== "valle" || y < piso - alto * .1 || y > alto * PISO)) g.fillRect(0, y, ancho, 1); });
+      lineas.forEach(y => { if (y && (tipo !== "valle" || y < (horizonte - .1) * alto)) g.fillRect(0, y, ancho, 1); });
     };
     const color = (n, calor) => {
       const d = pixeles.data, q = limitar(calor * 255, 0, 255) | 0;
@@ -337,7 +331,7 @@
       if (tipo === "valle") afinar();
       lineas = [];
       const paso = vertical ? 5 : 9;
-      for (let y = 0; y < alto; y += y > alto * PISO ? paso * (.6 + dado()) : paso * (tipo === "valle" ? 4.2 + dado() * 3.6 : 6 + dado() * 5)) lineas.push(enGrilla(y));
+      for (let y = 0; y < alto; y += tipo !== "valle" && y > alto * PISO ? paso * (.6 + dado()) : paso * (tipo === "valle" ? 4.2 + dado() * 3.6 : 6 + dado() * 5)) lineas.push(enGrilla(y));
       lineas = [...new Set(lineas)];
       filas = Math.max(2, Math.ceil(alto / px));
       ruido = Float32Array.from({ length: 4093 }, dado);

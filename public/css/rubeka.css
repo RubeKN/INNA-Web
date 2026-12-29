@@ -260,30 +260,31 @@
 .btn-crema { background: var(--crema); color: var(--granito); }
 .btn-crema::before { background: #fff8e8; }
 .hero-home { display: block; min-height: 0; }
-.hero-home .hero-inner { padding-block: 52px 0; }
+.hero-home .hero-inner { padding-block: 40px 0; }
 .hero-home h1 { margin: 0; letter-spacing: -.045em; line-height: 1.06; }
 .hero-copy { text-align: center; }
 .hero-copy .lead { max-width: 30ch; margin: 18px auto 0; color: rgb(255 240 211 / .86); font-size: 1.125rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-wrap: balance; }
 .hero-copy .hero-actions { justify-content: center; margin-top: 28px; gap: 12px; }
 .hero-copy .btn { min-width: 0 !important; justify-content: center; }
-.hero-home > .mosaico { bottom: 150px; }
-.hero-lost { min-height: 100svh; }
+.hero-home > .mosaico { bottom: 130px; }
+.hero-lost .hero-inner { padding-bottom: 290px; }
 .hero-lost > .mosaico { bottom: var(--marco) !important; }
 .demo { margin-top: 196px; }
 
-/* Liso a propósito: es el lugar reservado para lo que venga */
-.recuadro { display: grid; min-height: 300px; overflow: hidden; border-radius: var(--r-marco); background: var(--penumbra); }
+/* Del color de la página: recorta la escena. Es el lugar reservado para lo que venga y crece con lo que se ponga */
+.recuadro { display: grid; min-height: 200px; overflow: hidden; border-radius: var(--r-marco); background: var(--noche); }
 
 @media (min-width: 960px) {
-  .hero-home .hero-inner { padding-block: calc(172 * var(--u)) 0; }
+  .hero-home .hero-inner { padding-block: calc(126 * var(--u)) 0; }
   .hero-home h1 { margin: 0; }
   .hero-copy .lead { max-width: 25em; margin: calc(24 * var(--u)) auto 0; font-size: max(1.0625rem, calc(20 * var(--u))); }
   .hero-copy .hero-actions { margin-top: calc(38 * var(--u)); }
   .hero-copy .btn { min-height: max(46px, calc(50 * var(--u))); padding-inline: calc(26 * var(--u)); font-size: max(1rem, calc(17 * var(--u))); }
-  .hero-home > .mosaico { bottom: calc(330 * var(--u)); }
+  .hero-home > .mosaico { bottom: calc(230 * var(--u)); }
+  .hero-lost .hero-inner { padding-bottom: calc(270 * var(--u)); }
   .demo { margin-top: calc(158 * var(--u)); }
 
-  .recuadro { min-height: calc(560 * var(--u)); max-width: calc(1060 * var(--u)); margin-inline: auto; }
+  .recuadro { min-height: calc(340 * var(--u)); max-width: calc(1060 * var(--u)); margin-inline: auto; }
 }
 
 
