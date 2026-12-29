@@ -119,6 +119,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Ladera más fina (mismo día):** la bajada de la sierra izquierda se parte en columnas finas (`afinar` en `mosaico.js`), para que caiga de a poco como la derecha. `?v=` a 34.
 - **Recorrido de color en Inicio (mismo día):** Servicios, Cómo trabajamos y Equipo pasan a cinco paneles que despliegan la paleta de frío a caliente, unidos por una línea (`.ruta` en `rubeka.css`). Reemplazan a las tarjetas, los pasos y el bloque de equipo. Los ejemplos de las ventanas son fijos; los que se tocan siguen en Servicios. `?v=` a 35.
 - **Menos resolución y Piedra más chica (mismo día):** el arte pasa de líneas de 2 px a una grilla de 6 px (`PIXEL` en `mosaico.js`), cerca del pixel art sin llegar a bloques parejos. La Piedra baja del 17,5 % al 12,5 % del ancho. `?v=` a 36.
+- **Grano intermedio (mismo día):** líneas de 4 px y columnas 30 % más anchas, para acercarse al tablero sin perder el pixel. La Piedra junta sus 24 columnas en 16 (`COLUMNAS_PIEDRA`). `?v=` a 37.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

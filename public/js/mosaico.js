@@ -59,6 +59,13 @@
   const PIEDRA = [[23.6, 238, 338], [11.8, 204, 388], [29.5, 160, 429], [15.7, 118, 435], [37.4, 50, 427], [11.8, 13, 420], [21.6, 5, 414], [33.4, 1, 403],
     [13.8, 1, 395], [25.6, 2, 388], [41.3, 5, 377], [11.8, 7, 360], [19.7, 10, 349], [35.4, 15, 332], [15.7, 23, 320], [29.5, 30, 312],
     [43.3, 42, 303], [13.8, 51, 293], [23.6, 58, 281], [37.4, 70, 261], [17.7, 80, 232], [27.5, 91, 198], [33.4, 108, 183], [14.7, 129, 172]];
+  /* Se juntan en columnas anchas y desparejas, como las del tablero. El cuarto dato es la franja que las pinta */
+  const COLUMNAS_PIEDRA = [2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2].reduce((lista, cuantas) => {
+    const desde = lista.usadas, grupo = PIEDRA.slice(desde, lista.usadas = desde + cuantas), w = grupo.reduce((t, c) => t + c[0], 0);
+    const medio = k => grupo.reduce((t, c) => t + c[k] * c[0], 0) / w;
+    lista.push([w, medio(1), medio(2), desde + grupo.findIndex(c => c[0] === Math.max(...grupo.map(g => g[0])))]);
+    return lista;
+  }, Object.assign([], { usadas: 0 }));
   /* Cerro donde se apoya, medido en la misma foto desde el punto de apoyo */
   const CERRO = [[-900, 800], [-420, 330], [-145, 105], [-95, 62], [-40, 22], [0, 0], [60, -17], [145, -35], [300, -64], [480, -87], [800, -100]];
 
@@ -67,7 +74,7 @@
   const mecer = t => .036 * Math.sin(t * TAU / 8) + .006 * Math.sin(t * TAU / 13);
   const APOYO_X = 222, APOYO_Y = 384;         // punto donde la Piedra toca la sierra
 
-  const PIXEL = 6;                            // grosor de las líneas en una pantalla de 1440. Más grande, más pixel art
+  const PIXEL = 4;                            // grosor de las líneas en una pantalla de 1440. Más grande, más pixel art
   const SOL = .24;                           // dónde baja el sol, de 0 a 1 a lo ancho
 
   const DE_SIERRA = 27, DE_CIUDAD = 27, LARGO = 512;
@@ -192,7 +199,7 @@
       molde.width = Math.ceil(589 * e * dpr + px * dpr); molde.height = Math.ceil(439 * e * dpr + px * dpr);
       const g = px * dpr, celda = v => Math.round(v * e * dpr / g);      // mismo pixel que el paisaje
       let x = 0, desde = 0;
-      PIEDRA.forEach(([w, a, b], n) => {
+      COLUMNAS_PIEDRA.forEach(([w, a, b, n]) => {
         const hasta = celda(x + w), p = (x + w / 2) / 589;
         const sombra = mezcla(p, suave(p), .4), brillo = .2 * (1 - p) ** 3 + .05;      // el sol le da de la izquierda
         const y0 = celda(a), y1 = Math.max(celda(b), y0 + 1);
@@ -269,7 +276,7 @@
     /* La bajada de la sierra izquierda va en columnas finas, para que caiga de a poco como la derecha.
        Cada columna lleva un número propio, que decide su textura: así, partir unas no cambia las demás */
     const afinar = () => {
-      const fina = Math.max(5, ancho / 1440 * 13), pesos = [1, .62, 1.3, .8, 1.15, .7];
+      const fina = Math.max(5, ancho / 1440 * 17), pesos = [1, .62, 1.3, .8, 1.15, .7];
       columnas = columnas.flatMap(([x, w, id]) => {
         const u = (x + w / 2) / ancho, partes = u > .13 && u < .37 ? Math.round(w / fina) : 1;
         if (partes < 2) return [[x, w, id]];
@@ -289,8 +296,8 @@
       const texto = lugar.parentElement.querySelector(".hero-copy");      // el horizonte pasa justo debajo de los botones
       if (texto) horizonte = (texto.getBoundingClientRect().bottom - lugar.getBoundingClientRect().top + (ancho < 960 ? 128 : alto * .05)) / alto;
       vertical = ancho < 960 && alto > ancho * .8;
-      px = Math.max(vertical ? 4 : 5, Math.round(ancho / 1440 * PIXEL));
-      const dado = azar(4371), escala = Math.max(.2, ancho / 1600 * (tipo === "sol" ? .4 : .5));
+      px = Math.max(3, Math.round(ancho / 1440 * PIXEL));
+      const dado = azar(4371), escala = Math.max(.2, ancho / 1600 * (tipo === "sol" ? .4 : .5) * (tipo === "valle" ? 1.3 : 1));
       const anchoPiedra = Math.round(vertical ? Math.min(ancho * .25, 120) : ancho * .125);
       dondePiedra = enGrilla(ancho * (vertical ? .94 : .925) - anchoPiedra);
       escalaPiedra = tipo === "valle" ? anchoPiedra / 589 : 0;
@@ -303,7 +310,7 @@
         if (escalaPiedra && x < dondePiedra && x + w >= dondePiedra) {      // la Piedra entra con sus propias columnas
           sumar(x, dondePiedra - x);
           x = dondePiedra;
-          PIEDRA.forEach(([p]) => { sumar(x, p * escalaPiedra); x += p * escalaPiedra; });
+          COLUMNAS_PIEDRA.forEach(([p]) => { sumar(x, p * escalaPiedra); x += p * escalaPiedra; });
           x = Math.round(x);
           continue;
         }
