@@ -122,6 +122,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Grano intermedio (mismo día):** líneas de 4 px y columnas 30 % más anchas, para acercarse al tablero sin perder el pixel. La Piedra junta sus 24 columnas en 16 (`COLUMNAS_PIEDRA`). `?v=` a 38.
 - **Todo el arte, según el tablero Visuales (mismo día):** cielo y atardecer en recuadros lisos, columnas más desparejas, contornos sin filo, piso con reflejos, Piedra que se balancea sin salirse de la grilla y sol de Cómo trabajamos rehecho sin difuminado. Las ocho reglas quedaron en `DESIGN.md`. `?v=` a 39.
 - **Portada más baja (mismo día):** menos cielo, sin reflejos claros debajo de las sierras y recuadro del color de la página. La 404 acompaña. Después se llevó a una altura intermedia (unos 745 px en 1440). Esquinas más redondas (`--r-marco`) y línea fina en el borde. `?v=` a 42.
+- **Logo sin monograma (mismo día):** pedido del equipo. En encabezado y pie, "INNA" va como texto en Space Grotesk 700, más grande. `logo.svg` sigue en el repo sin uso. `?v=` a 43.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

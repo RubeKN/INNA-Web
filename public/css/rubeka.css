@@ -90,6 +90,11 @@
 .mosaico[data-mosaico="valle"]::after, .franja::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 240 211 / .08); pointer-events: none; }
 
 
+/* El logo es el nombre escrito con la letra del sitio, sin monograma */
+.logo { color: var(--crema); font-size: 1.875rem; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; text-decoration: none; }
+.footer-brand .logo { font-size: max(2rem, calc(38 * var(--u))); }
+
+
 /* ---------- 4. Portadas ---------- */
 
 @media (min-width: 960px) {
@@ -191,7 +196,7 @@
   .nav-inner { padding-top: 0; }
   .nav::before { bottom: 0; }
   .nav.is-scrolled { transform: none; }
-  .logo img { width: max(88px, calc(94 * var(--u))); }
+  .logo { font-size: max(1.75rem, calc(32 * var(--u))); }
   .nav-links { gap: 4px; }
   .nav-links > :first-child, .nav-links .nav-cta { margin-left: auto; }
   .nav-links a:not(.btn) {
