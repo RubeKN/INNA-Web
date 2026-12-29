@@ -11,7 +11,7 @@
 
     1. Tokens      3. Mosaico       5. Tarjetas y pasos   7. Cierre y pie
     2. Títulos     4. Portadas      6. Franjas            8. Celular
-    9. Menú       10. Portada de Inicio y ventana   11. Tira y pasos
+    9. Menú       10. Portada de Inicio   11. Tira y pasos
    ========================================================================== */
 
 
@@ -23,6 +23,7 @@
   --noche: #0b0f18;
   --placa: #141923;                         /* Granito: tarjetas y paneles */
   --campo: #1b212d;                         /* campos: neutro. Penumbra (#302739) queda para el arte */
+  --penumbra: #302739;                      /* el acento más oscuro */
   --violeta: #523350;
   --lila: #794361;                          /* Ciruela */
   --terracota: #e86e4a;                     /* Brasa */
@@ -121,7 +122,7 @@
 .card { background: var(--ventana); }
 :is(.section, .hero) :is(.form, .colaborador) { border-radius: var(--r-tarjeta); background: var(--placa); }
 .viewer-frame { box-shadow: 0 0 0 1px var(--linea); }
-.product-img, .notice, .member-photo, .colaborador-foto, .viewer-frame, .mini-hero, .mini-item img { border-radius: 8px; }
+.member-photo, .colaborador-foto, .viewer-frame, .mini-hero, .mini-item img { border-radius: 8px; }
 @media (min-width: 960px) {
   .card-foot { margin-top: calc(26 * var(--u)); }
   .card p { margin-bottom: auto; }
@@ -254,7 +255,7 @@
 }
 
 
-/* ---------- 10. Portada de Inicio y ventana ---------- */
+/* ---------- 10. Portada de Inicio ---------- */
 
 .btn-crema { background: var(--crema); color: var(--granito); }
 .btn-crema::before { background: #fff8e8; }
@@ -265,53 +266,13 @@
 .hero-copy .lead { max-width: 30ch; margin: 18px auto 0; color: rgb(255 240 211 / .86); font-size: 1.125rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-wrap: balance; }
 .hero-copy .hero-actions { justify-content: center; margin-top: 28px; gap: 12px; }
 .hero-copy .btn { min-width: 0 !important; justify-content: center; }
-.hero-home > .mosaico { bottom: 460px; }
+.hero-home > .mosaico { bottom: 150px; }
 .hero-lost { min-height: 100svh; }
 .hero-lost > .mosaico { bottom: var(--marco) !important; }
 .demo { margin-top: 196px; }
 
-.ventana { overflow: hidden; border: 1px solid var(--linea); border-radius: var(--r-marco); background: var(--ventana); box-shadow: 0 30px 80px -20px rgb(4 6 10 / .8); }
-.ventana-barra { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-bottom: 1px solid var(--linea-suave); font-size: var(--t-chico); }
-.ventana-barra img { width: 22px; height: 22px; }
-.ventana-barra span { display: none; color: var(--ceniza); }
-.ventana-barra h2 { font-size: inherit; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
-.ventana-barra .text-btn { flex: none; margin-left: auto; text-decoration: none; }
-
-.demo .circuit { padding: 14px; background: radial-gradient(rgb(255 240 211 / .13) 1px, transparent 1.4px) 0 0 / 18px 18px; }
-.demo .panel { background: var(--placa); }
-.demo .panel-title { color: var(--crema); }
-.demo .shop { border-color: var(--linea); color: var(--crema); }
-.demo .shop .product-stock { color: var(--ceniza); }
-.demo .shop .btn { --ring: var(--ambar); }
-.demo .shop :focus-visible { outline-color: var(--ambar); }
-.demo .product-name { font-weight: 500; }
-.demo .ledger .ledger-total dd { font-weight: 500; }
-.demo .notice { position: relative; padding: 12px 14px 12px 34px; border: 1px solid var(--linea-suave); border-radius: 8px; background: none; font-size: max(.9375rem, calc(16 * var(--u))); }
-.demo .notice::before { content: ""; position: absolute; left: 14px; top: 1.2em; width: 8px; height: 8px; background: var(--ambar); }
-.demo .notice-alert::before { background: var(--terracota); }
-
-/* Acciones del ejemplo: se monta sobre el borde de la ventana */
-.guion { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; padding: 4px; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); background: var(--ventana); }
-.guion button {
-  position: relative;
-  overflow: hidden;
-  min-height: 48px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  color: var(--ceniza);
-  font-size: .9375rem;
-  font-weight: 500;
-  line-height: 1.2;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-.guion .is-on { background: rgb(255 240 211 / .08); color: var(--crema); }
-.guion [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.guion button::before { content: ""; position: absolute; inset: 0; background: rgb(255 240 211 / .09); transform: scaleX(0); transform-origin: 0 50%; }
-.guion .is-auto::before { animation: guion 4200ms linear; }
-@keyframes guion { to { transform: scaleX(1); } }
-@media (hover: hover) { .guion button:hover { color: var(--crema); } }
-.demo-nota { margin-top: 16px; color: var(--ceniza); font-size: var(--t-chico); text-align: center; }
+/* Liso a propósito: es el lugar reservado para lo que venga */
+.recuadro { display: grid; min-height: 300px; overflow: hidden; border-radius: var(--r-marco); background: var(--penumbra); }
 
 @media (min-width: 960px) {
   .hero-home .hero-inner { padding-block: calc(172 * var(--u)) 0; }
@@ -322,21 +283,7 @@
   .hero-home > .mosaico { bottom: calc(330 * var(--u)); }
   .demo { margin-top: calc(158 * var(--u)); }
 
-  .ventana { max-width: calc(1060 * var(--u)); margin-inline: auto; }
-  .ventana-barra { min-height: max(52px, calc(58 * var(--u))); padding: 0 calc(22 * var(--u)); }
-  .ventana-barra span { display: inline; }
-  .ventana-barra span::after { content: "/"; margin-left: 10px; opacity: .5; }
-  .demo .circuit { grid-template-columns: 1fr calc(72 * var(--u)) 1.1fr calc(28 * var(--u)) 1.1fr; align-items: center; padding: 0 0 0 calc(28 * var(--u)); }
-  .demo .panel { padding: calc(20 * var(--u)) calc(22 * var(--u)); }
-  .demo .wire { align-self: stretch; }
-  .demo .product-img { height: calc(150 * var(--u)); margin-bottom: calc(16 * var(--u)); border-radius: 8px; }
-  .demo .product { margin-top: calc(14 * var(--u)); }
-  .demo .product .btn { min-height: 46px; margin-top: calc(16 * var(--u)); }
-  .demo .ledger > div, .demo .ledger > div:nth-child(n + 3) { min-height: calc(62 * var(--u)); }
-  .demo [data-panel="aviso"] { align-self: stretch; min-height: calc(500 * var(--u)); border-width: 0 0 0 1px; border-radius: 0; background: var(--ventana); }
-  .demo [data-panel="aviso"]::after { content: none; }
-  .guion { width: fit-content; margin: calc(-28 * var(--u)) auto 0; }
-  .guion button { min-width: 168px; padding-inline: 20px; font-size: max(.9375rem, calc(17 * var(--u))); }
+  .recuadro { min-height: calc(560 * var(--u)); max-width: calc(1060 * var(--u)); margin-inline: auto; }
 }
 
 

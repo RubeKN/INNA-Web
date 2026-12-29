@@ -1,10 +1,13 @@
-/* INNA · mosaico térmico
+/* INNA · pixel sorting térmico
    Dibuja en cada [data-mosaico] el estilo del tablero "Visuales" de Figma: columnas de ancho
-   irregular, escalones, grilla fina y la escala de calor de la paleta.
+   irregular rellenas de líneas horizontales finas, grilla de pelo y la escala de calor de la paleta.
 
    Tipos:  valle      dos sierras, el atardecer y la Piedra Movediza (Inicio y página de error)
            horizonte  onda de calor (cierres)
            sol        disco de calor (Cómo trabajamos)
+
+   El valle está hecho con las imágenes del tablero: img/mosaico/franjas.png guarda sus columnas,
+   una por píxel de ancho. Primero las de la sierra, después las de la ciudad y al final la Piedra.
 
    La onda respira y cada 9 s la cruza un pulso. No sigue al puntero. Sólo trabaja si se ve en
    pantalla; con "menos movimiento" dibuja un cuadro y se queda quieto. */
@@ -44,6 +47,30 @@
     return mezcla(y0, y1, suave(limitar((x - x0) / (x1 - x0), 0, 1)));
   };
 
+  /* Anchos de las columnas de las imágenes del tablero */
+  const ANCHOS = [64, 120, 88, 26, 34, 120, 18, 88, 88, 48, 34, 34, 26, 48, 48, 48, 150, 88, 64, 150, 26, 26, 64, 18, 18, 48, 16];
+
+  /* Piedra Movediza: [ancho, borde de arriba, borde de abajo] de cada columna, sobre 810 x 701 */
+  const PIEDRA = [[26, 446, 550], [34, 403, 572], [120, 313, 627], [18, 260, 656], [88, 219, 680], [88, 136, 701], [48, 75, 699],
+    [34, 45, 672], [34, 16, 667], [26, 0, 650], [48, 10, 651], [48, 91, 627], [48, 123, 609], [150, 219, 436]];
+
+  const DE_SIERRA = 27, DE_CIUDAD = 27, LARGO = 512;
+  let franjas = null;                         // calor de 0 a 1, LARGO filas por columna
+  const alCargar = [];
+  const cargar = () => {
+    const img = new Image();
+    img.onload = () => {
+      const l = document.createElement("canvas"), x = l.getContext("2d", { willReadFrequently: true });
+      l.width = img.width; l.height = img.height;
+      x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, l.width, l.height).data;
+      franjas = Float32Array.from({ length: l.width * LARGO }, (_, n) => d[((n % LARGO) * l.width + (n / LARGO | 0)) * 4] / 255);
+      alCargar.forEach(f => f());
+    };
+    img.src = "/img/mosaico/franjas.png";
+  };
+  const franja = (cual, y) => franjas[cual * LARGO + limitar(y | 0, 0, LARGO - 1)];
+
   const crear = lugar => {
     const tipo = lugar.dataset.mosaico;
     const lienzo = document.createElement("canvas"), g = lienzo.getContext("2d");
@@ -51,7 +78,7 @@
     if (!g || !c) return;
     lugar.append(lienzo);
 
-    let horizonte = .7, ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, ruido, pixeles;
+    let horizonte = .7, ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, ruido, pixeles, desdePiedra = 0, escalaPiedra = 0, apoyo = 0;
 
     const onda = (x, t) => {
       const u = x;
@@ -62,30 +89,38 @@
       return [y, (.105 + .035 * Math.sin(u * 4.6 + .6 + t * .11)) * k, (.2 + .06 * Math.sin(u * 5.2 + 2.4 - t * .09)) * k];
     };
 
-    /* Un punto del valle. vt es el centro de su bloque: el cielo va en bloques grandes */
-    const valle = (i, u, v, vt, r, a, t) => {
+    /* Una columna del valle: devuelve el calor a cada altura, en píxeles. celda es el azar de su recuadro de cielo */
+    const valle = (i, u, t) => {
       const k = vertical ? .3 : 1, h = horizonte, cerca = Math.exp(-(((u - .5) / .34) ** 2));
-      const salto = (ruido[i * 7 % ruido.length] - .5) * .022 * k;
-      const loma = h + altura(LOMA, u) * k + salto;
-      if (v > loma) return .1 + .3 * Math.exp(-(v - loma) / .012) + .13 * Math.exp(-(v - loma) / .09) + r * .05;
+      const salto = (ruido[i * 7 % ruido.length] - .5) * .02 * k;
+      const vaiven = Math.sin(t * .22 + i * 1.7) * 9 + 9;      // las líneas suben y bajan apenas dentro de su columna
+      const loma = (h + altura(LOMA, u) * k + salto) * alto, sierra = (h + altura(SIERRA, u) * k + salto) * alto;
+      const alza = (vertical ? .062 : .118) * (1 + Math.sin(t * .4) * .05) * (.86 + ruido[i * 13 % ruido.length] * .28);
+      const n = i - desdePiedra, piedra = PIEDRA[n];
+      const caida = vertical ? 80 : 230, filo = vertical ? 9 : 20;
 
-      const pu = vertical ? .84 : .87, rx = vertical ? .085 : .05, ry = rx * ancho * .74 / alto;
-      const cima = h + altura(SIERRA, pu) * k, dx = (u - pu) / rx, dy = (v - (cima - ry * .62)) / ry;
-      if (Math.abs(dx) ** 3 + Math.abs(dy) ** 3 * (dy > 0 ? 1.3 : 1) < 1) return .8 - dx * .22 - Math.max(dy, 0) * .3 + r * .14;
-
-      const sierra = h + altura(SIERRA, u) * k + salto;
-      if (v > sierra) {
-        const d = (v - sierra) / k;
-        return .15 + (.34 + .3 * cerca) * Math.exp(-d / .022) + .25 * Math.exp(-d / .12) + r * (.05 + .16 * Math.exp(-d / .1));
-      }
-      const alza = .1 * (1 + Math.sin(t * .4) * .05), z = (vt - h) / (vertical ? alza * .55 : alza);
-      const brillo = Math.exp(-z * z) * (.5 + .5 * cerca) * .98;
-      const estrella = a > .985 && vt < h - .16 ? .46 * (.8 + .2 * Math.sin(t * .8 + a * 900)) : 0;
-      const cielo = .3 + .07 * limitar(vt / h, 0, 1) + a * .012;     // violeta parejo: contra el encabezado neutro el corte es limpio
-      return Math.max(brillo + (a - .5) * .1 * brillo, cielo, estrella);
+      return (y, r, celda) => {
+        if (piedra) {
+          const [, a, b] = piedra, f = (y - apoyo) / escalaPiedra + 701;
+          if (f > a && f < b) return franja(DE_SIERRA + DE_CIUDAD + n, (f - a) / (b - a) * LARGO);
+        }
+        if (y > loma) {
+          const d = y - loma, f = franja(DE_SIERRA + i * 5 % DE_CIUDAD, d + vaiven);
+          return .09 + f * .6 * Math.exp(-d / 150) + .1 * Math.exp(-d / 26);
+        }
+        if (y > sierra) {
+          const d = y - sierra, f = franja(i * 4 % DE_SIERRA, d * 1.15 + vaiven);
+          return .12 + f * .72 * Math.exp(-d / caida) + (.12 + .42 * cerca) * Math.exp(-d / filo);
+        }
+        /* Cielo: recuadros lisos arriba y, hacia el horizonte, cada columna se ordena de lila a ámbar */
+        const v = y / alto, z = Math.max(h + .02 - v, 0) / alza;
+        const brillo = z > 3 ? 0 : Math.exp(-Math.pow(z, 1.7)) * (.52 + .46 * cerca);
+        return brillo * (1 + r * .05) * .67 + .3 + .06 * limitar(v / h, 0, 1) + (celda > .9 ? .035 : celda * .014);
+      };
     };
 
     const pintar = t => {
+      if (tipo === "valle" && !franjas) return;
       const d = pixeles.data, N = columnas.length;
       const pulso = quieto.matches ? -9 : (t % 9) / 5 * 1.3 - .15;
       const cx = vertical ? 1 : .855, cy = vertical ? 200 / alto : .355, radio = vertical ? 84 : Math.min(alto * .235, ancho * .15);
@@ -93,14 +128,14 @@
         const u = (columnas[i][0] + columnas[i][1] / 2) / ancho;
         const [y0, arriba, abajo] = tipo !== "horizonte" ? [0, 0, 0] : onda(u, t);
         const golpe = Math.exp(-(((u - pulso) / .045) ** 2)) * .17;
+        const punto = tipo === "valle" && valle(i, u, t);
         let tramo = 0;
         for (let j = 0; j < filas; j++) {
           const v = (j + .5) / filas, r = ruido[(i * 131 + j * 17) % ruido.length] - .5;
           let calor = 0;
           if (tipo === "valle") {
             while (tramo < lineas.length - 1 && v * alto > lineas[tramo + 1]) tramo++;
-            const fin = tramo < lineas.length - 1 ? lineas[tramo + 1] : alto;
-            calor = valle(i, u, v, (lineas[tramo] + fin) / 2 / alto, r, ruido[(i * 37 + tramo * 71) % ruido.length], t);
+            calor = punto(v * alto, r, ruido[(i * 37 + tramo * 71) % ruido.length]);
           } else if (tipo === "sol") {
             const dist = Math.hypot((u - cx) * ancho, (v - cy) * alto) / radio;
             calor = dist < 1.35 ? 1.16 - dist * (.86 + Math.sin(t * .5) * .025) : 0;
@@ -116,10 +151,10 @@
       c.putImageData(pixeles, 0, 0);
       g.imageSmoothingEnabled = false;
       columnas.forEach(([x, w], i) => g.drawImage(chico, i, 0, 1, filas, x, 0, w, alto));
-      if (tipo === "valle") return;                 // la escena va sin grilla: queda de fondo
-      g.fillStyle = "rgba(255, 240, 211, .035)";
-      columnas.forEach(([x]) => g.fillRect(x, 0, 1, alto));
-      lineas.forEach(y => g.fillRect(0, y, ancho, 1));
+      g.fillStyle = `rgba(255, 240, 211, ${tipo === "valle" ? .075 : .045})`;      // grilla de pelo
+      columnas.forEach(([x]) => { if (x) g.fillRect(x, 0, 1, alto); });
+      const piso = tipo === "valle" ? horizonte * alto : alto * .86;
+      lineas.forEach(y => { if (y && (tipo !== "valle" || y < piso - alto * .1 || y > alto * .86)) g.fillRect(0, y, ancho, 1); });
     };
 
     const ritmo = tipo === "valle" ? 125 : 40;   // la onda va a 25 cuadros por segundo; el valle cambia tan lento que alcanza con 8
@@ -144,16 +179,31 @@
       const texto = lugar.parentElement.querySelector(".hero-copy");      // el horizonte pasa justo debajo de los botones
       if (texto) horizonte = (texto.getBoundingClientRect().bottom - lugar.getBoundingClientRect().top + (ancho < 960 ? 128 : alto * .05)) / alto;
       vertical = ancho < 960 && alto > ancho * .8;
-      const dado = azar(4371), modulo = vertical ? 5 : Math.max(8, Math.round(ancho / 170));
+      const dado = azar(4371), escala = Math.max(.2, ancho / 1600 * (tipo === "sol" ? .4 : .5));
+      const anchoPiedra = Math.round(vertical ? Math.min(ancho * .24, 124) : ancho * .145), dondePiedra = Math.round(ancho * (vertical ? .83 : .865) - anchoPiedra / 2);
+      escalaPiedra = tipo === "valle" ? anchoPiedra / 810 : 0;
+      apoyo = (horizonte + altura(SIERRA, (dondePiedra + anchoPiedra * .4) / ancho) * (vertical ? .3 : 1)) * alto + 5;
+      desdePiedra = -99;
       columnas = [];
-      for (let x = 0; x < ancho;) {             // racimos de columnas finas entre columnas anchas
-        const w = modulo * (dado() < .32 ? 1 : 2 + Math.floor(dado() * 3));
-        columnas.push([x, Math.min(w, ancho - x)]);
+      const sumar = (x, w) => { const a = Math.round(x), b = Math.round(Math.min(x + w, ancho)); if (b > a) columnas.push([a, b - a]); };
+      let x = 0, n = 3;
+      while (x < ancho) {
+        let w = Math.max(2, ANCHOS[n++ % ANCHOS.length] * escala);
+        if (escalaPiedra && x < dondePiedra && x + w >= dondePiedra) {      // la Piedra entra con sus propias columnas
+          sumar(x, dondePiedra - x);
+          x = dondePiedra;
+          desdePiedra = columnas.length;
+          PIEDRA.forEach(([p]) => { sumar(x, p * escalaPiedra); x += p * escalaPiedra; });
+          x = Math.round(x);
+          continue;
+        }
+        sumar(x, w);
         x += w;
       }
       lineas = [];
-      for (let y = 0; y < alto; y += modulo * (y > alto * .86 ? 1 : 3 + Math.floor(dado() * 4))) lineas.push(y);
-      filas = Math.max(2, Math.round(alto / (vertical ? 5 : 6)));
+      const paso = vertical ? 5 : 9;
+      for (let y = 0; y < alto; y += y > alto * .86 ? paso * (.6 + dado()) : paso * (6 + dado() * 5)) lineas.push(Math.round(y));
+      filas = Math.max(2, Math.round(alto / 2));                            // líneas de 2 px
       ruido = Float32Array.from({ length: 4093 }, dado);
       chico.width = columnas.length;
       chico.height = filas;
@@ -166,11 +216,13 @@
     };
 
     medir();
+    if (tipo === "valle") alCargar.push(() => pintar(reloj));
     new ResizeObserver(medir).observe(lugar);
     new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; decidir(); }).observe(lugar);
     document.addEventListener("visibilitychange", decidir);
     quieto.addEventListener("change", () => { decidir(); pintar(reloj); });
   };
 
+  if (document.querySelector("[data-mosaico=valle]")) cargar();
   document.querySelectorAll("[data-mosaico]").forEach(crear);
 })();
