@@ -182,7 +182,7 @@
 /* El marco: un arco de piedra con su clave */
 .puerta::before {
   content: ""; position: absolute; inset: -33.8px -33.8px 0; pointer-events: none;
-  background: url("/img/recorrido/arco.svg?v=30") 0 0 / 100% 100% no-repeat;
+  background: url("/img/recorrido/arco.svg?v=31") 0 0 / 100% 100% no-repeat;
 }
 .puerta:active { transform: scale(.985); }
 .puerta:focus-visible { outline-offset: 8px; }
@@ -297,6 +297,9 @@
   box-shadow: 0 0 0 9px #33182c, 0 0 0 10px #ffb653, 0 0 110px 14px rgb(232 102 73 / .42);
 }
 .recorrido .form h2 { color: #1d1820; }
+/* aire entre los datos y el formulario: el brillo del fondo no toca el Instagram */
+@media (max-width: 959.98px) { .recorrido .hero-contact .form { margin-block: 42px 20px; } }
+@media (max-width: 344.98px) { .recorrido .hero-contact .form { margin-block: 48px 56px; } }
 .recorrido .form .punto { color: #d4502a; text-shadow: none; }
 .recorrido .form :is(label, legend) { color: #2b222b; }
 .recorrido .field input, .recorrido .field textarea { border-color: rgb(34 26 34 / .3); background: #fffdf8; color: #221a22; caret-color: #d4502a; }

@@ -1614,6 +1614,17 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .contact-linea + .contact-linea { margin-top: 4px; }
 .contact-linea .contact-accion { color: var(--ambar); font-size: var(--t-chico); font-weight: 500; }
 
+.tel-nombre { flex: none; min-width: 3.7em; font-weight: 500; }   /* mismo ancho para que los números queden alineados */
+.tel-nombre ~ * { white-space: nowrap; }
+.footer-phone .tel-nombre { font-size: var(--t-chico); }
+@media (max-width: 379.98px) {       /* angosto: el nombre arriba y el número abajo, sin partirse */
+  :is(.contact-linea, .footer-phone) .tel-nombre { flex-basis: 100%; }
+  .contact-linea { row-gap: 0; }
+  .contact-linea + .contact-linea, .footer-phone + .footer-phone { margin-top: 10px; }
+  .form-wa .form-wa-opciones label { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; padding-block: 8px; }
+  .form-wa input { grid-row: span 2; }
+}
+
 .form-wa { margin-top: 18px; }
 .form-wa legend { margin-bottom: 8px; color: var(--ambar); font-size: max(.9375rem, calc(15 * var(--u))); font-weight: 500; line-height: 1.276; }
 .form-wa-opciones { display: grid; gap: 8px; }

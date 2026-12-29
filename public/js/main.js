@@ -36,6 +36,10 @@
       const linea = lineaWhatsApp(indice);
       if (linea) el.textContent = linea.visible;
     });
+    $$("[data-tel-nombre]").forEach(el => {
+      const linea = lineaWhatsApp(Number(el.dataset.telNombre));
+      if (linea.nombre) el.textContent = linea.nombre;
+    });
     $$("[data-tel]").forEach(a => {
       const indice = a.dataset.tel != null && a.dataset.tel !== "" ? Number(a.dataset.tel) : 0;
       const linea = lineaWhatsApp(indice);

@@ -153,7 +153,8 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
   - *Comprobado:* Chrome headless en `/contacto`: el envío por defecto abre `wa.me/5492267634181`; al elegir el otro número abre `wa.me/5492494371168`. El enlace de respaldo coincide. Sin errores de consola.
 - **Sesión 8 (2026-12-28):** rama `recorrido`: textos nuevos, fondos continuos, puerta de WhatsApp, vidriera en Contacto, piedras, piezas de las tarjetas, página de error y Trabajos escondida. `?v=` a 29 en esa rama.
 - **Para la próxima sesión:**
-  - En `recorrido` son 7 HTML (se suma `trabajos.html`) y la versión es `?v=30`.
+  - En `recorrido` son 7 HTML (se suma `trabajos.html`) y la versión es `?v=31`.
+  - **Nombres en los teléfonos (2026-12-29):** pedido de Nahuel. El `2267` es de Nahuel y el `249` de Nicolás. Salen de `nombre` en `js/data/contacto.js` y se ven en Contacto, en el formulario y en el pie.
   - **Corrimiento al costado en celulares (corregido, 2026-12-28):** el halo de la gota pegada al borde ensanchaba la página y se podía deslizar a la derecha. `overflow-x: clip` en `body` no alcanza, porque el navegador se lo pasa a la ventana. Las gotas van en la capa `.gotas`, que recorta. Todo adorno que se mueva cerca del borde tiene que ir adentro de una capa que recorte, y se prueba deslizando al costado en modo celular.
   - El header y el footer están repetidos en 6 HTML. Al cambiar uno, cambiar todos.
   - Al tocar CSS o JS, subir `?v=27` en todos los HTML con buscar y reemplazar.

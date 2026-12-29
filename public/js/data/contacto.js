@@ -14,11 +14,13 @@ window.INNA.contacto = {
      El formulario arranca en el segundo (+54 9 2267 63-4181) y deja elegir el otro. */
   telefonos: [
     {
+      nombre: "Nicolás",
       whatsapp: "5492494371168",
       tel: "+5492494371168",
       visible: "+54 9 249 437-1168"
     },
     {
+      nombre: "Nahuel",
       whatsapp: "5492267634181",
       tel: "+5492267634181",
       visible: "+54 9 2267 63-4181"
