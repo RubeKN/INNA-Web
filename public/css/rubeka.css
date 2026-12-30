@@ -310,7 +310,30 @@
     .recuadro { animation: crecer linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
   }
 }
-@keyframes crecer { from { transform: scale(.83); } }
+@keyframes crecer { from { transform: scale(.83); } to { transform: translateX(var(--corre, 0px)); } }
+
+@keyframes anochecer { to { opacity: .16; } }
+
+/* La tierra: la misma sierra por dentro. Arriba asoma detrás de la imagen y abajo se funde con la primera cueva, sin cortes */
+.superficie { position: relative; z-index: 1; isolation: isolate; pointer-events: none; }
+.superficie > :not(.tierra) { position: relative; pointer-events: auto; }
+.superficie > .hero { background: none; }
+.tierra { position: absolute; z-index: -1; inset: max(100svh - 24 * var(--u) - 220px, 520px) 0 -26svh; overflow: clip; background: var(--granito); -webkit-mask: linear-gradient(transparent, #000 240px calc(100% - 84svh), rgb(0 0 0 / .93) calc(100% - 66svh), rgb(0 0 0 / .74) calc(100% - 48svh), rgb(0 0 0 / .44) calc(100% - 30svh), rgb(0 0 0 / .16) calc(100% - 13svh), transparent); mask: linear-gradient(transparent, #000 240px calc(100% - 84svh), rgb(0 0 0 / .93) calc(100% - 66svh), rgb(0 0 0 / .74) calc(100% - 48svh), rgb(0 0 0 / .44) calc(100% - 30svh), rgb(0 0 0 / .16) calc(100% - 13svh), transparent); }
+.tierra canvas { --px: max(100vw / 600, 118lvh / 575); position: absolute; top: -40vh; left: 50%; width: calc(600 * var(--px)); margin-left: calc(-300 * var(--px)); opacity: .52; image-rendering: pixelated; }
+.superficie .hero-home > .mosaico { -webkit-mask: linear-gradient(to top, transparent 3%, rgb(0 0 0 / .1) 12%, rgb(0 0 0 / .38) 24%, rgb(0 0 0 / .74) 37%, #000 52%); mask: linear-gradient(to top, transparent 3%, rgb(0 0 0 / .1) 12%, rgb(0 0 0 / .38) 24%, rgb(0 0 0 / .74) 37%, #000 52%); }
+.superficie .hero-home > .mosaico::before { content: none !important; }
+.superficie + .ruta > .paisaje:first-child { margin-top: -60svh; }
+.js .superficie > .tira { background: rgb(11 15 24 / .66); }      /* el agua pasa por detrás y el texto se tiene que leer */
+html:not(.js) .tierra { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .tierra canvas { animation: detras-portada linear both; animation-timeline: scroll(root); animation-range: 0 200vh; }
+    .superficie .hero-home > .mosaico { animation: anochecer linear both; animation-timeline: scroll(root); animation-range: max(8svh, 70px) max(72svh, 600px); }      /* al bajar, la sierra se apaga */
+  }
+}
+@media (min-width: 960px) {
+  .recuadro { --corre: calc((100vw - 74.4 * var(--t)) / 2 - 44 * var(--u)); animation-range: 0 58svh; }
+}
 
 @media (min-width: 960px) {
   .hero-home .hero-inner { padding-block: calc(166 * var(--u)) 0; }

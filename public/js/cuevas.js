@@ -93,7 +93,7 @@
   const respiro = () => performance.now() - desde < 10 ? null : new Promise(ok => setTimeout(() => { desde = performance.now(); ok(); }));
 
   const crear = async (lugar, escena, id) => {
-    const P = bajar(escena);
+    const P = bajar(escena); if (P.corriente) P.corriente = { ...P.corriente, y: escena.corriente.y + DY };
     desde = performance.now();
     const [lienzo, g] = lona(W, H), arriba = id * H;
     const T = TONOS[P.tono], prof = .35 + .65 * P.prof, az = semilla(id * 101 + 7);
@@ -228,6 +228,10 @@
       caidas.filter(c => !c.delante).forEach(caer);
       tapas.forEach(([x, y, w, h]) => g.drawImage(frente, x, y, w, h, x, y, w, h));
       caidas.filter(c => c.delante).forEach(caer);
+      if (P.corriente) {      // el agua que llega de costado, hasta el borde donde cae
+        const { x0, x1, y } = P.corriente;
+        for (let n = 0; n < 5; n++) for (let x = x0; x < x1; x += 3) if (!afuera(x, 3)) { g.fillStyle = tono((n ? .3 : .6) + franja(27 + n * 3, 2000 + (x - x0) * 2 - t * (52 + n * 9)) * .45, n ? .75 : .95); g.fillRect(x, y + n, Math.min(3, x1 - x), 1); }
+      }
       gemas.forEach(a => poner(a, t));
       charcos.forEach(o => agua(o, t));
       caidas.filter(c => c.espuma).forEach(c => { for (let k = 0; k < 7; k++) { g.fillStyle = tono(.95, .3 + .3 * h2(k, t * 9)); g.fillRect(c.x0 - 6 + h2(k, t * 7 + 40) * (c.x1 - c.x0 + 8) | 0, c.y1 - 1 + (k & 1) * 2, 3 + h2(k, 6) * 6 | 0, 1); } if (Math.random() < dt * 1.2) ondas.push({ x: (c.x0 + c.x1) / 2, y: c.y1 + 3, r: 12, v: 0, max: 60 }); });
@@ -262,6 +266,47 @@
     document.addEventListener("visibilitychange", decidir); quieto.addEventListener("change", decidir);
   };
 
+  /* ---------- La tierra: lo que hay entre la sierra de la portada y la primera cueva ----------
+     Roca maciza y bien oscura, con capas que siguen la ladera, unos huecos viejos y una escalera que baja. Es una imagen quieta: el movimiento lo da bajar */
+  const tierra = async lugar => {
+    const [lienzo, g] = lona(W, 8); lugar.append(lienzo);
+    let alto = 0, turno = 0;
+    const dibujar = async () => {
+      const n = Math.min(1100, Math.ceil((lugar.clientHeight + innerHeight * .4) / (lienzo.clientWidth / W || 1)) + 2);
+      if (n <= alto) return;
+      const yo = ++turno, d = new ImageData(W, n); alto = n; desde = performance.now();
+      const F = .24, hueco = [[34, 82, .3, .62], [0, 128, .4, .455], [60, 150, .56, .605], [470, 600, .36, .41], [360, 470, .82, .86], [508, 600, .63, .68]].map(([a, b, t, p]) => [a, b, t * n, p * n]);
+      const vacio = COLS.map(([x, w], i) => { const u = x + w / 2; return hueco.map(([a, b, t, p], k) => { const o = Math.min(u - a + (a ? 0 : 99), b - u + (b < W ? 0 : 99)); return o > 0 ? [t + (h2(i, k) - .5) * 9 + Math.max(0, 9 - o) * .6, p + (h2(i, k + 9) - .5) * 5] : null; }).filter(Boolean); });
+      const en = (i, y) => vacio[i]?.some(([t, p]) => y >= t && y < p);
+      const capas = [.27, .36, .48, .6, .74, .88];
+      for (const [i, [x, w]] of COLS.entries()) {
+        await respiro(); if (yo !== turno) return;
+        const u = x + w / 2, ladera = ((u - 300) / 300) ** 2;
+        for (let y = 0; y < n; y++) {
+          const q = y / n, prof = 1.12 - .34 * sua(lim((q - F) / .5, 0, 1)), f = franja((i * 4) % 27, y * 1.9 + 300);
+          let v, frio = 0;
+          if (en(i, y)) v = .05 + h2(i * 5, y / 13 | 0) * .05;
+          else {
+            let b = 99; for (const [t, p] of vacio[i]) b = Math.min(b, y >= p ? y - p : t - y);
+            for (let j = 1; j < 4; j++) if (en(i - j, y) || en(i + j, y)) b = Math.min(b, j * 4);
+            /* Cada capa arranca con un filo apenas más claro y se apaga hacia abajo */
+            let c = 1e3; capas.forEach((k, m) => { const s = k * n - ladera * (54 - m * 8) + (h2(i, m + 40) - .5) * 14; if (y >= s) c = Math.min(c, y - s); });
+            v = (.12 + .25 * f + .15 * Math.exp(-c / 7) + .06 * Math.exp(-c / 34) + .16 * Math.exp(-b / 4)) * prof;
+            frio = .5 * (1 - sua(lim((q - F) / .3, 0, 1))) * (.4 + f * .6);
+          }
+          const k = (lim(v, 0, 1) * 255 | 0) * 3, e = (lim(v * 1.05, 0, 1) * 255 | 0) * 3;
+          for (let xx = x; xx < x + w; xx++) { const o = (y * W + xx) * 4; for (let c = 0; c < 3; c++) d.data[o + c] = mez(ROCA[k + c], TONOS.violeta[e + c], frio); d.data[o + 3] = 255; }
+        }
+      }
+      if (yo !== turno) return;
+      lienzo.height = n; g.putImageData(d, 0, 0);
+      g.fillStyle = "#33262f"; const [, , t, p] = hueco[0];
+      g.fillRect(52, t + 6, 1, p - t - 8); g.fillRect(59, t + 6, 1, p - t - 8); for (let y = t + 10; y < p - 4; y += 5) g.fillRect(52, y | 0, 7, 1);
+    };
+    await dibujar();
+    new ResizeObserver(dibujar).observe(lugar);
+  };
+
   /* ---------- Los ambientes, de arriba hacia abajo ---------- */
   const A = (x, y, s, o = {}) => ({ x, y, s, ...o });
   const FAROL = (x, y) => ({ x, y, r: 16, f: .42 });
@@ -272,15 +317,16 @@
     /* La boca: entra la última luz de la portada, cae la cascada y a los costados asoman galerías viejas */
     pozo: { tono: "campo", prof: 1.1,
       huecos: [
-        { t: x => x > 238 && x < 366 ? -200 : 128 + ((x - 300) / 250) ** 2 * 50, p: x => x < 36 || x > 568 ? 0 : x < 84 ? 232 : x < 132 ? 250 : x < 172 ? 270 : x < 452 ? 340 : x < 508 ? 264 : 244, rug: 9, puntas: [[120, 18, 9], [186, 26, 11], [212, 14, 8], [396, 30, 12], [430, 16, 8], [500, 22, 9]] },
-        { x0: 446, x1: 600, t: 62, p: 98, rug: 5 }, { x0: 0, x1: 142, t: 84, p: 114, rug: 5 }],
+        { t: x => x > 238 && x < 366 ? -200 : 128 + ((x - 300) / 250) ** 2 * 50, p: x => x < 36 || x > 568 ? 0 : x < 84 ? 232 : x < 132 ? 250 : x < 164 ? 270 : x < 452 ? 340 : x < 508 ? 264 : 244, rug: 9, puntas: [[120, 18, 9], [186, 26, 11], [212, 14, 8], [396, 30, 12], [430, 16, 8], [500, 22, 9]] },
+        { x0: 446, x1: 600, t: 62, p: 98, rug: 5 }, { x0: 0, x1: 218, t: x => 92 + 8 * Math.sin(x / 23), p: 124, rug: 4 }, { x0: 194, x1: 218, t: 92, p: 210, rug: 5 }],
       lejos: [{ p: x => 256 - 30 * loma(x, 214, 26) - 20 * loma(x, 404, 34) - 8 * loma(x, 300, 60), luz: 1 }],
       aire: [{ x: 300, y: -30, r: 92, ry: 136, f: .52 }], airefrio: [{ x: 306, y: 226, r: 170, ry: 60, f: .52 }],
-      luces: [{ x: 300, y: -30, r: 112, ry: 112, f: .7 }, FAROL(462, 76), FAROL(116, 98)], frias: [{ x: 312, y: 278, r: 170, ry: 36, f: .5 }],
-      rieles: [{ y: 94, x0: 440, x1: W, postes: [[474, 26], [536, 26]] }, { y: 110, x0: 0, x1: 142, postes: [[24, 22], [84, 22]] }], faroles: [[462, 72], [116, 94]],
-      maderas: [...escalera(488, 98, 262), ...escalera(100, 114, 250), [172, 272, 40, 1, .8, .5], [180, 273, 2, 12, .5, .5], [204, 273, 2, 12, .5, .5]],
-      cascadas: [{ x0: 304, x1: 320, y0: -DY, y1: 278, v: 190, espuma: true }, { x0: 438, x1: 442, y0: 98, y1: 278, v: 120, a: .6, delante: true }], agua: [{ y: 278 }],
-      vapores: [{ x: 312, y: 280, alto: 34, ancho: 74, a: .45 }] },
+      luces: [{ x: 300, y: -30, r: 112, ry: 112, f: .7 }, FAROL(462, 76)], frias: [{ x: 300, y: 278, r: 170, ry: 36, f: .5 }, { x: 120, y: 124, r: 120, ry: 9, f: .3 }, { x: 206, y: 226, r: 26, ry: 60, f: .3 }],
+      rieles: [{ y: 94, x0: 440, x1: W, postes: [[474, 26], [536, 26]] }], faroles: [[462, 72]],
+      maderas: [...escalera(488, 98, 262), [412, 272, 40, 1, .8, .5], [420, 273, 2, 12, .5, .5], [444, 273, 2, 12, .5, .5]],
+      corriente: { x0: 0, x1: 212, y: 119 },
+      cascadas: [{ x0: 198, x1: 213, y0: 119, y1: 278, v: 190, espuma: true }, { x0: 438, x1: 442, y0: 98, y1: 278, v: 120, a: .6, delante: true }], agua: [{ y: 278 }],
+      vapores: [{ x: 206, y: 280, alto: 34, ancho: 74, a: .45 }] },
     /* El lago: islas, columnas que bajan hasta el agua, y un muelle con su bote */
     lago: { tono: "campo", prof: .95,
       huecos: [{ t: [[0, 92], [140, 62], [300, 26], [460, 54], [600, 96]], p: x => x < 26 ? 176 : x < 58 ? 204 : x < 92 ? 222 : x < 470 ? 292 : x < 520 ? 276 : x < 556 ? 216 : 190, rug: 6, puntas: [[64, 26, 9], [104, 18, 8], [138, 42, 12], [178, 16, 8], [232, 26, 9], [262, 14, 7], [322, 16, 8], [384, 36, 11], [424, 18, 8], [500, 40, 12], [544, 20, 9]] },
@@ -325,6 +371,8 @@
   /* De a una: la siguiente espera a que termine la anterior */
   const TRAMOS = [...document.querySelectorAll(".tramo")];
   let turno = Promise.resolve();
+  const suelo = document.querySelector("[data-tierra]");
+  if (suelo) M.alCargar(() => { turno = turno.then(() => tierra(suelo)); });
   Object.keys(ESCENAS).forEach((nombre, i) => {
     const lugar = document.querySelector(`[data-cueva="${nombre}"]`);
     if (lugar) new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); M.alCargar(() => { turno = turno.then(() => crear(lugar, ESCENAS[nombre], i + 1)); }); } }, { rootMargin: "700px 0px" }).observe(lugar.parentElement);
