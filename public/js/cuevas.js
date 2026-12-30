@@ -4,9 +4,8 @@
 
    Tipos:  galeria                                          dos túneles con rieles y una vagoneta
            web, sistemas, auto, proceso, equipo             la caverna de cada sección, con el texto en el hueco
-           tesoro                                           el ámbar grande del cierre
 
-   Los ámbares chicos se encienden de a poco y nunca del todo. El único que brilla entero es el del cierre.
+   Los ámbares se encienden de a poco y nunca del todo. El único que brilla entero es el del cierre (tesoro.js).
    La roca se dibuja una vez; después sólo se repintan los ámbares, si se ven en pantalla.
    Con "menos movimiento" queda un cuadro quieto. */
 (() => {
@@ -75,19 +74,6 @@
       huecos: [{ techo: [[0, .5 * T], [.1, .7 * T], [.24, .4 * T], [.4, .65 * T], [.56, .4 * T], [.7, .6 * T], [.86, .45 * T], [1, .8 * T]], piso: [[0, H - 150 * e], [.08, H - 90 * e], [.2, H - 60 * e], [.36, H - 84 * e], [.52, H - 56 * e], [.64, H - 70 * e], [1, H - 66 * e]] }],
       rieles: [[-.1, 1.1, H - 100 * e]], marcos: [],
       ambares: [[.1, "techo", 46], [.52, "techo", 34], [.93, "techo", 58], [.04, H - 60 * e, 70], [.36, H - 34 * e, 44], [.76, H - 28 * e, 38]]
-    }),
-
-    tesoro: (H, e, c, T, B) => ({
-      huecos: [{
-        techo: c ? [[0, .4 * T], [.14, .7 * T], [.3, .35 * T], [.5, .55 * T], [.72, .3 * T], [.88, .75 * T], [1, .5 * T]]
-          : [[0, .56 * H], [.05, .43 * H], [.1, .36 * H], [.15, .22 * H], [.2, .26 * H], [.27, .11 * H], [.36, .15 * H], [.44, .06 * H], [.54, .1 * H], [.64, .05 * H], [.73, .16 * H], [.8, .12 * H], [.86, .3 * H], [.92, .33 * H], [1, .52 * H]],
-        piso: c ? [[0, H - 120], [.14, H - 84], [.3, H - 46], [.7, H - 42], [.86, H - 78], [1, H - 128]]
-          : [[0, .72 * H], [.06, .75 * H], [.14, .84 * H], [.24, .88 * H], [.34, .915 * H], [.66, .92 * H], [.78, .87 * H], [.87, .81 * H], [.94, .74 * H], [1, .7 * H]]
-      }],
-      rieles: c ? [] : [[-.1, .3, .725 * H]], marcos: c ? [] : [[.045, 0]], vagoneta: c ? null : [.205, .725 * H],
-      ambares: c ? [[.1, H - 60, 34], [.9, H - 66, 42], [.14, "techo", 26], [.88, "techo", 32]]
-        : [[.15, "techo", 50], [.27, "techo", 34], [.73, "techo", 40], [.9, .22 * H, 78], [.06, .2 * H, 62], [.8, .1 * H, 30], [.11, .93 * H, 54], [.87, "piso", 58], [.95, .88 * H, 42], [.2, "piso", 32], [.79, .95 * H, 30]],
-      tesoro: c ? [.5, H - 30, 200] : [.5, H - 58 * e, 330 * e]
     })
   };
   /* En el celular el texto ocupa todo: la caverna es el techo y el piso, con el riel arriba de la muestra */
@@ -95,7 +81,7 @@
     huecos: [{ techo: [[0, .5 * T], [.12, .35 * T], [.3, .2 * T], [.55, .4 * T], [.75, .3 * T], [.9, .6 * T], [1, .8 * T]], piso: [[0, B - 22], [.3, B - 14], [.7, B - 16], [1, B - 26]] }],
     rieles: [[-.1, 1.1, B - 32]], marcos: [], ambares
   });
-  const TONO = { galeria: .1, web: .1, sistemas: .115, auto: .13, proceso: .145, equipo: .16, tesoro: .15 };   // la roca se entibia al bajar
+  const TONO = { galeria: .1, web: .1, sistemas: .115, auto: .13, proceso: .145, equipo: .16 };   // la roca se entibia al bajar
 
   const crear = lugar => {
     const tipo = lugar.dataset.cueva, lienzo = document.createElement("canvas"), g = lienzo.getContext("2d");
@@ -151,8 +137,6 @@
         const cy = y === "techo" ? l[0] * px - t * .12 : y === "piso" ? l[1] * px - t * .1 : y;
         return { x: u * W, y: cy, w: t * (.8 + .35 * ruido[n * 41 + 5]), h: t, fuerza: .15, radio: t * 1.6, n };
       });
-      const gran = cueva.tesoro;
-      if (gran) luces.push({ x: gran[0] * W, y: gran[1] - gran[2] * .33, w: gran[2], h: gran[2] * .72, fuerza: .62, radio: gran[2] * (chico ? .95 : 1.25), n: 99, tesoro: true });
 
       const datos = g.createImageData(anchos, filas), d = datos.data, tono = TONO[tipo];
       const pintar = (x, y, calor) => {
@@ -183,8 +167,8 @@
             const estrato = .035 * Math.sin(y / (58 * e) + az * 2.4);
             const l = luz(cx, y);
             calor = tono + estrato + f * .2 + (.2 + .16 * az) * Math.exp(-arriba / ((7 + 16 * az) * e)) + .12 * Math.exp(-techo / ((5 + 12 * az) * e))
-              + l * (.62 + f * .5) + (gran ? l * .55 * Math.exp(-Math.min(arriba, techo) / (26 * e)) : 0);
-            calor = Math.min(calor, gran ? .9 : .62);
+              + l * (.62 + f * .5);
+            calor = Math.min(calor, .62);
           }
           for (let k = 0; k < w; k++) pintar(a + k, j, calor);
         }
@@ -234,7 +218,7 @@
 
     /* Un ámbar apagado y encendido. Se guarda también la roca que tiene detrás */
     const tallar = (l, px, W, H) => {
-      const cw = Math.max(4, Math.round(l.w / px)), ch = Math.max(4, Math.round(l.h / px)), halo = l.suelto ? 0 : Math.round(Math.max(cw, ch) * (l.tesoro ? .5 : .55));
+      const cw = Math.max(4, Math.round(l.w / px)), ch = Math.max(4, Math.round(l.h / px)), halo = l.suelto ? 0 : Math.round(Math.max(cw, ch) * .55);
       const x0 = Math.round(l.x / px - cw / 2) - halo, y0 = Math.round(l.y / px - ch / 2) - halo, w = cw + halo * 2, h = ch + halo * 2;
       const fondo = document.createElement("canvas"); fondo.width = w * px; fondo.height = h * px;
       fondo.getContext("2d").drawImage(lienzo, x0 * px, y0 * px, w * px, h * px, 0, 0, w * px, h * px);
@@ -244,10 +228,10 @@
           const paso = Math.max(2, Math.round(halo / 5));
           for (let y = 0; y < h; y += paso) for (let x = 0; x < w; x += paso) {
             const q = Math.hypot((x + paso / 2 - w / 2) / (w / 2), (y + paso / 2 - h / 2) / (h / 2));
-            if (q < 1) { k.fillStyle = `rgba(251, 169, 81, ${(1 - q) ** 1.6 * (l.tesoro ? .5 : .34)})`; k.fillRect(x, y, paso, paso); }
+            if (q < 1) { k.fillStyle = `rgba(251, 169, 81, ${(1 - q) ** 1.6 * .34})`; k.fillRect(x, y, paso, paso); }
           }
         }
-        const [borde, frente] = TALLAS[l.tesoro ? 0 : l.n % TALLAS.length], espejo = !l.tesoro && l.n % 2;
+        const [borde, frente] = TALLAS[l.n % TALLAS.length], espejo = l.n % 2;
         for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
           const u = espejo ? 1 - (x + .5) / cw : (x + .5) / cw, v = (y + .5) / ch;
           if (!dentro(borde, u, v)) continue;
@@ -259,14 +243,14 @@
             cara = .5 - (my * .8 + (espejo ? -mx : mx) * .5) * .75;                    // la luz viene de arriba a la izquierda
           }
           const veta = (franja(54 + ((x / 2 | 0) + l.n) % 24, (y * 23 + x * 5) % 511) - .5) * .1;
-          const base = cara + veta, calor = l.tesoro ? (encendido ? .6 + base * .42 : .5 + base * .36) : (encendido ? .42 + base * .42 : .2 + base * .36);
+          const base = cara + veta, calor = encendido ? .42 + base * .42 : .2 + base * .36;
           const q = (limitar(calor, 0, 1) * 255 | 0) * 3;
           k.fillStyle = `rgb(${CALOR[q]},${CALOR[q + 1]},${CALOR[q + 2]})`;
           k.fillRect(halo + x, halo + y, 1, 1);
         }
         return c;
       };
-      return { x: x0 * px, y: y0 * px, w: w * px, h: h * px, fondo, apagado: capa(false), encendido: capa(true), tesoro: l.tesoro, fase: l.n * 1.7, ritmo: 5 + l.n % 5 * .9 };
+      return { x: x0 * px, y: y0 * px, w: w * px, h: h * px, fondo, apagado: capa(false), encendido: capa(true), fase: l.n * 1.7, ritmo: 5 + l.n % 5 * .9 };
     };
 
     const brillar = () => {
@@ -276,7 +260,7 @@
     const encender = m => {
       const onda = .5 + .5 * Math.sin(reloj * Math.PI * 2 / m.ritmo + m.fase);
       g.drawImage(m.apagado, m.x, m.y, m.w, m.h);
-      g.globalAlpha = m.tesoro ? .78 + .22 * onda : .06 + .46 * suave(onda);      // los chicos nunca llegan a encenderse del todo
+      g.globalAlpha = .06 + .46 * suave(onda);      // los chicos nunca llegan a encenderse del todo
       g.drawImage(m.encendido, m.x, m.y, m.w, m.h);
       g.globalAlpha = 1;
     };
