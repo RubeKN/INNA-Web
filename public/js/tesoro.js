@@ -2,13 +2,13 @@
    El cierre de Inicio: lo más hondo de la sierra, con el ámbar grande arriba de una escalinata.
    Usa las columnas y las franjas de la portada (window.MOSAICO), con la roca más oscura.
    El ámbar es resina: redondeado, armado en columnas, y se deshace en franjas donde se mete en la piedra.
-   La escena mide siempre 480 x 410 y el CSS la agranda sin suavizar. Sale del estudio de docs/inna-web/cuevas/.
+   Se ve de lejos: la sala entera, con el ámbar en el medio. La escena mide siempre 600 x 512 y el CSS la agranda sin suavizar. Sale del estudio de docs/inna-web/cuevas/.
    Se dibuja al acercarse; con "menos movimiento" queda un cuadro quieto. */
 (() => {
   "use strict";
   const M = window.MOSAICO, lugar = document.querySelector("[data-tesoro]");
   if (!M || !lugar) return;
-  const ANCHO = 480, ALTO = 410, TAU = Math.PI * 2, { limitar, suave } = M;
+  const ANCHO = 600, ALTO = 512, CX = 300, CY = 367, TAU = Math.PI * 2, { limitar, suave } = M;
   const semilla = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const azar = (a, b) => { let n = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
   const franja = (n, y) => { y = Math.abs(y | 0) % 1024; return M.franja(n, y < 512 ? y : 1023 - y); };
@@ -30,10 +30,10 @@
   /* Los chicos van salteados: hay escalones vacíos a propósito.
      [x, y, tamaño, semilla, forma, luz que deja en la roca] */
   const AMBARES = [
-    [240, 294, 25, 52, "tesoro", 0], [153, 336, 9, 33], [167, 338, 5, 43], [294, 319, 5, 23],
-    [402, 377, 7, 63], [96, 206, 6, 7, "gota"], [412, 238, 7, 17, "gota"]
+    [CX, CY, 20, 52, "tesoro", 0], [230, 401, 7, 33], [242, 402, 4, 43], [343, 387, 4, 23],
+    [430, 433, 6, 63], [184, 305, 5, 7, "gota"], [438, 322, 6, 17, "gota"]
   ].map(([x, y, s, n, forma = "canto", f = .62]) => ({ x, y, s, n, forma, f, r: 12 + s * 2.9 }));
-  const LUCES = [{ x: 240, y: 294, r: 128, ry: 96, f: .62 }, { x: 240, y: 302, r: 46, f: .4 }, ...AMBARES];
+  const LUCES = [{ x: CX, y: CY, r: 112, ry: 84, f: .62 }, { x: CX, y: CY + 6, r: 38, f: .4 }, { x: 526, y: 388, r: 16, f: .4 }, ...AMBARES];
   const luz = (x, y) => LUCES.reduce((t, l) => { const q = ((x - l.x) / l.r) ** 2 + ((y - l.y) / (l.ry || l.r)) ** 2; return q < 6 ? t + l.f * Math.exp(-q) : t; }, 0);
 
   /* La forma sale de juntar gotas de resina */
@@ -63,20 +63,21 @@
       });
       return c;
     };
-    const t = Math.ceil(gran ? 84 : s * 2.4), [halo, k] = lona(t * 2, t * 2);
+    const t = Math.ceil(gran ? 68 : s * 2.4), [halo, k] = lona(t * 2, t * 2);
     partir(0, t * 2, 5, .1).forEach(([x, w]) => { for (let y = 0; y < t * 2; y += 6) { const q = Math.hypot((x + w / 2 - t) / t, (y + 3 - t) / t); if (q < 1) { k.fillStyle = `rgba(251,150,74,${(1 - q) ** 2 * .42})`; k.fillRect(x, y, w, 6); } } });
     return { ...a, gran, m, apagado: capa(false), encendido: capa(true), halo, t, fase: r() * TAU, ritmo: 6 + r() * 6 };
   };
 
   const crear = () => {
     const [lienzo, g] = lona(ANCHO, ALTO), [fondo, gf] = lona(ANCHO, ALTO), datos = gf.createImageData(ANCHO, ALTO), d = datos.data;
-    const cols = partir(0, ANCHO, 0, .19), puntas = [[96, 34, 16], [150, 20, 12], [412, 38, 18], [312, 16, 12]];
+    const cols = partir(0, ANCHO, 0, .17), puntas = [[70, 30, 12], [124, 18, 9], [184, 34, 13], [226, 18, 9], [360, 16, 9], [438, 38, 14], [482, 20, 9], [540, 30, 12]];
     const punto = (x, w, y, v) => { const q = (limitar(v, 0, 1) * 255 | 0) * 3; for (let k = x; k < x + w; k++) { const o = (y * ANCHO + k) * 4; d[o] = ROCA[q]; d[o + 1] = ROCA[q + 1]; d[o + 2] = ROCA[q + 2]; d[o + 3] = 255; } };
     /* Techo en arco y piso en escalinata */
     const hueco = cols.map(([x, w], i) => {
-      const u = x + w / 2, l = Math.abs(u - 240);
-      const techo = 140 + (l / 240) ** 2 * 130 + puntas.reduce((t, [px, alto, a]) => t + alto * Math.max(0, 1 - Math.abs(u - px) / a) ** 1.1, 0) + (azar(i, 10) - .5) * 3;
-      const piso = (l < 32 ? 302 : l < 62 ? 318 : l < 98 ? 336 : l < 142 ? 356 : l < 196 ? 376 : 350) + (azar(i, 15) - .5) * 2;
+      const u = x + w / 2, l = Math.abs(u - CX);
+      const techo = 226 + (l / 300) ** 2 * 104 + puntas.reduce((t, [px, alto, a]) => t + alto * Math.max(0, 1 - Math.abs(u - px) / a) ** 1.1, 0) + (azar(i, 10) - .5) * 3;
+      const escalon = [[25, 374], [48, 387], [76, 401], [110, 417], [154, 433], [186, 449], [214, 436], [250, 412], [999, 396]].find(([a]) => l < a)[1];
+      const piso = escalon + (azar(i, 15) - .5) * 2;
       return [Math.round(techo), Math.round(piso)];
     });
     const libre = (i, y) => hueco[i] && y >= hueco[i][0] && y < hueco[i][1];
@@ -86,7 +87,7 @@
       for (let y = 0, c = 0; y < ALTO; y++) {
         if (y >= filas[c + 1]) c++;
         if (libre(i, y)) {      // aire: recuadros de un solo tono
-          const my = (filas[c] + filas[c + 1]) / 2, n = azar(i * 5, c), brillo = .46 * Math.exp(-(((u - 240) / 92) ** 2) - ((my - 286) / 84) ** 2);
+          const my = (filas[c] + filas[c + 1]) / 2, n = azar(i * 5, c), brillo = .46 * Math.exp(-(((u - CX) / 82) ** 2) - ((my - CY + 6) / 74) ** 2);
           punto(x, w, y, (.05 + n * .05 + Math.min(luz(u, my), 1) * .2) * .87 + brillo * (.86 + n * .28));
           continue;
         }
@@ -98,16 +99,22 @@
       }
     });
     gf.putImageData(datos, 0, 0);
+    /* La última vagoneta, que llegó hasta acá */
+    const pieza = (x, y, w, h, v) => { gf.fillStyle = color(ROCA, v + Math.min(luz(x, y), 1) * .2); gf.fillRect(x, y, w, h); };
+    pieza(478, 393, 122, 1, .56); pieza(478, 394, 122, 1, .36); for (let x = 480; x < 600; x += 7) pieza(x, 395, 4, 2, .42);
+    for (let j = 0; j < 7; j++) pieza(506 + (j / 3 | 0), 383 + j, 18 - (j / 3 | 0) * 2, 1, j ? .5 - j * .02 : .62);
+    pieza(509, 390, 4, 3, .3); pieza(517, 390, 4, 3, .3); [[508, 381, 4], [513, 380, 4], [518, 381, 4]].forEach(([x, y, w], j) => pieza(x, y, w, 3, .42 + j * .05));
+    pieza(527, 376, 1, 17, .54); gf.fillStyle = "#ffc673"; gf.fillRect(526, 378, 3, 3);
 
     const gemas = AMBARES.map(tallar).reverse(), r = semilla(1017);
-    const rayos = partir(0, ANCHO, 4, .1).filter(([x]) => Math.abs(x - 240) < 62).map(([x, w], i) => [x, w, azar(i, 9) * TAU, .3 + azar(i, 10) * .5, Math.exp(-(((x + w / 2 - 240) / 31) ** 2)) * (.45 + .55 * azar(i, 11))]);
-    const polvo = Array.from({ length: 46 }, () => { const i = r() * cols.length | 0; return [cols[i][0] + r() * cols[i][1] | 0, ...hueco[i], r(), r()]; });
+    const rayos = partir(0, ANCHO, 4, .1).filter(([x]) => Math.abs(x - CX) < 50).map(([x, w], i) => [x, w, azar(i, 9) * TAU, .3 + azar(i, 10) * .5, Math.exp(-(((x + w / 2 - CX) / 25) ** 2)) * (.45 + .55 * azar(i, 11))]);
+    const polvo = Array.from({ length: 60 }, () => { const i = r() * cols.length | 0; return [cols[i][0] + r() * cols[i][1] | 0, ...hueco[i], r(), r()]; });
 
     const dibujar = t => {
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
       g.drawImage(fondo, 0, 0);
       g.globalCompositeOperation = "lighter";
-      rayos.forEach(([x, w, fase, v, k]) => { const alto = 170 * k * (.75 + .25 * Math.sin(t * v + fase)); for (let s = 0; s < 8; s++) { g.fillStyle = `rgba(240,132,70,${.2 * k * (1 - s / 8) ** 1.6})`; g.fillRect(x, Math.round(302 - alto * (s + 1) / 8), w, Math.ceil(alto / 8)); } });
+      rayos.forEach(([x, w, fase, v, k]) => { const alto = 140 * k * (.75 + .25 * Math.sin(t * v + fase)); for (let s = 0; s < 8; s++) { g.fillStyle = `rgba(240,132,70,${.2 * k * (1 - s / 8) ** 1.6})`; g.fillRect(x, Math.round(CY + 7 - alto * (s + 1) / 8), w, Math.ceil(alto / 8)); } });
       gemas.forEach(a => {
         const o = suave(.5 + .5 * Math.sin(t * TAU / a.ritmo + a.fase));
         g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.drawImage(a.apagado, a.x - a.m, a.y - a.m);

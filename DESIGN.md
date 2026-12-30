@@ -386,7 +386,7 @@ El movimiento explica o responde. Nunca hace esperar.
 - **Don't** hacer que un fondo siga al puntero.
 - **Don't** poner texto en terracota, lila o violeta.
 - **Don't** agregar una segunda letra, un modo claro o sombras grises para separar tarjetas.
-- **Don't** sumar `filter: blur()`, video de fondo, librerías de animación ni 3D.
+- **Don't** sumar `filter: blur()` (la única excepción es el `backdrop-filter` del botón de vidrio de la portada y del cierre), video de fondo, librerías de animación ni 3D.
 - **Don't** repetir el rótulo en mayúsculas en cada sección.
 - **Don't** usar fotos de banco de imágenes ni fotos del equipo sin aprobar.
 - **Don't** mostrar clientes, cifras o testimonios que no sean reales. Lo que es de muestra lo dice.

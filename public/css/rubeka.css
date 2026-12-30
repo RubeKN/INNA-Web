@@ -115,7 +115,7 @@
 }
 
 /* Sobre el mosaico, el botón de línea lleva un velo para leerse siempre */
-.hero .btn-line, .closing-tesoro .btn-line { background: rgb(11 15 24 / .6); }
+.hero .btn-line { background: rgb(11 15 24 / .6); }
 
 .hero { background: var(--granito); }
 
@@ -291,6 +291,15 @@
 .hero-copy .hero-actions { justify-content: center; margin-top: 28px; gap: 12px; }
 .hero-copy .btn, .closing-tesoro .btn { min-width: 0 !important; justify-content: center; }
 .closing-tesoro .closing-actions { gap: 12px; }
+/* Los dos botones de la portada y del cierre: uno blanco lleno y otro de vidrio, con borde fino.
+   El vidrio es negro al 20 % y deja ver lo de atrás difuminado; el área es chica y no traba el celular */
+.hero-home .hero-copy .btn, .closing-tesoro .btn { min-height: 50px; padding-inline: 23px; border: 1px solid #f7f7f8; font-size: 1rem; font-weight: 500; }
+.hero-home .btn-crema, .closing-tesoro .btn-crema { background: #f7f7f8; color: #13111b; }
+.hero-home .btn-crema::before, .closing-tesoro .btn-crema::before { background: #fff; }
+.hero-home .btn-line, .closing-tesoro .btn-line { background: rgb(0 0 0 / .2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #f7f7f8; }
+.hero-home .btn-line::before, .closing-tesoro .btn-line::before { background: #f7f7f8; }
+.hero-home .btn-line.is-pressed, .closing-tesoro .btn-line.is-pressed { color: #13111b; }
+@media (hover: hover) { .hero-home .btn-line:hover, .closing-tesoro .btn-line:hover { border-color: #f7f7f8; color: #13111b; } }
 .hero-lost .hero-inner { padding-bottom: 330px; }
 .hero-lost > .mosaico { bottom: var(--marco) !important; }
 .demo { margin-top: 216px; }
@@ -308,7 +317,8 @@
   .hero-home h1 { margin: 0; }
   .hero-copy .lead { max-width: 25em; margin: calc(20 * var(--u)) auto 0; font-size: max(1.0625rem, calc(19 * var(--u))); }
   .hero-copy .hero-actions { margin-top: calc(38 * var(--u)); }
-  .hero-copy .btn, .closing-tesoro .btn { min-height: max(44px, calc(46 * var(--u))); padding-inline: calc(24 * var(--u)); font-size: max(.9375rem, calc(16 * var(--u))); }
+  .hero-home .hero-copy .btn, .closing-tesoro .btn { min-height: max(46px, calc(50 * var(--u))); padding-inline: calc(25 * var(--u)); font-size: max(.9375rem, calc(16 * var(--u))); }
+  .hero-copy .hero-actions, .closing-tesoro .closing-actions { gap: calc(16 * var(--u)); }
   .hero-lost .hero-inner { padding-bottom: calc(330 * var(--u)); }
   .demo { margin-top: calc(210 * var(--u)); }
 
@@ -371,7 +381,7 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 .paisaje:nth-of-type(4) { grid-row: 9 / 12; }
 .paisaje:nth-of-type(5) { grid-row: 12 / 16; }
 .paisaje > .mosaico { position: fixed; inset: 0; }
-.paisaje canvas { --px: max(100vw / 480, 118lvh / 460); inset: 50% auto auto 50%; width: calc(480 * var(--px)); height: calc(460 * var(--px)); transform: translate(-50%, -50%); image-rendering: pixelated; }
+.paisaje canvas { --px: max(100vw / 600, 118lvh / 575); inset: 50% auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform: translate(-50%, -50%); image-rendering: pixelated; }
 /* Entre escena y escena se apaga hacia el color de la página; pasa detrás de los paneles */
 .paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 150px calc(100% - 150px), var(--granito)); }
 @media (prefers-reduced-motion: no-preference) {
