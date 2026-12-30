@@ -555,7 +555,7 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 .d-riel { display: none; }
 .d-escena { position: relative; display: grid; min-width: 0; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; border: 1px solid var(--d-linea); border-radius: .92em; background: var(--d-fondo); }
 
-.d-pasos { position: absolute; z-index: 2; bottom: 0; left: 50%; display: flex; align-items: center; padding: .22em; border-radius: .65em; background: var(--d-tarjeta); box-shadow: 0 0 0 1px rgb(255 255 255 / .16); color: var(--d-gris); transform: translate(-50%, 50%); }
+.d-pasos { position: absolute; z-index: 2; bottom: 0; left: 50%; display: flex; align-items: center; gap: .25em; padding: .22em; border-radius: .65em; background: var(--d-tarjeta); box-shadow: 0 0 0 1px rgb(255 255 255 / .16); color: var(--d-gris); transform: translate(-50%, 50%); }
 .d-pasos button { position: relative; display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: .55em; padding: 0 .9em; overflow: hidden; border: 0; border-radius: .5em; background: none; color: inherit; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .d-pasos button span { display: none; }
 .d-pasos button[aria-pressed="true"] { background: #2b2639; color: #d3bbea; }
@@ -563,7 +563,6 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 .d-pasos button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; background: #50426a; transform: scaleX(var(--avance, 0)); transform-origin: 0 50%; }
 .d-pasos button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border: .15em solid #4b3f63; border-radius: inherit; }
 .d-pasos button > * { position: relative; }
-.d-pasos hr { flex: none; width: 1px; height: 1.15em; margin: 0; border: 0; background: rgb(255 255 255 / .16); }
 
 .d-cursor { position: absolute; z-index: 3; top: 0; left: 0; transform: translate(12em, 30em); transition: transform 600ms cubic-bezier(.6, 0, .3, 1); pointer-events: none; }
 [data-lado="cruce"] .d-cursor { opacity: 0; }
@@ -839,7 +838,6 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
   .d-encabezado { display: flex; align-items: center; justify-content: space-between; padding: 1.3em 1.5em .2em; }
   .d-pasos button span { display: inline; }
   .d-pasos button { min-height: 2.45em; padding: 0 1.4em; }
-  .d-pasos hr { margin: 0 .3em; }
 
   .d-anuncio span + span { display: inline; }
   .d-cabeza { gap: 1.6em; padding: .9em 2em; }
