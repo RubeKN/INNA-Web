@@ -361,7 +361,7 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 html:not(.js) :is(.galeria, [data-cueva], [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
-.closing-tesoro { padding-block: 104px 300px; }
+.closing-tesoro { padding-block: 84px 330px; }
 @media (max-width: 959.98px) { .closing-tesoro .closing-copy p { max-width: 21em; } }
 .closing-tesoro > .mosaico { opacity: 1 !important; border-radius: 0 0 var(--r-marco) var(--r-marco); }
 .closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
@@ -469,11 +469,12 @@ html:not(.js) .tramo { background: var(--fondo); }
   .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); }
   .galeria { height: calc(620 * var(--u)); margin-top: calc(56 * var(--u)); }
   /* Apaisado: entra completo en una pantalla. --k acompaña el ancho de la escena */
-  .closing-tesoro { --k: max(var(--u), 100vw / 1440); padding-block: calc(88 * var(--u)) calc(402 * var(--k)); }
+  .closing-tesoro { --k: max(var(--u), 100vw / 1440); padding-block: calc(54 * var(--u)) calc(486 * var(--k)); }
+  .closing-tesoro .closing-copy h2 { font-size: calc(47 * var(--u)); line-height: 1.1; }
   .closing-tesoro h2 br { display: none; }
   .closing-tesoro .closing-copy, .closing-tesoro .closing-copy p { max-width: none; }
-  .closing-tesoro .closing-copy p { margin-top: calc(16 * var(--u)); font-size: max(1rem, calc(19 * var(--u))); }
-  .closing-tesoro .closing-actions { margin-top: calc(30 * var(--u)); }
+  .closing-tesoro .closing-copy p { margin-top: calc(6 * var(--u)); font-size: max(1.0625rem, calc(25 * var(--u))); line-height: 1.3; }
+  .closing-tesoro .closing-actions { margin-top: calc(34 * var(--u)); }
   .closing-tesoro > .mosaico canvas { bottom: calc(-48 * var(--k)); width: calc(1440 * var(--k)); }
   .ruta-linea { left: calc(var(--riel) - var(--marco) - 8px); }
   .ruta-linea i { height: calc(136 * var(--u)); }
