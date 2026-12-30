@@ -1,5 +1,5 @@
 /* INNA · recuadro de Inicio: una tienda de muestra, primero como cliente y después como administrador
-   A la izquierda se cuenta qué va pasando y qué se resuelve solo; a la derecha un cursor lo hace.
+   La tienda se ve sola; en el panel, la izquierda cuenta qué se resuelve solo y a la derecha un cursor lo hace.
    Productos, precios y pedidos son inventados. No se guarda ni se envía nada.
 
    Cada capítulo dibuja su primera pantalla y sigue una lista de momentos (segundos, acción). Un reloj propio
@@ -212,11 +212,11 @@
     riel.innerHTML = RIEL[lado === "cliente" ? lado : "admin"].map(([i, n]) => `<li${n && donde.startsWith(n) || donde === "Lámpara de mesa" && i === "casa" ? ' class="es"' : ""}>${icono(i)}</li>`).join("") + `<li>${icono("vuelta")}</li><li>${icono("lateral")}</li>`;
   };
 
-  /* Arranca un capítulo con la columna que cuenta vacía */
+  /* La tienda se ve sola, a todo el ancho; el panel arranca con la columna que cuenta vacía */
   const abrir = (lado, donde, pantalla) => () => {
-    escena.innerHTML = `<div class="d-lado"><p class="d-encabezado">${icono("lateral")}<span>${lado === "cliente" ? "Tu cliente" : "Tu negocio"}</span>${icono("mas")}</p>
+    escena.innerHTML = (lado === "cliente" ? "" : `<div class="d-lado"><p class="d-encabezado">${icono("lateral")}<span>Tu negocio</span>${icono("mas")}</p>
       <div class="d-charla"><div></div></div>
-      <div class="d-resto">${lado === "cliente" ? `<p><small>Carrito</small><small data-unidades>Vacío</small></p><b data-lleva>${plata(0)}</b>` : `<p><small>Vendido hoy</small><small>4 pedidos</small></p><b>${plata(HOY)}</b>`}</div></div><div class="d-vista"></div>`;
+      <div class="d-resto"><p><small>Vendido hoy</small><small>4 pedidos</small></p><b>${plata(HOY)}</b></div></div>`) + '<div class="d-vista"></div>';
     ver(lado, donde, pantalla)();
   };
   const ver = (lado, donde, pantalla) => () => {
@@ -234,7 +234,6 @@
     anima(charla.lastElementChild, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 300);
   };
   const contar = t => decir(`<p>${t}</p>`);
-  const lleva = (unidades, monto) => { texto("[data-unidades]", unidades); texto("[data-lleva]", plata(monto)); };
   const paso = (i, t) => {
     let lista = $(".d-pasitos");
     if (!lista) { decir('<ul class="d-pasitos"><li></li></ul>'); lista = $(".d-pasitos"); }
@@ -278,16 +277,14 @@
 
   /* ---------- Capítulos ---------- */
   const CAPITULOS = {
-    elegir: { dura: 16.4, momentos: [
+    elegir: { dura: 15, momentos: [
       [0, abrir("cliente", "Tienda", catalogo)],
-      [.4, () => contar("Tu cliente entra a la tienda cuando quiere, también con el local cerrado.")],
       [1.8, ir('[data-p="lampara"] .d-foto')],
       [3, tocar('[data-p="lampara"]', ver("cliente", "Lámpara de mesa", ficha))],
-      [3.4, () => paso("lupa", "Abrió la lámpara de mesa")],
       [4.2, ir("[data-color]")],
-      [5.2, tocar("[data-color]", () => { elegir("[data-color]"); prender(".d-ficha > .d-foto"); paso("lapiz", "Eligió el color terracota"); })],
+      [5.2, tocar("[data-color]", () => { elegir("[data-color]"); prender(".d-ficha > .d-foto"); })],
       [6.2, ir("[data-agregar]")],
-      [7.2, tocar("[data-agregar]", () => { texto("[data-cuenta]", 1); lleva("1 producto", 48000); paso("bolsa", "La sumó al carrito"); })],
+      [7.2, tocar("[data-agregar]", () => { texto("[data-cuenta]", 1); })],
       [8.2, ir(".d-carrito")],
       [9.2, tocar(".d-carrito", () => { prender(".d-cajon"); elegir('[data-pestana="Carrito"]'); texto("[data-miga]", "Carrito"); })],
       [10.4, ir("[data-sumar]")],
@@ -299,27 +296,20 @@
         texto("[data-falta]", "Tenés envío gratis");
         texto("[data-subtotal]", plata(SUBTOTAL));
         texto("[data-cuenta]", 2);
-        lleva("2 productos", SUBTOTAL);
-        paso("mas", "Agregó una taza");
       })],
-      [12.6, () => logro("Carrito armado", "2 productos", `<p><small>Llegó al envío gratis</small><small>${plata(SUBTOTAL)}</small></p>`)],
-      [14, ir("[data-finalizar]")],
-      [15.8, tocar("[data-finalizar]", () => {})]
+      [13, ir("[data-finalizar]")],
+      [14.4, tocar("[data-finalizar]", () => {})]
     ] },
-    comprar: { dura: 13.4, momentos: [
+    comprar: { dura: 12, momentos: [
       [0, abrir("cliente", "Pago", checkout)],
-      [.1, () => lleva("2 productos", SUBTOTAL)],
-      [.4, () => contar("Paga en una sola pantalla, sin crear una cuenta.")],
       [.6, ir("[data-nombre]")],
       ...escribir("[data-nombre]", "Lucía Gómez", 1.4),
       [2.8, ir("[data-direccion]")],
       ...escribir("[data-direccion]", "Belgrano 450", 3.8),
-      [5.2, () => paso("lapiz", "Completó sus datos")],
       [5.6, ir("[data-transferencia]")],
-      [6.6, tocar("[data-transferencia]", () => { elegir("[data-transferencia]"); $("[data-descuento]").hidden = false; texto("[data-total]", plata(TOTAL)); lleva("2 productos", TOTAL); paso("banco", "Eligió transferencia"); })],
+      [6.6, tocar("[data-transferencia]", () => { elegir("[data-transferencia]"); $("[data-descuento]").hidden = false; texto("[data-total]", plata(TOTAL)); })],
       [7.8, ir("[data-confirmar]")],
-      [9, tocar("[data-confirmar]", () => { prender(".d-gracias"); paso("tilde", "Confirmó la compra"); })],
-      [10, () => logro("Pedido 1048", "Pagado", `<p><small>1 lámpara y 1 taza</small><small>${plata(TOTAL)}</small></p>`)]
+      [9, tocar("[data-confirmar]", () => { prender(".d-gracias"); })]
     ] },
     pedidos: { dura: 22, momentos: [
       [0, cruzar],
