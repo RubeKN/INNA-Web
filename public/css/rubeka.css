@@ -360,11 +360,11 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 html:not(.js) :is(.galeria, [data-cueva], [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
-.closing-tesoro { padding-block: 150px 330px; }
+.closing-tesoro { padding-block: 104px 300px; }
 @media (max-width: 959.98px) { .closing-tesoro .closing-copy p { max-width: 21em; } }
 .closing-tesoro > .mosaico { opacity: 1 !important; border-radius: 0 0 var(--r-marco) var(--r-marco); }
-.closing-tesoro > .mosaico canvas { inset: auto auto 0 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
-.closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .82) 12%, rgb(11 15 24 / .4) 26%, rgb(11 15 24 / 0) 42%); }
+.closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
+.closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .8) 10%, rgb(11 15 24 / .36) 24%, rgb(11 15 24 / 0) 38%); }
 .closing-tesoro > .mosaico::after { content: ""; position: absolute; z-index: 1; inset: 50% 0 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 240 211 / .08); mask-image: linear-gradient(transparent, #000 60%); }
 .ruta { --riel: 30px; --sangria: 30px; position: relative; isolation: isolate; display: grid; gap: var(--marco); margin: var(--marco) var(--marco) 0; }
 .tramo { position: relative; overflow: hidden; border-radius: var(--r-panel); }
@@ -467,8 +467,13 @@ html:not(.js) .tramo { background: var(--fondo); }
 @media (min-width: 960px) {
   .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); }
   .galeria { height: calc(620 * var(--u)); margin-top: calc(56 * var(--u)); }
-  .closing-tesoro { padding-block: calc(190 * var(--u)) max(480 * var(--u), 33.3vw); }
-  .closing-tesoro > .mosaico canvas { width: max(1440 * var(--u), 100%); }
+  /* Apaisado: entra completo en una pantalla. --k acompaña el ancho de la escena */
+  .closing-tesoro { --k: max(var(--u), 100vw / 1440); padding-block: calc(88 * var(--u)) calc(402 * var(--k)); }
+  .closing-tesoro h2 br { display: none; }
+  .closing-tesoro .closing-copy, .closing-tesoro .closing-copy p { max-width: none; }
+  .closing-tesoro .closing-copy p { margin-top: calc(16 * var(--u)); font-size: max(1rem, calc(19 * var(--u))); }
+  .closing-tesoro .closing-actions { margin-top: calc(30 * var(--u)); }
+  .closing-tesoro > .mosaico canvas { bottom: calc(-48 * var(--k)); width: calc(1440 * var(--k)); }
   .ruta-linea { left: calc(var(--riel) - var(--marco) - 8px); }
   .ruta-linea i { height: calc(136 * var(--u)); }
   .tramo > .container { max-width: none; padding: calc(116 * var(--u)) calc(var(--margen) - var(--marco)) 0; }

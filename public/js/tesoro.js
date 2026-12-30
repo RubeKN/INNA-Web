@@ -27,10 +27,11 @@
   const partir = (x0, x1, n, k) => { const l = []; for (let x = x0; x < x1;) { const w = Math.min(Math.max(2, Math.round(M.ANCHOS[n++ % 27] * k)), x1 - x); l.push([x, w]); x += w; } return l; };
   const lona = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
 
-  /* [x, y, tamaño, semilla, forma, luz que deja en la roca] */
+  /* Los chicos van salteados: hay escalones vacíos a propósito.
+     [x, y, tamaño, semilla, forma, luz que deja en la roca] */
   const AMBARES = [
-    [240, 294, 25, 52, "tesoro", 0], [190, 318, 6, 13], [284, 318, 8, 23], [150, 336, 7, 33], [330, 338, 5, 43],
-    [118, 356, 5, 53], [370, 356, 8, 63], [96, 206, 6, 7, "gota"], [356, 202, 7, 17, "gota"]
+    [240, 294, 25, 52, "tesoro", 0], [153, 336, 9, 33], [167, 338, 5, 43], [294, 319, 5, 23],
+    [402, 377, 7, 63], [96, 206, 6, 7, "gota"], [412, 238, 7, 17, "gota"]
   ].map(([x, y, s, n, forma = "canto", f = .62]) => ({ x, y, s, n, forma, f, r: 12 + s * 2.9 }));
   const LUCES = [{ x: 240, y: 294, r: 128, ry: 96, f: .62 }, { x: 240, y: 302, r: 46, f: .4 }, ...AMBARES];
   const luz = (x, y) => LUCES.reduce((t, l) => { const q = ((x - l.x) / l.r) ** 2 + ((y - l.y) / (l.ry || l.r)) ** 2; return q < 6 ? t + l.f * Math.exp(-q) : t; }, 0);
@@ -69,7 +70,7 @@
 
   const crear = () => {
     const [lienzo, g] = lona(ANCHO, ALTO), [fondo, gf] = lona(ANCHO, ALTO), datos = gf.createImageData(ANCHO, ALTO), d = datos.data;
-    const cols = partir(0, ANCHO, 0, .19), puntas = [[96, 34, 16], [150, 20, 12], [356, 38, 18], [312, 16, 12]];
+    const cols = partir(0, ANCHO, 0, .19), puntas = [[96, 34, 16], [150, 20, 12], [412, 38, 18], [312, 16, 12]];
     const punto = (x, w, y, v) => { const q = (limitar(v, 0, 1) * 255 | 0) * 3; for (let k = x; k < x + w; k++) { const o = (y * ANCHO + k) * 4; d[o] = ROCA[q]; d[o + 1] = ROCA[q + 1]; d[o + 2] = ROCA[q + 2]; d[o + 3] = 255; } };
     /* Techo en arco y piso en escalinata */
     const hueco = cols.map(([x, w], i) => {
