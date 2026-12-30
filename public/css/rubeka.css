@@ -4,7 +4,7 @@
    Va después de styles.css. Aplica el tablero "Visuales" de Figma sobre la estructura de la maqueta:
 
    - Los colores son la paleta sacada de esas imágenes (sección "Paleta" del mismo tablero).
-   - El lenguaje es el mosaico térmico: bloques, escalones y grilla fina. Nada difuminado, salvo el pie de la portada de Inicio.
+   - El lenguaje es el mosaico térmico: bloques, escalones y grilla fina. Nada difuminado.
    - El arte va enmarcado y la interfaz va callada: líneas de 1px, superficies lisas, sin brillos.
    - Lo que se toca (menú, botones, tarjetas, filtros) es neutro. El arte va de fondo, en pocos lugares.
    - Un solo elemento vivo por pantalla (js/mosaico.js). El resto es noche lisa, con aire.
@@ -508,9 +508,6 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 .hero-home { --t: min(12px, 3.1vw); --alto: calc(51.5 * var(--t)); }
 .hero-home > .mosaico { bottom: calc(var(--alto) - 60px); }
-/* La tierra de la sierra se pierde en la noche antes de terminar: la imagen no tiene borde de abajo */
-.hero-home:not(.hero-lost) > .mosaico { border-radius: var(--r-marco) var(--r-marco) 0 0; }
-.hero-home:not(.hero-lost) > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: calc(15 * var(--t)); background: linear-gradient(rgb(11 15 24 / 0), rgb(11 15 24 / .1) 16%, rgb(11 15 24 / .36) 36%, rgb(11 15 24 / .7) 58%, rgb(11 15 24 / .92) 78%, rgb(11 15 24) 95%); }
 .demo { padding-bottom: calc(2.2 * var(--t)); }
 html:not(.js) .demo { display: none; }
 html:not(.js) .hero-home { padding-bottom: 260px; }
@@ -820,7 +817,6 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 
 @media (min-width: 960px) {
   .hero-home { --t: max(10.5px, calc(14.25 * var(--u))); --alto: calc(51.4 * var(--t)); }
-  .hero-home:not(.hero-lost) > .mosaico::before { height: calc(19 * var(--t)); }
   .hero-home > .mosaico { bottom: calc(var(--alto) - 90 * var(--u)); }
   html:not(.js) .hero-home { padding-bottom: calc(330 * var(--u)); }
   .recuadro { max-width: calc(74.4 * var(--t)); margin-inline: auto; }   /* ya agrandado: 70 % del ancho y se ve entero */

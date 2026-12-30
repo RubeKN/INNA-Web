@@ -138,7 +138,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Muestra, séptima vuelta (30/12):** vuelve la tienda completa (portada, categoría, ficha, carrito y pago) con ámbar apagado; panel y pasos en lila, a todo el ancho y sin columna izquierda. `?v=` a 56.
 - **Muestra, octava vuelta (30/12):** pedidos con filtros, lista y detalle que pasa por los cuatro estados; riel con nombres; «Ventas de hoy descargadas»; ámbar más apagado. `?v=` a 57.
 - **Tira de Inicio (30/12):** más baja, con letra más chica y más cerca del recuadro. Barra de pasos sin líneas entre botones. Tienda sin la franja amarilla de arriba. Recuadro apenas más grande: arriba de todo ocupa el 58 % del ancho y agrandado el 70 %, como la referencia. `?v=` a 61.
-- **Portada de Inicio sin borde de abajo (30/12):** mide lo mismo que antes, pero la tierra de la sierra se funde con la noche antes de terminar. En la página de error sigue enmarcada. `?v=` a 63.
+- **Portada de Inicio (30/12):** se probó fundir la imagen con el fondo por abajo y no gustó; sigue enmarcada, con sus cuatro esquinas. `?v=` a 64.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
