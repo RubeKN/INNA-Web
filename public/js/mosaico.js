@@ -95,6 +95,9 @@
   };
   const franja = (cual, y) => franjas[cual * LARGO + limitar(y | 0, 0, LARGO - 1)];
 
+  /* Lo que comparte con cuevas.js */
+  window.MOSAICO = { CALOR, ANCHOS, azar, altura, limitar, suave, franja, listo: () => !!franjas, alCargar: f => franjas ? f() : alCargar.push(f) };
+
   const crear = lugar => {
     const tipo = lugar.dataset.mosaico;
     const lienzo = document.createElement("canvas"), g = lienzo.getContext("2d");
@@ -149,7 +152,7 @@
         const v = medio / alto, dx = (u - SOL) / rx, dy = (v - alturaSol) / ry;
         const disco = Math.exp(-(dx * dx + dy * dy)) * .37;
         const z = Math.max(horizonte - v, 0) / alza, bruma = z > 3 ? 0 : Math.exp(-Math.pow(z, 1.5)) * (.07 + .16 * franjaSol);
-        return -(Math.min((disco + bruma) * (1 + (celda - .5) * .16), tapa ? .1 : .46) + .3 + .06 * limitar(v / horizonte, 0, 1) + (celda - .5) * .055);
+        return -(Math.min((disco + bruma) * (1 + (celda - .5) * .16), tapa ? .1 : .5) + .25 + .06 * limitar(v / horizonte, 0, 1) + (celda - .5) * .055);
       };
     };
 

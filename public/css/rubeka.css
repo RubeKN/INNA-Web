@@ -349,11 +349,20 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 
 /* ---------- 13. Recorrido de Inicio ----------
-   Paneles grandes y lisos. Cada uno toma el color siguiente de la paleta, de frío a caliente,
-   y el cierre termina en brasa. La línea de la izquierda los une. */
+   Cada panel es una caverna que dibuja js/cuevas.js: el texto va en el hueco. La roca se entibia al bajar
+   y el cierre termina en el ámbar grande. La línea de la izquierda los une. Sin JavaScript, colores lisos. */
 
-.ruta { --riel: 30px; --sangria: 30px; position: relative; isolation: isolate; display: grid; gap: var(--marco); margin: 72px var(--marco) 0; }
-.tramo { overflow: hidden; border-radius: var(--r-panel); background: var(--fondo); box-shadow: inset 0 0 0 1px rgb(255 240 211 / .07); }
+/* Las cavernas (js/cuevas.js). Los ámbares y la roca van a un píxel por píxel de CSS: es pixel art */
+[data-cueva] canvas { image-rendering: pixelated; }
+[data-cueva]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 240 211 / .08); pointer-events: none; }
+.galeria { position: relative; isolation: isolate; height: 400px; margin: 44px var(--marco) 0; }
+.galeria > .mosaico, .tramo > .mosaico { border-radius: var(--r-panel); }
+html:not(.js) :is(.galeria, [data-cueva]) { display: none; }
+.closing-tesoro { margin-top: var(--marco); }
+.closing-tesoro > .mosaico { opacity: 1 !important; }
+.ruta { --riel: 30px; --sangria: 30px; position: relative; isolation: isolate; display: grid; gap: var(--marco); margin: var(--marco) var(--marco) 0; }
+.tramo { position: relative; overflow: hidden; border-radius: var(--r-panel); }
+html:not(.js) .tramo { background: var(--fondo); }
 .tramo-web { --fondo: var(--campo); }
 .tramo-sistemas { --fondo: var(--penumbra); }
 .tramo-auto { --fondo: var(--violeta); }
@@ -401,7 +410,7 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 }
 
 /* Ventana con el ejemplo: apoya en el borde de abajo del panel y tapa la línea */
-.ventana, .tramo .team { position: relative; z-index: 1; margin-top: 44px; }
+.ventana, .tramo .team { position: relative; z-index: 1; margin-top: 64px; }
 .ventana { margin-inline: -10px; overflow: hidden; border: 1px solid var(--linea-suave); border-bottom: 0; border-radius: var(--r-tarjeta) var(--r-tarjeta) 0 0; background: var(--ventana); }
 
 /* Desarrollo web: el mismo sitio en dos pantallas. Las medidas salen del ancho de la ventana */
@@ -450,7 +459,9 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 .tramo .member figcaption small { color: rgb(255 240 211 / .8); }
 
 @media (min-width: 960px) {
-  .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); margin-top: calc(120 * var(--u)); }
+  .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); }
+  .galeria { height: calc(620 * var(--u)); margin-top: calc(56 * var(--u)); }
+  .closing-tesoro { padding-block: calc(190 * var(--u)) calc(400 * var(--u)); }
   .ruta-linea { left: calc(var(--riel) - var(--marco) - 8px); }
   .ruta-linea i { height: calc(136 * var(--u)); }
   .tramo > .container { max-width: none; padding: calc(116 * var(--u)) calc(var(--margen) - var(--marco)) 0; }

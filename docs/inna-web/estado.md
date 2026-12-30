@@ -139,6 +139,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Muestra, octava vuelta (30/12):** pedidos con filtros, lista y detalle que pasa por los cuatro estados; riel con nombres; «Ventas de hoy descargadas»; ámbar más apagado. `?v=` a 57.
 - **Tira de Inicio (30/12):** más baja, con letra más chica y más cerca del recuadro. Barra de pasos sin líneas entre botones. Tienda sin la franja amarilla de arriba. Recuadro apenas más grande: arriba de todo ocupa el 58 % del ancho y agrandado el 70 %, como la referencia. `?v=` a 61.
 - **Portada de Inicio (30/12):** se probó fundir la imagen con el fondo por abajo y no gustó; sigue enmarcada, con sus cuatro esquinas. `?v=` a 64.
+- **La tierra por dentro (30/12):** Inicio baja desde la sierra hasta un tesoro. `js/cuevas.js` dibuja una galería con rieles después de la tira, una caverna detrás de cada sección (reemplaza los colores lisos) y el ámbar grande en el cierre, donde se invita a escribir. Usa las columnas y la paleta de `mosaico.js` (`window.MOSAICO`). Los ámbares chicos nunca se encienden del todo; sólo el del cierre. Las demás páginas siguen con el cierre `horizonte`. El cielo de la portada bajó un tono: anochece. `?v=` a 65.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
