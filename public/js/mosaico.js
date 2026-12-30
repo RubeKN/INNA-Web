@@ -102,7 +102,7 @@
     if (!g || !c) return;
     lugar.append(lienzo);
 
-    let horizonte = .7, ancho = 0, alto = 0, vertical = false, columnas = [], lineas = [], filas = 0, px = 6, ruido, pixeles, dondePiedra = 0, escalaPiedra = 0, apoyo = 0, base, brillos = [], zonaTexto = null, zonaBajada = null;
+    let horizonte = .7, ancho = 0, alto = 0, total = 0, vertical = false, columnas = [], lineas = [], filas = 0, px = 6, ruido, pixeles, dondePiedra = 0, escalaPiedra = 0, apoyo = 0, base, brillos = [], zonaTexto = null, zonaBajada = null;
     const capa = document.createElement("canvas"), gp = capa.getContext("2d"), molde = document.createElement("canvas"), gm = molde.getContext("2d");
     if (tipo === "valle") lugar.append(capa);
 
@@ -138,8 +138,9 @@
 
       return (y, r, celda, medio, tapa) => {
         if (y > loma) {
-          const d = y - loma, f = franja(DE_SIERRA + i * 5 % DE_CIUDAD, d + 9);
-          return .08 + f * .46 * Math.exp(-d / (150 * e)) + .24 * Math.exp(-d / ((7 + 16 * azar3) * e)) + solLoma * .36 * Math.exp(-d / (largo * .6));
+          const d = y - loma, vuelta = (d + 9) % (LARGO * 2), f = franja(DE_SIERRA + i * 5 % DE_CIUDAD, vuelta < LARGO ? vuelta : LARGO * 2 - 1 - vuelta);
+          const hondo = total > alto ? f * .24 * suave(limitar((d - 60 * e) / (200 * e), 0, 1)) : 0;      // vetas de la tierra que sigue hacia abajo
+          return .08 + hondo + f * .46 * Math.exp(-d / (150 * e)) + .24 * Math.exp(-d / ((7 + 16 * azar3) * e)) + solLoma * .36 * Math.exp(-d / (largo * .6));
         }
         if (y > sierra) {
           const d = y - sierra, f = franja(i * 4 % DE_SIERRA, d * 1.15 + 9);
@@ -159,7 +160,7 @@
       g.imageSmoothingEnabled = false;
       columnas.forEach(([x, w], i) => g.drawImage(chico, i, 0, 1, filas, x, 0, w, filas * px));
       g.fillStyle = `rgba(255, 240, 211, ${tipo === "valle" ? .05 : .04})`;
-      columnas.forEach(([x]) => { if (x) g.fillRect(x, 0, 1, alto); });
+      columnas.forEach(([x]) => { if (x) g.fillRect(x, 0, 1, total); });
       lineas.forEach(y => { if (y && (tipo !== "valle" || y < (horizonte - .1) * alto)) g.fillRect(0, y, ancho, 1); });
     };
     const color = (n, calor) => {
@@ -302,8 +303,9 @@
 
     const medir = () => {
       const a = lugar.clientWidth, b = lugar.clientHeight;
-      if (!a || !b || (a === ancho && b === alto)) return;
-      ancho = a; alto = b;
+      if (!a || !b || (a === ancho && b === total)) return;
+      /* La escena mide "alto". Lo que sobra es el relleno de abajo (--cola): ahí la tierra sigue y se pierde en el fondo */
+      ancho = a; total = b; alto = b - parseFloat(getComputedStyle(lugar).paddingBottom);
       const texto = lugar.parentElement.querySelector(".hero-copy");      // el horizonte pasa justo debajo de los botones
       if (texto) horizonte = (texto.getBoundingClientRect().bottom - lugar.getBoundingClientRect().top + (ancho < 960 ? 128 : alto * .05)) / alto;
       vertical = ancho < 960 && alto > ancho * .8;
@@ -333,14 +335,14 @@
       const paso = vertical ? 5 : 9;
       for (let y = 0; y < alto; y += tipo !== "valle" && y > alto * PISO ? paso * (.6 + dado()) : paso * (tipo === "valle" ? 4.2 + dado() * 3.6 : 6 + dado() * 5)) lineas.push(enGrilla(y));
       lineas = [...new Set(lineas)];
-      filas = Math.max(2, Math.ceil(alto / px));
+      filas = Math.max(2, Math.ceil(total / px));
       ruido = Float32Array.from({ length: 4093 }, dado);
       chico.width = columnas.length;
       chico.height = filas;
       pixeles = c.createImageData(columnas.length, filas);
       const dpr = Math.min(devicePixelRatio || 1, 2);
       lienzo.width = Math.round(ancho * dpr);
-      lienzo.height = Math.round(alto * dpr);
+      lienzo.height = Math.round(total * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (tipo === "valle") {
         base = new Float32Array(columnas.length * filas);
