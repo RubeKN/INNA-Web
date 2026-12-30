@@ -761,10 +761,10 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 @media (min-width: 600px) { .d-grilla { grid-template-columns: repeat(3, 1fr); } }
 
 @media (min-width: 960px) {
-  .hero-home { --t: max(10.5px, calc(14.5 * var(--u))); --alto: calc(51.4 * var(--t)); }
+  .hero-home { --t: max(10.5px, calc(13.6 * var(--u))); --alto: calc(51.4 * var(--t)); }
   .hero-home > .mosaico { bottom: calc(var(--alto) - 90 * var(--u)); }
   html:not(.js) .hero-home { padding-bottom: calc(330 * var(--u)); }
-  .recuadro { max-width: calc(1080 * var(--u)); margin-inline: auto; }
+  .recuadro { max-width: calc(74.4 * var(--t)); margin-inline: auto; }   /* ya agrandado: 70 % del ancho y se ve entero */
   .d-ventana { grid-template-columns: 3.4em 1fr; padding-left: 0; }
   .d-barra { gap: 1.55em; padding: 0 .45em 0 .85em; }
   .d-barra > .d-ico { display: block; }
