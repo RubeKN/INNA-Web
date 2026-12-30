@@ -136,6 +136,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Muestra, quinta vuelta (30/12):** acentos Terracota, Brasa y Penumbra; sin mensajes; tablero de pedidos que se arrastra, tienda en espejo al cambiar precios y descarga de ventas. Todos los paneles del sitio pasan a esquina `--r-panel` (14); sólo la portada conserva `--r-marco`. `?v=` a 54.
 - **Muestra, sexta vuelta (30/12):** en la parte del cliente se quitó la columna que contaba lo que hacía; la tienda ocupa todo el ancho. `?v=` a 55.
 - **Muestra, séptima vuelta (30/12):** vuelve la tienda completa (portada, categoría, ficha, carrito y pago) con ámbar apagado; panel y pasos en lila, a todo el ancho y sin columna izquierda. `?v=` a 56.
+- **Muestra, octava vuelta (30/12):** pedidos con filtros, lista y detalle que pasa por los cuatro estados; riel con nombres; «Ventas de hoy descargadas»; ámbar más apagado. `?v=` a 57.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
