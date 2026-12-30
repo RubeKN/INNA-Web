@@ -607,11 +607,9 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 /* La web de la tienda */
 .d-toast { position: absolute; z-index: 1; bottom: 2.8em; left: 50%; white-space: nowrap; width: max-content; padding: .7em 1.1em; border: 1px solid #30504b; border-radius: .7em; background: #162522; color: #b5dccd; font-weight: 550; opacity: 0; transform: translate(-50%, .6em); transition: opacity 240ms ease, transform 240ms ease; }
 .d-toast.es { opacity: 1; transform: translate(-50%, 0); }
-.d-tienda .d-toast { top: 6.6em; right: 1em; bottom: auto; left: auto; transform: translateY(-.6em); }
+.d-tienda .d-toast { top: 4.6em; right: 1em; bottom: auto; left: auto; transform: translateY(-.6em); }
 .d-tienda .d-toast.es { transform: none; }
 .d-tienda { position: relative; display: flex; flex-direction: column; overflow: hidden; }
-.d-anuncio { display: flex; flex: none; justify-content: center; gap: 2.4em; padding: .45em 1em; background: var(--d-acento); color: var(--d-acento-texto); font-size: .9em; font-weight: 550; white-space: nowrap; }
-.d-anuncio span + span { display: none; }
 .d-cabeza { display: flex; flex: none; align-items: center; gap: 1.1em; padding: .8em 1.2em; }
 .d-cabeza > .d-ico { width: 1.6em; height: 1.6em; }
 .d-marca { display: flex; align-items: center; gap: .5em; font-size: 1.15em; letter-spacing: -.02em; white-space: nowrap; }
@@ -839,7 +837,6 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
   .d-pasos button span { display: inline; }
   .d-pasos button { min-height: 2.45em; padding: 0 1.4em; }
 
-  .d-anuncio span + span { display: inline; }
   .d-cabeza { gap: 1.6em; padding: .9em 2em; }
   .d-amplio { display: inline; }
   .d-contacto { display: block; margin-left: auto; }

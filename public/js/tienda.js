@@ -99,7 +99,6 @@
   const CATEGORIAS = ["Todo", "Iluminación", "Cocina", "Deco", "Textiles", "Muebles", "Papelería", "Ofertas"];
   const web = (cuenta, categoria, contenido) => `
     <div class="d-tienda">
-      <p class="d-anuncio"><span>Envío gratis desde ${plata(50000)}</span><span>10 % con transferencia</span><span>Cambios sin cargo</span></p>
       <div class="d-cabeza"><b class="d-marca"><i></i>tu negocio</b><span class="d-buscar">${icono("lupa")}Buscar<span class="d-amplio">productos</span></span>
         <span class="d-contacto">Contacto</span>${icono("corazon")}<span class="d-carrito">${icono("bolsa")}<u data-cuenta>${cuenta}</u></span></div>
       <ul class="d-nav">${CATEGORIAS.map(c => `<li data-cat="${c}"${c === categoria ? ' class="es"' : ""}>${c}</li>`).join("")}</ul>
