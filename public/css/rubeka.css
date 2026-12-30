@@ -400,7 +400,7 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .ruta { --riel: 37px; --sangria: 30px; }
 .tramo { position: relative; grid-column: 1; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); background: rgb(from var(--fondo) r g b / var(--tinte, .84)); }
 .tramo-frena { grid-row: 1; margin-top: 44px; --fondo: var(--campo); }
-.tramo-proceso { grid-row: 3 / 5; --fondo: var(--lila); }
+.tramo-proceso { grid-row: 3 / 5; --fondo: #3e2f46; }           /* Con la cueva atrás se ve #372a3f */
 /* Quiénes somos no es un panel: va sobre el fondo oscuro, de lado a lado, sin bordes */
 .tramo-equipo { grid-row: 6; --fondo: var(--granito); margin-inline: 0; padding-inline: var(--marco); border: 0; border-radius: 0; background: linear-gradient(rgb(11 15 24 / 0), rgb(11 15 24 / .74) 200px); }
 .tramo > .container { padding: 64px 20px 0; }
@@ -441,7 +441,7 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 /* Qué te frena: una ventana con barra y un lienzo de puntitos. Cada problema es una tarjeta y una línea punteada la une con su solución.
    Neutros casi negros, lila para lo elegido y los enlaces, verde para lo resuelto */
 .tramo-frena { --gris-panel: #a3a7b1; }
-.tramo-proceso { --gris-panel: #dcc3c6; }
+.tramo-proceso { --gris-panel: #b3aabb; }
 .tramo-equipo { --gris-panel: #a3a7b1; }
 .tramo > .container { padding-bottom: 56px; }
 .frena {
