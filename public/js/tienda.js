@@ -1,5 +1,5 @@
 /* INNA · recuadro de Inicio: una tienda de muestra, primero como cliente y después como administrador
-   La tienda se ve sola; en el panel, la izquierda cuenta qué se resuelve solo y a la derecha un cursor lo hace.
+   Un cursor recorre la web y compra; el pedido cruza al panel y ahí se prepara, se cambian precios y se ven las ventas.
    Productos, precios y pedidos son inventados. No se guarda ni se envía nada.
 
    Cada capítulo dibuja su primera pantalla y sigue una lista de momentos (segundos, acción). Un reloj propio
@@ -20,19 +20,31 @@
     lampara: { nombre: "Lámpara de mesa", tipo: "Iluminación", precio: 48000, antes: 54500, stock: 6 },
     taza: { nombre: "Taza de cerámica", tipo: "Cocina", precio: 9500, stock: 24 },
     florero: { nombre: "Florero", tipo: "Deco", precio: 21000, stock: 3 },
-    manta: { nombre: "Manta tejida", tipo: "Textiles", precio: 36000, stock: 12 },
+    manta: { nombre: "Manta tejida", tipo: "Textiles", precio: 36000, nuevo: true, stock: 12 },
     banqueta: { nombre: "Banqueta", tipo: "Muebles", precio: 64000, stock: 8 },
+    reloj: { nombre: "Reloj de pared", tipo: "Deco", precio: 27500, antes: 32500, stock: 9 },
     cuaderno: { nombre: "Cuaderno", tipo: "Papelería", precio: 7200, stock: 40 },
-    reloj: { nombre: "Reloj de pared", tipo: "Deco", precio: 27500, nuevo: true, stock: 9 },
-    jarra: { nombre: "Jarra", tipo: "Cocina", precio: 18900, stock: 15 }
+    jarra: { nombre: "Jarra", tipo: "Cocina", precio: 18900, stock: 15 },
+    colgante: { nombre: "Lámpara colgante", tipo: "Iluminación", precio: 59000, nuevo: true, stock: 7 },
+    pie: { nombre: "Lámpara de pie", tipo: "Iluminación", precio: 86000, stock: 4 },
+    vela: { nombre: "Vela aromática", tipo: "Iluminación", precio: 8400, stock: 30 },
+    aplique: { nombre: "Aplique de pared", tipo: "Iluminación", precio: 32000, stock: 11 },
+    farol: { nombre: "Farol", tipo: "Iluminación", precio: 26500, nuevo: true, stock: 9 },
+    espejo: { nombre: "Espejo redondo", tipo: "Deco", precio: 42000, stock: 6 },
+    almohadon: { nombre: "Almohadón", tipo: "Textiles", precio: 14800, stock: 18 },
+    bowl: { nombre: "Bowl", tipo: "Cocina", precio: 11200, stock: 22 }
   };
+  const VENDIDOS = ["lampara", "taza", "manta", "reloj", "florero", "banqueta", "jarra", "cuaderno"];
+  const LUCES = ["lampara", "colgante", "pie", "aplique", "vela", "farol"];
+  const EN_PANEL = ["lampara", "taza", "florero", "manta", "banqueta", "reloj", "cuaderno", "jarra"];
+  const COMPRA = { lampara: 1, taza: 1 };
   const SUBTOTAL = PRODUCTOS.lampara.precio + PRODUCTOS.taza.precio;
   const DESCUENTO = SUBTOTAL * .1;
   const TOTAL = SUBTOTAL - DESCUENTO;
   const PEDIDOS = [
-    [1047, "2 tazas de cerámica", 19000, "Preparando", "Hace 2 h", "taza"],
-    [1046, "1 manta tejida", 36000, "Listo", "Hace 4 h", "manta"],
-    [1045, "1 florero", 21000, "Entregado", "Ayer", "florero"]
+    [1047, "2 tazas de cerámica", 19000, "Preparando", "taza"],
+    [1046, "1 manta tejida", 36000, "Listo", "manta"],
+    [1045, "1 florero", 21000, "Entregado", "florero"]
   ];
   const HOY = TOTAL + PEDIDOS.reduce((suma, p) => suma + p[2], 0);
   const DIAS = [62, 88, 71, 104, 93, 118, 57, 76, 99, 84, 121, 109, 96].map(n => n * 1000).concat(HOY);
@@ -41,106 +53,133 @@
   const TRAZOS = {
     lupa: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
     bolsa: "M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1",
-    tarjeta: "M3 6h18v12H3zM3 10h18M7 15h3",
     pedidos: "M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5",
     caja: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9",
     ventas: "M5 20v-7M12 20V5M19 20v-10",
     persona: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-4 4-6 8-6s7 2 8 6",
-    etiqueta: "M4 4h8l8 8-8 8-8-8zM8.5 8.5h.01",
     ajustes: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
     camion: "M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
-    globo: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
     bajar: "M12 4v11M7 10l5 5 5-5M5 20h14",
-    imprimir: "M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z",
     corazon: "M12 20c-5-3.5-8-6.5-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5c0 4-3 7-8 10.5z",
     local: "M4 10l1.5-5h13L20 10M4 10v10h16V10M4 10h16M10 20v-5h4v5",
-    banco: "M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16",
     abajo: "M7 10l5 5 5-5",
-    casa: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
     lateral: "M4 5h16v14H4zM9.5 5v14",
-    mas: "M12 5v14M5 12h14",
+    candado: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
     cerrar: "M6 6l12 12M18 6L6 18",
     ampliar: "M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7",
     vuelta: "M4 9h11a5 5 0 0 1 0 10H8M8 5L4 9l4 4",
-    alerta: "M12 4l9 16H3zM12 10v4M12 17h.01",
     campana: "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4",
-    lapiz: "M4 20l1-4L16 5l3 3L8 19z",
     tilde: "M5 12.5l4.5 4.5L19 7.5"
   };
   const icono = n => `<svg class="d-ico" viewBox="0 0 24 24"><path d="${TRAZOS[n]}"/></svg>`;
-  /* Cada producto es una silueta lisa, en Brasa o Terracota sobre Penumbra */
+  /* Dibujos en tres tonos: ámbar apagado, arena y gris */
   const DIBUJOS = {
-    lampara: '<path d="M44 14h32l12 30H32zM57 44h6v24h-6zM44 68h32v7H44z"/>',
-    taza: '<path d="M36 24h42v36a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12z"/><path d="M78 35h6a10 10 0 0 1 0 20h-6" fill="none" stroke="currentColor" stroke-width="7"/>',
-    florero: '<path d="M50 12h20v10l-4 8c12 5 16 14 13 26-2 9-7 16-12 20H53c-5-4-10-11-12-20-3-12 1-21 13-26l-4-8z"/>',
-    manta: '<rect x="28" y="18" width="64" height="15" rx="7.5"/><rect x="28" y="38" width="64" height="15" rx="7.5"/><rect x="28" y="58" width="64" height="15" rx="7.5"/>',
-    banqueta: '<rect x="30" y="20" width="60" height="13" rx="6.5"/><path d="M42 33h8l-6 43h-8zM70 33h8l6 43h-8z"/>',
-    cuaderno: '<path fill-rule="evenodd" d="M42 12h38a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5H42a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5zM52 26v12h23V26z"/>',
-    reloj: '<circle cx="60" cy="45" r="31"/><path d="M60 27v18l12 8" fill="none" stroke="var(--d-producto)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
-    jarra: '<path d="M40 14h36v14c4 8 6 18 4 30-1 8-4 14-8 18H46c-4-4-7-10-8-18-2-12 0-22 4-30z"/><path d="M78 32c17 0 17 27 1 27" fill="none" stroke="currentColor" stroke-width="7"/>'
+    lampara: '<g class="d-soporte"><path d="M58 40h4v32h-4z"/><path d="M44 72h32a3 3 0 0 1 3 3v1H41v-1a3 3 0 0 1 3-3z"/></g><path d="M46 14h28l11 28H35z" fill="#cda56c"/><path d="M60 14h14l11 28H60z" fill="#b98f57"/>',
+    taza: '<path d="M78 34h7a11 11 0 0 1 0 22h-7" fill="none" stroke="#93897b" stroke-width="6"/><path d="M38 24h42v34a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12z" fill="#b3a897"/><path d="M62 24h18v34a12 12 0 0 1-12 12h-6z" fill="#9f9484"/><path d="M38 24h42v6H38z" fill="#c4baaa"/>',
+    florero: '<path d="M60 34c-2-10-8-17-15-20M60 34c0-12 2-18 6-26M60 34c3-9 9-13 17-15" fill="none" stroke="#7f8390" stroke-width="2.5"/><path d="M52 32h16l-2 8c10 5 13 13 11 22-1 7-5 12-9 14H52c-4-2-8-7-9-14-2-9 1-17 11-22z" fill="#cda56c"/><path d="M60 32h8l-2 8c10 5 13 13 11 22-1 7-5 12-9 14h-8z" fill="#b98f57"/>',
+    manta: '<rect x="27" y="56" width="66" height="18" rx="9" fill="#7f8390"/><rect x="29" y="38" width="62" height="18" rx="9" fill="#9599a6"/><rect x="31" y="20" width="58" height="18" rx="9" fill="#adb0bb"/><path d="M76 20v54M81 20v54" stroke="#6d707c" stroke-width="2"/>',
+    banqueta: '<path d="M44 32l-8 46M76 32l8 46M41 58h38" fill="none" stroke="#8f7650" stroke-width="5" stroke-linecap="round"/><rect x="32" y="22" width="56" height="12" rx="6" fill="#cda56c"/>',
+    cuaderno: '<rect x="38" y="12" width="46" height="64" rx="4" fill="#8b8f9c"/><path d="M42 12h6v64h-6a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#6d707c"/><rect x="56" y="24" width="20" height="12" rx="2" fill="#d9dbe1"/>',
+    reloj: '<circle cx="60" cy="45" r="31" fill="#a69b8a"/><circle cx="60" cy="45" r="25" fill="#d8d1c4"/><path d="M60 45V29M60 45l11 7" stroke="#3b3e49" stroke-width="3.5" stroke-linecap="round"/><path d="M60 22v3M60 65v3M37 45h3M80 45h3" stroke="#93897b" stroke-width="2"/>',
+    jarra: '<path d="M76 32c16-2 16 28-2 28" fill="none" stroke="#8b8f9c" stroke-width="5"/><path d="M42 16h34l-3 14c5 8 6 18 5 28-1 10-6 16-9 18H49c-4-2-8-8-9-18-1-10 1-20 6-28z" fill="#adb0bb"/><path d="M60 16h16l-3 14c5 8 6 18 5 28-1 10-6 16-9 18h-9z" fill="#9599a6"/>',
+    colgante: '<path d="M60 0v26" stroke="#8b8d96" stroke-width="2.5"/><path d="M54 24h12v8H54z" fill="#666a77"/><path d="M28 62a32 32 0 0 1 64 0z" fill="#cda56c"/><path d="M60 30a32 32 0 0 1 32 32H60z" fill="#b98f57"/><path d="M50 62h20a10 10 0 0 1-20 0z" fill="#e6d3ab"/>',
+    pie: '<path d="M58.5 34h3v44h-3z" fill="#8b8d96"/><path d="M46 78h28v4H46z" fill="#666a77"/><path d="M46 8h28l7 26H39z" fill="#c4baaa"/><path d="M60 8h14l7 26H60z" fill="#aea392"/>',
+    vela: '<path d="M60 14c6 7 6 13 0 17-6-4-6-10 0-17z" fill="#dcb478"/><path d="M59 30h2v8h-2z" fill="#666a77"/><rect x="40" y="38" width="40" height="38" rx="5" fill="#adb0bb"/><path d="M60 38h15a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5H60z" fill="#9599a6"/><rect x="47" y="50" width="26" height="14" rx="2" fill="#d9dbe1"/>',
+    aplique: '<path d="M32 24h7v42h-7z" fill="#666a77"/><path d="M39 43h19v5H39z" fill="#8b8d96"/><path d="M52 20h28l8 26H44z" fill="#b3a897"/><path d="M66 20h14l8 26H66z" fill="#9f9484"/><path d="M58 46h16a8 8 0 0 1-16 0z" fill="#e6d3ab"/>',
+    farol: '<path d="M48 22c0-18 24-18 24 0" fill="none" stroke="#8b8d96" stroke-width="3"/><path d="M42 22h36l4 8H38z" fill="#7d6c50"/><path d="M42 30h36v38H42z" fill="#3a3f4c"/><path d="M53 48h14v20H53z" fill="#d8d1c4"/><path d="M60 35c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#dcb478"/><path d="M42 30v38M78 30v38M60 30v3" stroke="#7d6c50" stroke-width="3"/><path d="M38 68h44v7H38z" fill="#7d6c50"/>',
+    espejo: '<circle cx="60" cy="45" r="33" fill="#b98f57"/><circle cx="60" cy="45" r="28" fill="#9599a6"/><path d="M44 58l27-31M55 66l24-28" stroke="#bfc2cc" stroke-width="5" stroke-linecap="round"/>',
+    almohadon: '<path d="M32 20c18 5 38 5 56 0-4 17-4 33 0 50-18-5-38-5-56 0 4-17 4-33 0-50z" fill="#9599a6"/><path d="M60 24c10 0 19-1 28-4-4 17-4 33 0 50-9-3-18-4-28-4z" fill="#7f8390"/><path d="M46 24v42M74 24v42" stroke="#adb0bb" stroke-width="2"/>',
+    bowl: '<path d="M26 38h68c0 20-12 34-26 34H52C38 72 26 58 26 38z" fill="#cda56c"/><path d="M60 38h34c0 20-12 34-26 34h-8z" fill="#b98f57"/><ellipse cx="60" cy="38" rx="34" ry="6" fill="#dcbd8c"/>'
   };
-  const foto = (p, elegido) => `<span class="d-foto${elegido ? " es" : ""}" data-f="${p}"><svg viewBox="0 0 120 90">${DIBUJOS[p]}</svg></span>`;
+  const dibujo = p => `<svg viewBox="0 0 120 90">${DIBUJOS[p]}</svg>`;
+  const foto = p => `<span class="d-foto">${dibujo(p)}</span>`;
 
-  /* ---------- La vista: a la derecha, siempre con pestañas arriba ---------- */
-  const TIENDA = ["Tienda", "Producto", "Carrito", "Pago"], PANEL = ["Pedidos", "Productos", "Ventas", "Clientes"];
-  const pestanas = (lista, activa) => `
-    <p class="d-pestanas">${lista.map(p => `<span data-pestana="${p}"${p === activa ? ' class="es"' : ""}>${p}</span>`).join("")}${icono("ampliar")}${icono("cerrar")}</p>`;
-  const sub = lista => `<p class="d-sub">${lista.map((p, i) => `<span${i ? "" : ' class="es"'}>${p}</span>`).join("")}</p>`;
-  const chapa = e => `<em class="d-chapa" data-e="${e}">${e}</em>`;
-
-  /* Tu cliente */
-  const cabeza = cuenta => `
-    <div class="d-cabeza"><b>tu negocio</b><span class="d-buscar">${icono("lupa")}Buscar productos</span>${icono("corazon")}<span class="d-carrito">${icono("bolsa")}<u data-cuenta>${cuenta}</u></span></div>`;
-
-  const catalogo = () => `${pestanas(TIENDA, "Tienda")}
-    <div class="d-area">${cabeza(0)}${sub(["Todo", "Cocina", "Deco", "Iluminación", "Textiles"])}
-      <div class="d-grilla">${Object.entries(PRODUCTOS).map(([k, p]) => `
-        <div class="d-producto" data-p="${k}">${foto(k)}${p.antes ? "<em>Oferta</em>" : p.nuevo ? "<em>Nuevo</em>" : ""}<b>${p.nombre}</b><span>${plata(p.precio)}</span><u>+</u></div>`).join("")}</div>
+  /* ---------- La web, como la ve el cliente ---------- */
+  const CATEGORIAS = ["Todo", "Iluminación", "Cocina", "Deco", "Textiles", "Muebles", "Papelería", "Ofertas"];
+  const web = (cuenta, categoria, contenido) => `
+    <div class="d-tienda">
+      <p class="d-anuncio"><span>Envío gratis desde ${plata(50000)}</span><span>10 % con transferencia</span><span>Cambios sin cargo</span></p>
+      <div class="d-cabeza"><b class="d-marca"><i></i>tu negocio</b><span class="d-buscar">${icono("lupa")}Buscar<span class="d-amplio">productos</span></span>
+        <span class="d-contacto">Contacto</span>${icono("corazon")}<span class="d-carrito">${icono("bolsa")}<u data-cuenta>${cuenta}</u></span></div>
+      <ul class="d-nav">${CATEGORIAS.map(c => `<li data-cat="${c}"${c === categoria ? ' class="es"' : ""}>${c}</li>`).join("")}</ul>
+      <div class="d-hoja"><div class="d-pagina">${contenido}</div></div>
     </div>`;
+  const tarjeta = k => {
+    const p = PRODUCTOS[k];
+    const cinta = p.antes ? `${Math.round((1 - p.precio / p.antes) * 100)} % OFF` : p.nuevo ? "Nuevo" : "";
+    return `<div class="d-producto" data-p="${k}">${foto(k)}${cinta ? `<em class="d-cinta">${cinta}</em>` : ""}<small>${p.tipo}</small><b>${p.nombre}</b><p><strong>${plata(p.precio)}</strong>${p.antes ? `<s>${plata(p.antes)}</s>` : ""}</p></div>`;
+  };
+  const cierre = `
+    <div class="d-pie"><div><b class="d-marca"><i></i>tu negocio</b><small>Cosas lindas para todos los días.</small></div>
+      <div><b>Comprar</b><small>Novedades</small><small>Ofertas</small></div><div><b>Ayuda</b><small>Envíos y retiro</small><small>Cambios</small></div><div><b>Contacto</b><small>Teléfono</small><small>Dirección</small></div></div>`;
 
-  const ficha = () => `${pestanas(TIENDA, "Producto")}
-    <div class="d-area">${cabeza(0)}
-      <div class="d-ficha">${foto("lampara")}
-        <div>
-          <small>Iluminación</small><h4>Lámpara de mesa</h4><strong>${plata(48000)} <s>${plata(54500)}</s></strong>
-          <p>Pantalla de lino y base de metal. Luz cálida para el escritorio.</p>
-          <small>Color</small>
-          <div class="d-opciones"><span class="es"><i></i>Brasa</span><span data-color><i></i>Terracota</span></div>
-          <div class="d-boton" data-agregar>Agregar al carrito</div>
-          <ul class="d-datos"><li>${icono("camion")}<b>Envío a domicilio<small>Llega en 24 a 48 horas</small></b></li><li>${icono("local")}<b>Retiro en el local<small>Sin cargo</small></b></li></ul>
-        </div>
+  const portada = () => web(0, "Todo", `
+    <div class="d-banner"><div><small>Nueva colección</small><h4>Luz cálida para volver a casa</h4><p>Lámparas y objetos hechos en tandas chicas.</p><span class="d-boton">Ver la colección</span></div>
+      <div class="d-destacado">${dibujo("lampara")}<em>12 % OFF<b>${plata(48000)}</b></em></div><u><i></i><i></i><i></i></u></div>
+    <ul class="d-ventajas"><li>${icono("camion")}Envíos en 24 a 48 h</li><li>${icono("vuelta")}Cambios sin cargo</li><li>${icono("candado")}Pago seguro</li><li>${icono("local")}Retiro en el local</li></ul>
+    <div class="d-seccion" data-vendidos><h4>Más vendidos</h4><span>Ver todo</span></div>
+    <div class="d-grilla">${VENDIDOS.map(tarjeta).join("")}</div>${cierre}`);
+
+  const casilla = (t, n, es) => `<li${es ? ' class="es"' : ""}><i>${icono("tilde")}</i>${t}<small>${n}</small></li>`;
+  const categoria = () => web(0, "Iluminación", `
+    <p class="d-ruta">Inicio <i>/</i> Iluminación</p>
+    <div class="d-listado">
+      <div class="d-filtros"><b>Tipo</b><ul>${casilla("De mesa", 1)}${casilla("De pie", 1)}${casilla("Colgantes", 1)}${casilla("De pared", 1)}${casilla("Velas y faroles", 2)}</ul><b>Precio</b><div class="d-rango"><i></i></div><p><small>${plata(8000)}</small><small>${plata(90000)}</small></p><ul>${casilla("Con stock", 6, true)}${casilla("En oferta", 1)}</ul></div>
+      <div><div class="d-seccion"><h4>Iluminación</h4><small>6 productos</small><span>Destacados ${icono("abajo")}</span></div>
+        <div class="d-grilla">${LUCES.map(tarjeta).join("")}</div></div>
+    </div>${cierre}`);
+
+  const ficha = () => web(0, "Iluminación", `
+    <p class="d-ruta">Inicio <i>/</i> Iluminación <i>/</i> Lámpara de mesa</p>
+    <div class="d-ficha">
+      <div class="d-galeria">${foto("lampara")}<div><span class="d-foto es">${dibujo("lampara")}</span><span class="d-foto d-cerca">${dibujo("lampara")}</span><span class="d-foto d-base">${dibujo("lampara")}</span></div></div>
+      <div>
+        <em class="d-cinta">12 % OFF</em><h4>Lámpara de mesa</h4>
+        <p class="d-precio"><strong>${plata(48000)}</strong><s>${plata(54500)}</s></p>
+        <p class="d-nota"><b>${plata(43200)}</b> pagando con transferencia</p>
+        <p class="d-texto">Pantalla de lino y base de metal. Da una luz cálida, ideal para el escritorio o la mesa de luz.</p>
+        <small>Color de la base</small>
+        <div class="d-opciones"><span class="es"><i style="background:#c9ad84"></i>Arena</span><span data-color><i style="background:#8b8d96"></i>Gris</span><span><i style="background:#7f9a8b"></i>Verde</span></div>
+        <div class="d-agregar"><span class="d-suma">−<u>1</u>+</span><div class="d-boton" data-agregar>Agregar al carrito</div></div>
+        <ul class="d-datos"><li>${icono("camion")}Envío gratis desde ${plata(50000)}</li><li>${icono("bolsa")}Retiro sin cargo en el local</li><li>${icono("vuelta")}Cambios sin cargo</li></ul>
       </div>
+    </div>
+    <div class="d-seccion"><h4>También te puede gustar</h4></div><div class="d-grilla">${["colgante", "vela", "florero", "espejo"].map(tarjeta).join("")}</div>`)
+    .replace(/<\/div>\s*$/, `
       <div class="d-cajon">
-        <h4>Tu carrito</h4>
+        <div class="d-seccion"><h4>Tu carrito</h4>${icono("cerrar")}</div>
         <div class="d-envio"><span data-falta>Te faltan ${plata(2000)} para el envío gratis</span><i><i data-barra style="width:96%"></i></i></div>
-        <div class="d-linea">${foto("lampara", true)}<b>Lámpara de mesa<small>Terracota · 1 unidad</small></b><span>${plata(48000)}</span></div>
+        <div class="d-linea">${foto("lampara")}<b>Lámpara de mesa<small>Gris · 1 unidad</small></b><span>${plata(48000)}</span></div>
         <div class="d-linea" data-sumado hidden>${foto("taza")}<b>Taza de cerámica<small>1 unidad</small></b><span>${plata(9500)}</span></div>
         <div class="d-sugerido" data-sugerido><small>Queda bien con</small><div class="d-linea">${foto("taza")}<b>Taza de cerámica<small>${plata(9500)}</small></b><em data-sumar>Sumar</em></div></div>
         <p class="d-total"><span>Subtotal</span><b data-subtotal>${plata(48000)}</b></p>
         <div class="d-boton" data-finalizar>Finalizar compra</div>
       </div>
-    </div>`;
+      <div class="d-toast" data-toast></div></div>`);
 
-  const checkout = () => `${pestanas(TIENDA, "Pago")}
-    <div class="d-area">
+  const checkout = () => `
+    <div class="d-tienda">
+      <div class="d-cabeza"><b class="d-marca"><i></i>tu negocio</b><ol class="d-hitos"><li>Carrito</li><li class="es">Datos y pago</li><li>Listo</li></ol><span class="d-seguro">${icono("candado")}Compra segura</span></div>
       <div class="d-pago">
         <div>
           <h4>Tus datos</h4>
-          <div class="d-campos"><p><small>Nombre</small><span data-nombre></span></p><p><small>Dirección</small><span data-direccion></span></p></div>
+          <div class="d-campos"><p><small>Nombre y apellido</small><span data-nombre></span></p><p><small>Dirección</small><span data-direccion></span></p></div>
           <h4>Entrega</h4>
-          <div class="d-radios"><p class="es"><i></i><b>Envío a domicilio<small>Llega en 24 a 48 h</small></b></p><p><i></i><b>Retiro en el local<small>Te avisamos</small></b></p></div>
+          <div class="d-radios"><p class="es"><i></i><b>Envío a domicilio<small>Llega en 24 a 48 h</small></b><span>Gratis</span></p><p><i></i><b>Retiro en el local<small>Te avisamos</small></b><span>Gratis</span></p></div>
           <h4>Pago</h4>
           <div class="d-radios"><p class="es"><i></i><b>Tarjeta<small>Crédito o débito</small></b></p><p data-transferencia><i></i><b>Transferencia<small>10 % de descuento</small></b></p></div>
         </div>
-        <div class="d-caja-datos d-resumen">
-          <div class="d-linea">${foto("lampara", true)}<b>Lámpara de mesa<small>Terracota · 1 unidad</small></b><span>${plata(48000)}</span></div>
+        <div class="d-resumen">
+          <h4>Resumen</h4>
+          <div class="d-linea">${foto("lampara")}<b>Lámpara de mesa<small>Gris · 1 unidad</small></b><span>${plata(48000)}</span></div>
           <div class="d-linea">${foto("taza")}<b>Taza de cerámica<small>1 unidad</small></b><span>${plata(9500)}</span></div>
+          <p><span>Subtotal</span><span>${plata(SUBTOTAL)}</span></p><p><span>Envío</span><span>Gratis</span></p>
           <p data-descuento hidden><span>Descuento</span><span>−${plata(DESCUENTO)}</span></p>
           <p class="d-total"><span>Total</span><b data-total>${plata(SUBTOTAL)}</b></p>
           <div class="d-boton" data-confirmar>Confirmar compra</div>
         </div>
       </div>
-      <div class="d-gracias"><span>${icono("tilde")}</span><h4>¡Gracias por tu compra!</h4><p>Pedido 1048 · ${plata(TOTAL)}</p></div>
+      <div class="d-gracias"><span>${icono("tilde")}</span><h4>¡Gracias por tu compra!</h4><p>Pedido 1048 · ${plata(TOTAL)}</p><small>Te avisamos cuando salga.</small></div>
     </div>`;
 
   /* El paso de un lado al otro */
@@ -155,42 +194,56 @@
     </div>`;
 
   /* Vos */
-  const COLUMNAS = ["Nuevo", "Preparando", "Listo"];
-  const ficha1048 = `<div class="d-tarjeta es" data-pedido><p>${foto("lampara", true)}${foto("taza")}</p><b>1048 · Lucía</b><small>1 lámpara y 1 taza</small><span>${plata(TOTAL)}</span></div>`;
-  const pedidos = () => `${pestanas(PANEL, "Pedidos")}
-    <div class="d-area">${sub(["Tablero", "Lista", "Entregados"])}
-      <div class="d-alerta">${icono("campana")}<b>Entró un pedido nuevo<small>Lucía Gómez · ${plata(TOTAL)} · ya está pago</small></b>${icono("cerrar")}</div>
-      <div class="d-tablero">${COLUMNAS.map(c => `
-        <div data-columna="${c}"><p>${chapa(c)}<u>1</u></p>${c === "Nuevo" ? ficha1048 : PEDIDOS.filter(p => p[3] === c).map(p => `<div class="d-tarjeta"><p>${foto(p[5])}</p><b>${p[0]}</b><small>${p[1]}</small><span>${plata(p[2])}</span></div>`).join("")}</div>`).join("")}
+  const pestanas = activa => `
+    <p class="d-pestanas">${["Pedidos", "Productos", "Ventas", "Clientes", "Envíos"].map(p => `<span${p === activa ? ' class="es"' : ""}>${p}</span>`).join("")}${icono("ampliar")}${icono("cerrar")}</p>`;
+  const sub = lista => `<p class="d-sub">${lista.map((p, i) => `<span${i ? "" : ' class="es"'}>${p}</span>`).join("")}</p>`;
+  const chapa = e => `<em class="d-chapa" data-e="${e}">${e}</em>`;
+  const alerta = (i, t, detalle) => `${icono(i)}<b>${t}<small>${detalle}</small></b>${icono("cerrar")}`;
+  const aviso = '<div class="d-toast" data-toast></div>';
+
+  /* Lo que se resuelve solo va adentro de la tarjeta del pedido */
+  const nuevo = `<div class="d-tarjeta es" data-pedido><p>${foto("lampara")}${foto("taza")}</p><b>1048 · Lucía</b><small>1 lámpara y 1 taza</small><span>${plata(TOTAL)}</span>
+    <ul>${["Pago", "Stock", "Etiqueta", "Correo"].map(h => `<li data-hecho="${h}"${h === "Pago" ? ' class="es"' : ""}><i>${icono("tilde")}</i>${h}<small>${{ Pago: "recibido", Stock: "descontado", Etiqueta: "impresa", Correo: "avisado" }[h]}</small></li>`).join("")}</ul></div>`;
+  const pedidos = () => `${pestanas("Pedidos")}
+    <div class="d-area">${sub(["Tablero", "Lista", "Calendario"])}
+      <div class="d-alerta">${alerta("campana", "Entró un pedido nuevo", `Lucía Gómez · ${plata(TOTAL)} · ya está pago`)}</div>
+      <div class="d-tablero">${["Nuevo", "Preparando", "Listo", "Entregado"].map(c => `
+        <div data-columna="${c}"><p>${chapa(c)}<u>1</u></p>${c === "Nuevo" ? nuevo : PEDIDOS.filter(p => p[3] === c).map(p => `<div class="d-tarjeta"><p>${foto(p[4])}</p><b>${p[0]}</b><small>${p[1]}</small><span>${plata(p[2])}</span></div>`).join("")}</div>`).join("")}
       </div>
     </div>`;
 
-  const productos = () => `${pestanas(PANEL, "Productos")}
+  const productos = () => `${pestanas("Productos")}
     <div class="d-area">${sub(["Todos", "Categorías", "Ofertas"])}
-      <div class="d-herramienta"><span class="d-buscar">${icono("lupa")}Buscar en 8 productos</span><span data-aumento>Aumentar 10 %</span></div>
-      <div class="d-caja-datos d-tabla d-tabla-productos">
-        ${Object.entries(PRODUCTOS).map(([k, p]) => {
-          const stock = p.stock - (k === "lampara" || k === "taza" ? 1 : 0);
-          return `<p><i class="d-caja" data-elegir="${k}">${icono("tilde")}</i><b>${foto(k)}${p.nombre}</b><span data-precio="${k}">${plata(p.precio)}</span><span class="d-stock${stock < 5 ? " es" : ""}" data-stock="${k}"><u>${stock}</u><em data-reponer="${k}">+</em></span><i class="d-llave es" data-llave="${k}"></i></p>`;
+      <div class="d-herramienta"><span class="d-buscar">${icono("lupa")}Buscar en ${Object.keys(PRODUCTOS).length} productos</span><span data-aumento>Aumentar 10 %</span></div>
+      <div class="d-caja-datos d-tabla">
+        ${EN_PANEL.map(k => {
+          const p = PRODUCTOS[k], stock = p.stock - (COMPRA[k] || 0);
+          return `<p><i class="d-caja" data-elegir="${k}">${icono("tilde")}</i><b>${foto(k)}${p.nombre}</b><small>${p.tipo}</small><span data-precio="${k}">${plata(p.precio)}</span><span class="d-stock${stock < 5 ? " es" : ""}" data-stock="${k}"><u>${stock}</u><em data-reponer="${k}">+</em></span><span data-estado="${k}">${chapa("En tienda")}</span><i class="d-llave es" data-llave="${k}"></i></p>`;
         }).join("")}
-      </div>
+      </div>${aviso}
     </div>`;
 
   /* Gráfico: 14 días sobre un alto de 150 mil */
   const TOPE = 150000, x = i => (i / (DIAS.length - 1) * 100).toFixed(2), y = n => (100 - n / TOPE * 100).toFixed(2);
   const linea = DIAS.map((n, i) => `${x(i)} ${y(n)}`).join("L");
   const total = DIAS.reduce((a, b) => a + b);
-  const ventas = () => `${pestanas(PANEL, "Ventas")}
+  const ventas = () => `${pestanas("Ventas")}
     <div class="d-area">${sub(["Resumen", "Por producto", "Por mes"])}
-      <div class="d-alerta d-bien">${icono("tilde")}<b>Tu mejor día en dos semanas<small>4 pedidos · ${plata(HOY / 4)} en promedio</small></b>${icono("cerrar")}</div>
-      <div class="d-caja-datos">
-        <div class="d-titulo"><h4>Ventas por día<small>Últimos 14 días · ${plata(total)}</small></h4><span class="d-valores"><b class="d-valor" data-valor>${plata(HOY)}</b><em data-bajar>${icono("bajar")}<span>Descargar</span></em></span></div>
-        <div class="d-grafico">
-          <p><small>150 mil</small><small>75 mil</small><small>0</small></p>
-          <div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="d-relleno" d="M0 100L${linea}L100 100z"/><path class="d-trazo" d="M${linea}"/></svg>${DIAS.map((n, i) => `<i data-dia="${i}" style="left:${x(i)}%;--y:${y(n)}%"></i>`).join("")}</div>
-        </div>
+      <div class="d-cifras">
+        <p><small>Hoy</small><b>${plata(HOY)}</b><em>4 pedidos</em></p>
+        <p><small>Últimos 14 días</small><b>${plata(total)}</b><em>${plata(total / 14)} por día</em></p>
+        <p><small>Pedido promedio</small><b>${plata(HOY / 4)}</b><em>hoy</em></p>
       </div>
-      <div class="d-caja-datos d-mas">${[["taza", 34], ["cuaderno", 27], ["lampara", 15]].map(([k, u]) => `<p>${foto(k)}<span>${PRODUCTOS[k].nombre}</span><i><i style="width:${u / 34 * 100}%"></i></i><b>${u}</b></p>`).join("")}</div>
+      <div class="d-informe">
+        <div class="d-caja-datos">
+          <div class="d-titulo"><h4>Ventas por día</h4><span class="d-valores"><b class="d-valor" data-valor>${plata(HOY)}</b><em data-bajar>${icono("bajar")}<span>Descargar</span></em></span></div>
+          <div class="d-grafico">
+            <p><small>150 mil</small><small>75 mil</small><small>0</small></p>
+            <div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="d-relleno" d="M0 100L${linea}L100 100z"/><path class="d-trazo" d="M${linea}"/></svg>${DIAS.map((n, i) => `<i data-dia="${i}" style="left:${x(i)}%;--y:${y(n)}%"></i>`).join("")}</div>
+          </div>
+        </div>
+        <div class="d-caja-datos d-mas"><h4>Más vendidos</h4>${[["taza", 34], ["cuaderno", 27], ["lampara", 15], ["manta", 12]].map(([k, u]) => `<p>${foto(k)}<span>${PRODUCTOS[k].nombre}</span><b>${u}</b><i><i style="width:${u / 34 * 100}%"></i></i></p>`).join("")}</div>
+      </div>${aviso}
     </div>`;
 
   /* ---------- Acciones ---------- */
@@ -200,49 +253,22 @@
   const elegir = s => { const e = $(s); if (e) [...e.parentElement.children].forEach(h => h.classList.toggle("es", h === e)); };
   const anima = (e, pasos, duracion) => { if (!quieto.matches) e.animate(pasos, { duration: duracion, easing: "ease-out" }); };
 
-  /* Riel de íconos: los primeros cambian según quién mira */
-  const RIEL = {
-    cliente: [["casa", "Tienda"], ["lupa", ""], ["corazon", ""], ["bolsa", "Pago"], ["persona", ""]],
-    admin: [["pedidos", "Pedido"], ["caja", "Productos"], ["ventas", "Ventas"], ["persona", ""], ["ajustes", ""]]
-  };
-  const ubicar = (lado, donde) => {
-    demo.dataset.lado = lado;
-    texto("[data-quien]", lado === "cliente" ? "Tu cliente" : "Vos");
-    texto("[data-miga]", donde);
-    riel.innerHTML = RIEL[lado === "cliente" ? lado : "admin"].map(([i, n]) => `<li${n && donde.startsWith(n) || donde === "Lámpara de mesa" && i === "casa" ? ' class="es"' : ""}>${icono(i)}</li>`).join("") + `<li>${icono("vuelta")}</li><li>${icono("lateral")}</li>`;
-  };
-
-  /* La tienda se ve sola, a todo el ancho; el panel arranca con la columna que cuenta vacía */
-  const abrir = (lado, donde, pantalla) => () => {
-    escena.innerHTML = (lado === "cliente" ? "" : `<div class="d-lado"><p class="d-encabezado">${icono("lateral")}<span>Tu negocio</span>${icono("mas")}</p>
-      <div class="d-charla"><div></div></div>
-      <div class="d-resto"><p><small>Vendido hoy</small><small>4 pedidos</small></p><b>${plata(HOY)}</b></div></div>`) + '<div class="d-vista"></div>';
-    ver(lado, donde, pantalla)();
-  };
+  /* La tienda se ve como una web en el navegador; el panel, con su riel de íconos */
+  const RIEL = [["pedidos", "Pedido"], ["caja", "Productos"], ["ventas", "Ventas"], ["persona", ""], ["ajustes", ""], ["vuelta", ""], ["lateral", ""]];
   const ver = (lado, donde, pantalla) => () => {
-    ubicar(lado, donde);
-    const vista = $(".d-vista");
-    vista.innerHTML = pantalla();
-    anima(vista, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 320);
+    demo.dataset.lado = lado;
+    texto("[data-miga]", donde);
+    texto("[data-lugar]", donde);
+    riel.innerHTML = RIEL.map(([i, n]) => `<li${n && donde.startsWith(n) ? ' class="es"' : ""}>${icono(i)}</li>`).join("");
+    escena.innerHTML = lado === "admin" ? `<div class="d-vista">${pantalla()}</div>` : pantalla();
+    anima(escena.firstElementChild, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 320);
   };
-  const cruzar = () => { ubicar("cruce", "Pedido 1048"); escena.innerHTML = cruce(); anima(escena.firstElementChild, [{ opacity: 0 }, { opacity: 1 }], 320); };
-
-  /* La columna que cuenta */
-  const decir = html => {
-    const charla = $(".d-charla > div");
-    charla.insertAdjacentHTML("beforeend", html);
-    anima(charla.lastElementChild, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 300);
+  const bajar = s => () => {
+    const pagina = $(".d-pagina"), destino = $(s);
+    pagina.style.transform = `translateY(${-Math.min(destino.offsetTop, pagina.scrollHeight - pagina.parentElement.clientHeight)}px)`;
   };
-  const contar = t => decir(`<p>${t}</p>`);
-  const paso = (i, t) => {
-    let lista = $(".d-pasitos");
-    if (!lista) { decir('<ul class="d-pasitos"><li></li></ul>'); lista = $(".d-pasitos"); }
-    lista.insertAdjacentHTML("beforeend", `<li>${icono(i)}${t}</li>`);
-    const n = lista.children.length - 1;
-    lista.firstElementChild.innerHTML = `${icono("abajo")}${n} ${n === 1 ? "paso" : "pasos"}`;
-    anima(lista.lastElementChild, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 260);
-  };
-  const logro = (t, estado, extra = "") => decir(`<div class="d-logro"><p><i>${icono("tilde")}</i><b>${t}</b>${chapa(estado)}</p>${extra}</div>`);
+  const avisar = t => { texto("[data-toast]", t); prender("[data-toast]"); };
+  const callar = () => $("[data-toast]").classList.remove("es");
 
   /* El recuadro crece al bajar: las medidas en pantalla se dividen por esa escala */
   const ir = s => () => {
@@ -277,88 +303,84 @@
 
   /* ---------- Capítulos ---------- */
   const CAPITULOS = {
-    elegir: { dura: 15, momentos: [
-      [0, abrir("cliente", "Tienda", catalogo)],
-      [1.8, ir('[data-p="lampara"] .d-foto')],
-      [3, tocar('[data-p="lampara"]', ver("cliente", "Lámpara de mesa", ficha))],
-      [4.2, ir("[data-color]")],
-      [5.2, tocar("[data-color]", () => { elegir("[data-color]"); prender(".d-ficha > .d-foto"); })],
-      [6.2, ir("[data-agregar]")],
-      [7.2, tocar("[data-agregar]", () => { texto("[data-cuenta]", 1); })],
-      [8.2, ir(".d-carrito")],
-      [9.2, tocar(".d-carrito", () => { prender(".d-cajon"); elegir('[data-pestana="Carrito"]'); texto("[data-miga]", "Carrito"); })],
-      [10.4, ir("[data-sumar]")],
-      [11.4, tocar("[data-sumar]", () => {
+    elegir: { dura: 23.2, momentos: [
+      [0, ver("cliente", "Inicio", portada)],
+      [1.4, ir(".d-destacado")],
+      [2.6, bajar("[data-vendidos]")],
+      [4, ir('.d-grilla [data-p="manta"]')],
+      [5.4, ir('[data-cat="Iluminación"]')],
+      [6.4, tocar('[data-cat="Iluminación"]', ver("cliente", "Iluminación", categoria))],
+      [7.4, ir('[data-p="lampara"] .d-foto')],
+      [8.6, tocar('[data-p="lampara"]', ver("cliente", "Lámpara de mesa", ficha))],
+      [9.8, ir("[data-color]")],
+      [10.8, tocar("[data-color]", () => { elegir("[data-color]"); prender(".d-ficha"); })],
+      [11.8, ir("[data-agregar]")],
+      [12.8, tocar("[data-agregar]", () => { texto("[data-cuenta]", 1); avisar("Agregado al carrito"); })],
+      [14.4, ir(".d-carrito")],
+      [15.4, tocar(".d-carrito", () => { callar(); prender(".d-cajon"); })],
+      [17, ir("[data-sumar]")],
+      [18, tocar("[data-sumar]", () => {
         $("[data-sumado]").hidden = false;
         $("[data-sugerido]").hidden = true;
         $("[data-barra]").style.width = "100%";
-        prender(".d-envio");
         texto("[data-falta]", "Tenés envío gratis");
+        prender(".d-envio");
         texto("[data-subtotal]", plata(SUBTOTAL));
         texto("[data-cuenta]", 2);
       })],
-      [13, ir("[data-finalizar]")],
-      [14.4, tocar("[data-finalizar]", () => {})]
+      [20.4, ir("[data-finalizar]")],
+      [22.6, tocar("[data-finalizar]", () => {})]
     ] },
     comprar: { dura: 12, momentos: [
-      [0, abrir("cliente", "Pago", checkout)],
-      [.6, ir("[data-nombre]")],
-      ...escribir("[data-nombre]", "Lucía Gómez", 1.4),
-      [2.8, ir("[data-direccion]")],
-      ...escribir("[data-direccion]", "Belgrano 450", 3.8),
-      [5.6, ir("[data-transferencia]")],
-      [6.6, tocar("[data-transferencia]", () => { elegir("[data-transferencia]"); $("[data-descuento]").hidden = false; texto("[data-total]", plata(TOTAL)); })],
-      [7.8, ir("[data-confirmar]")],
-      [9, tocar("[data-confirmar]", () => { prender(".d-gracias"); })]
+      [0, ver("cliente", "Finalizar compra", checkout)],
+      [.5, ir("[data-nombre]")],
+      ...escribir("[data-nombre]", "Lucía Gómez", 1.3),
+      [2.6, ir("[data-direccion]")],
+      ...escribir("[data-direccion]", "Belgrano 450", 3.5),
+      [5.2, ir("[data-transferencia]")],
+      [6.2, tocar("[data-transferencia]", () => { elegir("[data-transferencia]"); $("[data-descuento]").hidden = false; texto("[data-total]", plata(TOTAL)); })],
+      [7.6, ir("[data-confirmar]")],
+      [8.8, tocar("[data-confirmar]", () => prender(".d-gracias"))]
     ] },
-    pedidos: { dura: 22, momentos: [
-      [0, cruzar],
+    pedidos: { dura: 19, momentos: [
+      [0, ver("cruce", "Pedido 1048", cruce)],
       [1, () => prender(".d-cruce .d-cable")],
       [1.9, () => { prender("[data-llega]"); prender("[data-campana]"); }],
-      [4.2, abrir("admin", "Pedidos", pedidos)],
-      [4.8, () => contar("Todos los pedidos en un tablero. Los movés y el resto se hace solo.")],
-      [5.6, ir("[data-pedido]")],
-      [7.4, mover("Preparando")],
-      [8.4, () => { paso("caja", "Stock descontado"); $("[data-campana]").classList.remove("es"); }],
-      [9.2, () => paso("imprimir", "Etiqueta de envío lista")],
-      [10, () => decir(`<div class="d-logro"><p>${foto("lampara", true)}<b>Lámpara de mesa</b><small>Quedan 5</small></p><p>${foto("taza")}<b>Taza de cerámica</b><small>Quedan 23</small></p></div>`)],
-      [13, mover("Listo")],
-      [13.9, () => { const a = $(".d-alerta"); a.classList.add("d-bien"); a.innerHTML = `${icono("tilde")}<b>Pedido listo para salir<small>Lucía Gómez · ${plata(TOTAL)}</small></b>${icono("cerrar")}`; }],
-      [14, () => paso("camion", "Retiro del correo pedido")],
-      [14.8, () => paso("ventas", "Sumado a las ventas de hoy")],
-      [16, () => logro("Pedido 1048", "Listo")]
+      [4.2, ver("admin", "Pedidos", pedidos)],
+      [5.2, ir("[data-pedido]")],
+      [7, mover("Preparando")],
+      [8.2, () => { prender('[data-hecho="Stock"]'); $("[data-campana]").classList.remove("es"); }],
+      [9.2, () => prender('[data-hecho="Etiqueta"]')],
+      [12, mover("Listo")],
+      [13.1, () => { prender('[data-hecho="Correo"]'); $(".d-alerta").classList.add("d-bien"); $(".d-alerta").innerHTML = alerta("tilde", "Pedido listo para salir", `Lucía Gómez · ${plata(TOTAL)}`); }]
     ] },
     productos: { dura: 14.4, momentos: [
-      [0, abrir("admin", "Productos", productos)],
-      [.3, () => contar("Lo que cambiás acá se ve al instante en tu tienda.")],
-      [.6, () => decir(`<div class="d-espejo"><p><small>Tu tienda</small>${chapa("En línea")}</p><div>${["taza", "florero", "cuaderno"].map(k => `<div data-espejo="${k}">${foto(k)}<b>${PRODUCTOS[k].nombre.split(" ")[0]}</b><small>${plata(PRODUCTOS[k].precio)}</small></div>`).join("")}</div></div>`)],
-      [1.4, ir('[data-elegir="taza"]')],
-      [2.4, tocar('[data-elegir="taza"]', () => prender('[data-elegir="taza"], [data-aumento]'))],
-      [3, ir('[data-elegir="florero"]')],
-      [4, tocar('[data-elegir="florero"]', () => prender('[data-elegir="florero"]'))],
-      [4.8, ir("[data-aumento]")],
-      [5.8, tocar("[data-aumento]", () => {
-        for (const p of ["taza", "florero"]) for (const s of [`[data-precio="${p}"]`, `[data-espejo="${p}"] small`]) { texto(s, plata(PRODUCTOS[p].precio * 1.1)); prender(s); }
-        paso("etiqueta", "Dos precios subieron 10 %");
+      [0, ver("admin", "Productos", productos)],
+      [1, ir('[data-elegir="taza"]')],
+      [2, tocar('[data-elegir="taza"]', () => prender('[data-elegir="taza"], [data-aumento]'))],
+      [2.6, ir('[data-elegir="florero"]')],
+      [3.6, tocar('[data-elegir="florero"]', () => prender('[data-elegir="florero"]'))],
+      [4.4, ir("[data-aumento]")],
+      [5.4, tocar("[data-aumento]", () => {
+        for (const p of ["taza", "florero"]) texto(`[data-precio="${p}"]`, plata(PRODUCTOS[p].precio * 1.1));
+        prender('[data-precio="taza"], [data-precio="florero"]');
+        avisar("Precios actualizados en tu tienda");
       })],
-      [7.6, ir('[data-reponer="florero"]')],
-      [8.6, tocar('[data-reponer="florero"]', () => { texto('[data-stock="florero"] u', 13); $('[data-stock="florero"]').classList.remove("es"); paso("caja", "Entraron 10 floreros"); })],
+      [7.4, ir('[data-reponer="florero"]')],
+      [7.8, callar],
+      [8.4, tocar('[data-reponer="florero"]', () => { texto('[data-stock="florero"] u', 13); $('[data-stock="florero"]').classList.remove("es"); })],
       [10, ir('[data-llave="cuaderno"]')],
-      [11, tocar('[data-llave="cuaderno"]', () => { $('[data-llave="cuaderno"]').classList.remove("es"); prender('[data-espejo="cuaderno"]'); paso("globo", "El cuaderno ya no se muestra"); })]
+      [11, tocar('[data-llave="cuaderno"]', () => { $('[data-llave="cuaderno"]').classList.remove("es"); $('[data-estado="cuaderno"]').innerHTML = chapa("Oculto"); })]
     ] },
-    ventas: { dura: 13, momentos: [
-      [0, abrir("admin", "Ventas", ventas)],
+    ventas: { dura: 12, momentos: [
+      [0, ver("admin", "Ventas", ventas)],
       [.1, dia(13)],
-      [.5, () => contar("Y sabés cómo viene el negocio sin hacer cuentas.")],
-      [1.6, ir('[data-dia="6"]')],
-      [2.6, dia(6)],
-      [2.9, () => paso("ventas", `El día más flojo: ${plata(DIAS[6])}`)],
-      [4.6, ir('[data-dia="13"]')],
-      [5.6, dia(13)],
-      [5.9, () => paso("ventas", `El mejor, hoy: ${plata(HOY)}`)],
-      [7.2, ir("[data-bajar]")],
-      [8.4, tocar("[data-bajar]", () => { prender("[data-bajar]"); $("[data-bajar]").innerHTML = icono("tilde") + "<span>Descargado</span>"; paso("bajar", "Descargaste el resumen"); })],
-      [9.4, () => logro("Resumen de ventas", "Listo", `<p><small>Para tu contador</small><small>Excel</small></p>`)]
+      [1.4, ir('[data-dia="6"]')],
+      [2.4, dia(6)],
+      [4.2, ir('[data-dia="13"]')],
+      [5.2, dia(13)],
+      [6.8, ir("[data-bajar]")],
+      [8, tocar("[data-bajar]", () => { prender("[data-bajar]"); $("[data-bajar]").innerHTML = icono("tilde") + "<span>Descargado</span>"; avisar("Resumen listo para tu contador"); })]
     ] }
   };
   const ORDEN = Object.keys(CAPITULOS);
