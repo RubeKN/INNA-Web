@@ -133,6 +133,7 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Muestra, tercera vuelta (mismo día):** la segunda era demasiado compleja. Vuelve a la estructura de la primera (menú con texto, tabla de pedidos, etapas), toda oscura y en grises, con marco Campo más ancho, 8 productos y una frase que cuenta quién hace qué. `?v=` a 50.
 - **Muestra, color (mismo día):** productos como siluetas lisas con la paleta, tarjetas y panel con más detalle, acciones en Ciruela y verde para lo aceptado. `?v=` a 51.
 - **Muestra, cuarta vuelta (30/12):** marco con las proporciones de la referencia de Railway, riel de íconos, columna que cuenta los pasos, ventas en línea y productos en un solo tono apagado. Corre desde que carga la página. Agrandado del todo ocupa el 70 % del ancho y entra entero en la pantalla. `?v=` a 53.
+- **Muestra, quinta vuelta (30/12):** acentos Terracota, Brasa y Penumbra; sin mensajes; tablero de pedidos que se arrastra, tienda en espejo al cambiar precios y descarga de ventas. Todos los paneles del sitio pasan a esquina `--r-panel` (14); sólo la portada conserva `--r-marco`. `?v=` a 54.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 
