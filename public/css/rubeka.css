@@ -292,7 +292,7 @@
     .recuadro { animation: crecer linear both; animation-timeline: scroll(root); animation-range: 0 45svh; }
   }
 }
-@keyframes crecer { from { transform: scale(.8); } }
+@keyframes crecer { from { transform: scale(.83); } }
 
 @media (min-width: 960px) {
   .hero-home .hero-inner { padding-block: calc(166 * var(--u)) 0; }
@@ -816,7 +816,7 @@ html:not(.js) .hero-home > .mosaico { bottom: var(--marco); }
 @media (min-width: 600px) { .d-grilla { grid-template-columns: repeat(4, 1fr); } }
 
 @media (min-width: 960px) {
-  .hero-home { --t: max(10.5px, calc(13.6 * var(--u))); --alto: calc(51.4 * var(--t)); }
+  .hero-home { --t: max(10.5px, calc(14.25 * var(--u))); --alto: calc(51.4 * var(--t)); }
   .hero-home > .mosaico { bottom: calc(var(--alto) - 90 * var(--u)); }
   html:not(.js) .hero-home { padding-bottom: calc(330 * var(--u)); }
   .recuadro { max-width: calc(74.4 * var(--t)); margin-inline: auto; }   /* ya agrandado: 70 % del ancho y se ve entero */
