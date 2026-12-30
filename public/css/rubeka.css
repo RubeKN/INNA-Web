@@ -371,23 +371,23 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
    El paisaje está siempre atrás, fijo en la pantalla, y las secciones le pasan por encima como paneles lisos.
    Cada panel toma el color siguiente de la paleta, de frío a caliente. */
 
-/* Cada escena ocupa el hueco entre dos paneles y la mitad de cada uno: el cambio queda tapado.
-   clip-path recorta al hijo fijo, así cada una se ve sólo en su zona */
-.ruta { --hueco: 56svh; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--hueco) auto auto var(--hueco) auto; }
-.paisaje { position: relative; z-index: 0; grid-column: 1; clip-path: inset(0); }
-.paisaje:nth-of-type(1) { grid-row: 2 / 4; }
-.paisaje:nth-of-type(2) { grid-row: 4 / 7; }
-.paisaje > .mosaico { position: fixed; inset: 0; }
-.paisaje canvas { --px: max(100vw / 600, 118lvh / 575); inset: 50% auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform: translate(-50%, -50%); image-rendering: pixelated; }
-/* Entre escena y escena se apaga hacia el color de la página; pasa detrás de los paneles */
-.paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 150px calc(100% - 150px), var(--granito)); }
+/* Una sola bajada detrás de todo: las escenas van una abajo de la otra y se funden roca con roca. Se mueve más lento que la página, así
+   se siente atrás: --largo es lo que hace falta para llegar al final a esa velocidad. En pantallas anchas alcanza con tres escenas */
+.ruta { --hueco: 56svh; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--hueco) auto auto var(--hueco) auto; view-timeline: --bajada block; }
+.paisaje { position: absolute; z-index: 0; inset: 0; overflow: clip; container-type: size; }
+.descenso { --largo: 100cqh; --escenas: 5; --junta: 96; --px: max(100cqw / 600, var(--largo) / (575 * var(--escenas) - var(--junta) * (var(--escenas) - 1))); }
+.descenso > .mosaico { position: relative; inset: auto; width: 100%; height: calc(575 * var(--px)); margin: 0 0 calc(var(--junta) * var(--px) * -1); }
+.descenso > .mosaico + .mosaico { mask-image: linear-gradient(transparent, #000 calc(var(--junta) * var(--px))); }
+.descenso canvas { inset: 0 auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform: translateX(-50%); image-rendering: pixelated; }
+@media (min-width: 960px) { .descenso { --escenas: 3; } .descenso > :is([data-cueva="abismo"], [data-cueva="sala"]) { display: none; } }
+/* Nace del color de la página y vuelve a él antes del cierre */
+.paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 220px calc(100% - 360px), var(--granito)); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .paisaje { view-timeline: --zona block; }
-    .paisaje > .mosaico > canvas { animation: bajar linear both; animation-timeline: --zona; animation-range: cover; }
+    .descenso { --largo: calc(60cqh + 40lvh); animation: bajar linear both; animation-timeline: --bajada; animation-range: cover; }
   }
 }
-@keyframes bajar { from { translate: 0 8vh; } to { translate: 0 -8vh; } }
+@keyframes bajar { from { translate: 0 -40lvh; } to { translate: 0 40cqh; } }
 html:not(.js) .ruta { --hueco: var(--marco); }
 html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
@@ -398,10 +398,11 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
 .closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .8) 10%, rgb(11 15 24 / .36) 24%, rgb(11 15 24 / 0) 38%); }
 .ruta { --riel: 37px; --sangria: 30px; }
-.tramo { position: relative; grid-column: 1; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); background: var(--fondo); }
+.tramo { position: relative; grid-column: 1; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); background: rgb(from var(--fondo) r g b / var(--tinte, .84)); }
 .tramo-frena { grid-row: 1; margin-top: 44px; --fondo: var(--campo); }
 .tramo-proceso { grid-row: 3 / 5; --fondo: var(--lila); }
-.tramo-equipo { grid-row: 6; --fondo: #8c4649; }           /* Terracota de la paleta (#b05957), más honda para que el texto se lea */
+/* Quiénes somos no es un panel: va sobre el fondo oscuro, de lado a lado, sin bordes */
+.tramo-equipo { grid-row: 6; --fondo: var(--granito); margin-inline: 0; padding-inline: var(--marco); border: 0; border-radius: 0; background: linear-gradient(rgb(11 15 24 / 0), rgb(11 15 24 / .74) 200px); }
 .tramo > .container { padding: 64px 20px 0; }
 
 .tramo-copy { position: relative; z-index: 2; padding-left: var(--sangria); }
@@ -441,7 +442,7 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
    Neutros casi negros, lila para lo elegido y los enlaces, verde para lo resuelto */
 .tramo-frena { --gris-panel: #a3a7b1; }
 .tramo-proceso { --gris-panel: #dcc3c6; }
-.tramo-equipo { --gris-panel: #ecd0c4; }
+.tramo-equipo { --gris-panel: #a3a7b1; }
 .tramo > .container { padding-bottom: 56px; }
 .frena {
   --n-borde: rgb(255 255 255 / .09); --n-gris: #8f8d99; --n-texto: #eeedf2; --n-lila: #b294cc; --n-verde: #5fae8d; --n-tarjeta: #171620;

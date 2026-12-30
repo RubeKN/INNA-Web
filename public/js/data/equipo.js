@@ -22,7 +22,7 @@ window.INNA = window.INNA || {};
 window.INNA.equipo = [
   {
     nombre: "Nahuel",
-    foto: "/img/equipo/nahuel.jpg",
+    foto: "/img/equipo/nahuel.jpg?v=82",
     silueta: "/img/termicas/retrato-nahuel.webp",
     alt: "Nahuel, cofundador de INNA",
     encuadre: "50% 18%",
@@ -32,12 +32,12 @@ window.INNA.equipo = [
   },
   {
     nombre: "Nico",
-    foto: "/img/equipo/nico.jpg",
+    foto: "/img/equipo/nico.jpg?v=82",
     silueta: "/img/termicas/retrato-nico.webp",
     alt: "Nico, cofundador de INNA",
-    encuadre: "28% 16%",
-    ancho: 861,
-    alto: 893,
+    encuadre: "48% 22%",
+    ancho: 1024,
+    alto: 1024,
     publicado: true
   },
   // Tercer lugar de la maqueta. Completar el nombre y pasar publicado a true.

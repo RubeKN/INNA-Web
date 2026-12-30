@@ -1,6 +1,6 @@
 /* INNA · el paisaje de fondo de Inicio
    Detrás de las secciones está siempre la sierra por dentro, cada vez más hondo, hasta el tesoro del cierre (js/tesoro.js).
-   El fondo queda fijo en la pantalla (lo hace el CSS) y las secciones le pasan por encima; cambia de escena tapado por ellas.
+   Es una sola bajada: las escenas van una abajo de la otra y se funden roca con roca (lo hace el CSS). Las secciones la tiñen y la opacan.
    Mismas reglas que la portada: columnas desparejas, franjas ordenadas y aire en recuadros (window.MOSAICO).
    - La roca es siempre la misma y se oscurece hacia abajo.
    - El color va sólo en el agua, el vapor y la luz que dejan cerca. El ámbar es la excepción: uno chico, y no en todas.
@@ -250,15 +250,15 @@
 
     const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     let marca = 0, reloj = 0, ped = 0, visto = false;
-    /* Si una sección ocupa toda la pantalla, el paisaje descansa */
+    /* Detrás de una sección se ve apagado: alcanza con la mitad de los cuadros */
     const tapado = () => TRAMOS.some(t => { const c = t.getBoundingClientRect(); return c.top < 80 && c.bottom > innerHeight - 8; });
-    const paso = ms => { ped = requestAnimationFrame(paso); if (ms - marca < (innerWidth < 960 ? 100 : 60)) return; if (tapado()) { marca = ms; return; } reloj += Math.min((ms - marca) / 1000, .1); marca = ms; cuadro(reloj); };
+    const paso = ms => { ped = requestAnimationFrame(paso); if (ms - marca < (innerWidth < 960 ? 100 : 60)) return; if (ms - marca < 160 && tapado()) return; reloj += Math.min((ms - marca) / 1000, .2); marca = ms; cuadro(reloj); };
     const decidir = () => { const si = visto && !document.hidden && !quieto.matches; if (si && !ped) { marca = performance.now(); ped = requestAnimationFrame(paso); } if (!si && ped) { cancelAnimationFrame(ped); ped = 0; } };
     await respiro();
     cuadro(reloj = 3);
     lugar.append(lienzo);
     new ResizeObserver(() => { const m = lugar.clientWidth / (lienzo.clientHeight / H || 1) / 2 + 3; vista[0] = Math.max(0, Math.floor(W / 2 - m)); vista[1] = Math.min(W, Math.ceil(W / 2 + m)); cuadro(reloj); }).observe(lugar);
-    new IntersectionObserver(([e]) => { visto = e.isIntersecting; decidir(); }).observe(lugar.parentElement);
+    new IntersectionObserver(([e]) => { visto = e.isIntersecting; decidir(); }).observe(lugar);
     document.addEventListener("visibilitychange", decidir); quieto.addEventListener("change", decidir);
   };
 
@@ -327,6 +327,6 @@
   let turno = Promise.resolve();
   Object.keys(ESCENAS).forEach((nombre, i) => {
     const lugar = document.querySelector(`[data-cueva="${nombre}"]`);
-    if (lugar) new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); M.alCargar(() => { turno = turno.then(() => crear(lugar, ESCENAS[nombre], i + 1)); }); } }, { rootMargin: "700px 0px" }).observe(lugar.parentElement);
+    if (lugar) new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); M.alCargar(() => { turno = turno.then(() => crear(lugar, ESCENAS[nombre], i + 1)); }); } }, { rootMargin: "700px 0px" }).observe(lugar);
   });
 })();
