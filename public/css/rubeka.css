@@ -105,7 +105,7 @@
 }
 
 /* Sobre el mosaico, el botón de línea lleva un velo para leerse siempre */
-.hero .btn-line { background: rgb(11 15 24 / .6); }
+.hero .btn-line, .closing-tesoro .btn-line { background: rgb(11 15 24 / .6); }
 
 .hero { background: var(--granito); }
 
@@ -281,7 +281,8 @@
 .hero-copy { text-align: center; }
 .hero-copy .lead { max-width: 30ch; margin: 16px auto 0; color: rgb(255 240 211 / .72); font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.45; text-wrap: balance; }
 .hero-copy .hero-actions { justify-content: center; margin-top: 28px; gap: 12px; }
-.hero-copy .btn { min-width: 0 !important; justify-content: center; }
+.hero-copy .btn, .closing-tesoro .btn { min-width: 0 !important; justify-content: center; }
+.closing-tesoro .closing-actions { gap: 12px; }
 .hero-lost .hero-inner { padding-bottom: 330px; }
 .hero-lost > .mosaico { bottom: var(--marco) !important; }
 .demo { margin-top: 216px; }
@@ -299,7 +300,7 @@
   .hero-home h1 { margin: 0; }
   .hero-copy .lead { max-width: 25em; margin: calc(20 * var(--u)) auto 0; font-size: max(1.0625rem, calc(19 * var(--u))); }
   .hero-copy .hero-actions { margin-top: calc(38 * var(--u)); }
-  .hero-copy .btn { min-height: max(44px, calc(46 * var(--u))); padding-inline: calc(24 * var(--u)); font-size: max(.9375rem, calc(16 * var(--u))); }
+  .hero-copy .btn, .closing-tesoro .btn { min-height: max(44px, calc(46 * var(--u))); padding-inline: calc(24 * var(--u)); font-size: max(.9375rem, calc(16 * var(--u))); }
   .hero-lost .hero-inner { padding-bottom: calc(330 * var(--u)); }
   .demo { margin-top: calc(210 * var(--u)); }
 
