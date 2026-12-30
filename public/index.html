@@ -34,13 +34,13 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=78" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=78" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=78">
+  <link rel="icon" href="/img/favicon.png?v=79" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=79" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=79">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/mosaico/franjas-tandil.png" as="image">
-  <link rel="stylesheet" href="/css/styles.css?v=78">
-  <link rel="stylesheet" href="/css/rubeka.css?v=78">
+  <link rel="stylesheet" href="/css/styles.css?v=79">
+  <link rel="stylesheet" href="/css/rubeka.css?v=79">
   <script>
     (function (d) {
       d.classList.add("js");
@@ -127,76 +127,97 @@
     </ul>
 
 
-    <!-- Recorrido: el paisaje queda fijo atrás (js/cuevas.js) y las secciones le pasan por encima.
-         Cada sección toma el color siguiente de la paleta, de frío a caliente. Sin JavaScript no hay paisaje -->
+    <!-- Recorrido. El primer panel va sobre el color de la página. Desde ahí el paisaje queda fijo atrás (js/cuevas.js)
+         y las secciones le pasan por encima, de frío a caliente. Sin JavaScript no hay paisaje -->
     <div class="ruta">
+      <!-- Qué te frena: se elige un problema y se ve la solución (js/problemas.js). Todos los datos son de muestra -->
+      <section class="tramo tramo-frena" aria-labelledby="t-frena">
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
+        <div class="container">
+          <div class="tramo-copy">
+            <p class="etiqueta">Qué hacemos</p>
+            <h2 class="h2" id="t-frena">Contanos qué te frena,<br> lo resolvemos a medida</h2>
+            <p>Cada negocio trabaja distinto. Partimos de cómo lo hacés hoy y armamos lo que te falta, desde cero. <a class="mas" href="/servicios">Ver servicios <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
+          </div>
+
+          <div class="ventana frena reveal" data-problemas>
+            <div class="problemas" role="tablist" aria-label="Qué te está frenando" aria-orientation="vertical">
+              <p class="problemas-titulo" role="presentation">¿Qué te está frenando?</p>
+              <div class="problema is-activo">
+                <button type="button" role="tab" id="p-web" aria-controls="s-web" aria-selected="true">No me encuentran en internet</button>
+                <p>Un sitio propio, claro y rápido, que se lee bien en el celular. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
+              </div>
+              <div class="problema">
+                <button type="button" role="tab" id="p-sistema" aria-controls="s-sistema" aria-selected="false" tabindex="-1">Anoto todo en cuadernos y planillas</button>
+                <p>Un sistema con tus clientes, tu stock y tus pedidos en un solo lugar. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
+              </div>
+              <div class="problema">
+                <button type="button" role="tab" id="p-agenda" aria-controls="s-agenda" aria-selected="false" tabindex="-1">Se me pasan los turnos</button>
+                <p>Una agenda que ve todo el equipo y avisa antes de cada turno. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
+              </div>
+              <div class="problema">
+                <button type="button" role="tab" id="p-auto" aria-controls="s-auto" aria-selected="false" tabindex="-1">Repito lo mismo todos los días</button>
+                <p>Esa tarea se hace sola y vos sólo mirás el resultado. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
+              </div>
+            </div>
+            <div class="pantallas">
+              <div class="pantalla pantalla-web" role="tabpanel" id="s-web" aria-labelledby="p-web">
+                <div class="ventana-sitio" role="img" aria-label="Un mismo sitio de muestra en una computadora y en un celular">
+                <div class="sitio">
+                <div class="sitio-barra"><b>tu negocio</b><span>Productos</span><span>Nosotros</span><span>Contacto</span></div>
+                <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
+                <div class="sitio-grilla"><i></i><i></i><i></i></div>
+                </div>
+                <div class="sitio sitio-celular">
+                <div class="sitio-barra"><b>tu negocio</b><u></u></div>
+                <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
+                <div class="sitio-grilla"><i></i><i></i><i></i></div>
+                </div>
+                </div>
+              </div>
+              <div class="pantalla pantalla-sistema" role="tabpanel" id="s-sistema" aria-labelledby="p-sistema" hidden>
+                <section><h3>Clientes <small>De muestra</small></h3>
+                  <ul><li><b>Lucía Gómez</b><small>Hoy</small><span class=bien>Al día</span></li><li><b>Martín Ruiz</b><small>Ayer</small><span>Debe $&nbsp;19.000</span></li><li><b>Carla Sosa</b><small>Lunes</small><span class=bien>Al día</span></li><li><b>Julián Paz</b><small>28/11</small><span class=bien>Al día</span></li><li><b>Ana Ferro</b><small>25/11</small><span class=bien>Al día</span></li></ul></section>
+                <section><h3>Stock <small>Se descuenta solo</small></h3>
+                  <ul><li><b>Lámpara de mesa</b><span>6 u.</span><i style="--n: 40%"></i></li><li><b>Taza de cerámica</b><span>24 u.</span><i style="--n: 80%"></i></li><li class=poco><b>Florero</b><span>3 u.</span><i style="--n: 14%"></i></li><li><b>Manta tejida</b><span>12 u.</span><i style="--n: 56%"></i></li><li><b>Jarra</b><span>15 u.</span><i style="--n: 64%"></i></li></ul></section>
+              </div>
+              <div class="pantalla pantalla-agenda" role="tabpanel" id="s-agenda" aria-labelledby="p-agenda" hidden>
+                <h3>Esta semana <small>10 turnos de muestra</small></h3>
+                <div class="semana">
+                <div class="dia horas" aria-hidden="true"><b></b><small>9 h</small><small>10 h</small><small>11 h</small><small>12 h</small><small>13 h</small></div>
+                <div class="dia"><b>Lun</b><span style="grid-row: 2 / span 2">Lucía</span><span style="grid-row: 5 / span 1">Carla</span></div>
+                <div class="dia"><b>Mar</b><span style="grid-row: 3 / span 1">Martín</span><span style="grid-row: 4 / span 2">Ana</span></div>
+                <div class="dia"><b>Mié</b><span style="grid-row: 2 / span 1">Pablo</span><span style="grid-row: 5 / span 2">Julián</span></div>
+                <div class="dia"><b>Jue</b><span style="grid-row: 3 / span 2" class=proximo>Sofía</span></div>
+                <div class="dia"><b>Vie</b><span style="grid-row: 2 / span 1">Tomás</span><span style="grid-row: 4 / span 1">Elena</span><span style="grid-row: 6 / span 1">Lucía</span></div>
+                </div>
+                <p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Aviso enviado a Sofía</b><small>Te esperamos el jueves a las 10.</small></span></p>
+              </div>
+              <div class="pantalla pantalla-auto" role="tabpanel" id="s-auto" aria-labelledby="p-auto" hidden>
+                <ol>
+                  <li><small>Cuando</small><b>Entra un pedido</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recién</span></li>
+                  <li><small>Entonces</small><b>Se anota en la planilla</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hecho</span></li>
+                  <li><small>Y también</small><b>Se descuenta del stock</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hecho</span></li>
+                  <li><small>Al cerrar el día</small><b>Te llega el resumen</b><span>A las 20 h</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <ul class="puntos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><h3>Hecho para vos</h3><p>Partimos de cómo trabajás, sin plantillas.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1.500a1.500 1.500 0 0 1 3 0V11m0-.5a1.500 1.500 0 0 1 3 0V15a5 5 0 0 1-5 5h-1a5 5 0 0 1-4-2l-3-4.500a1.500 1.500 0 0 1 2.500-1.500L8 13.500V11"/></svg><h3>Lo manejás vos</h3><p>Te enseñamos a usarlo y queda en tus manos.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9.500 12.500h6M9.500 16.500h4"/></svg><h3>Sabés cuánto sale</h3><p>Alcance, tiempos y costo definidos antes de empezar.</p></li>
+          </ul>
+          <div class="frena-pie">
+            <p>¿No sabés cuál necesitás?</p>
+            <a class="btn btn-line" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos por WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
       <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="pozo"></div></div>
-      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="lago"></div></div>
-      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="abismo"></div></div>
-      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="sala"></div></div>
       <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="terrazas"></div></div>
-
-      <section class="tramo tramo-web" aria-labelledby="t-web">
-        <div class="ruta-linea" aria-hidden="true"><i></i></div>
-        <div class="container">
-          <div class="tramo-copy">
-            <p class="etiqueta">Desarrollo web</p>
-            <h2 class="h2" id="t-web">Un sitio que se acomoda<br> a cada pantalla<span class="punto">.</span></h2>
-            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a></p>
-          </div>
-          <div class="ventana ventana-sitio reveal" role="img" aria-label="Un mismo sitio de ejemplo en una computadora y en un celular">
-            <div class="sitio">
-              <div class="sitio-barra"><b>tu negocio</b><span>Productos</span><span>Nosotros</span><span>Contacto</span></div>
-              <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
-              <div class="sitio-grilla"><i></i><i></i><i></i></div>
-            </div>
-            <div class="sitio sitio-celular">
-              <div class="sitio-barra"><b>tu negocio</b><u></u></div>
-              <div class="sitio-portada"><strong>Abierto<br> todo el día.</strong><em>Ver productos</em></div>
-              <div class="sitio-grilla"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="tramo tramo-sistemas" aria-labelledby="t-sistemas">
-        <div class="ruta-linea" aria-hidden="true"><i></i></div>
-        <div class="container">
-          <div class="tramo-copy">
-            <p class="etiqueta">Sistemas de gestión</p>
-            <h2 class="h2" id="t-sistemas">Toda la operación<br> en un solo lugar<span class="punto">.</span></h2>
-            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a></p>
-          </div>
-          <div class="ventana ventana-pedidos reveal">
-            <table class="orders">
-              <caption>Pedidos <span>de muestra</span></caption>
-              <thead><tr><th scope="col">Pedido</th><th scope="col">Detalle</th><th scope="col">Total</th><th scope="col">Estado</th></tr></thead>
-              <tbody>
-                <tr><td>1047</td><td>1 termo de acero</td><td>$&nbsp;42.000</td><td><span class="status" data-estado="pendiente"><i></i>Pendiente</span></td></tr>
-                <tr><td>1045</td><td>3 bombillas</td><td>$&nbsp;36.000</td><td><span class="status" data-estado="listo"><i></i>Listo</span></td></tr>
-                <tr><td>1044</td><td>1 mate y 1 bombilla</td><td>$&nbsp;30.500</td><td><span class="status" data-estado="listo"><i></i>Listo</span></td></tr>
-                <tr><td>1043</td><td>2 termos de acero</td><td>$&nbsp;84.000</td><td><span class="status" data-estado="entregado"><i></i>Entregado</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="tramo tramo-auto" aria-labelledby="t-auto">
-        <div class="ruta-linea" aria-hidden="true"><i></i></div>
-        <div class="container">
-          <div class="tramo-copy">
-            <p class="etiqueta">Automatización</p>
-            <h2 class="h2" id="t-auto">Que lo repetitivo<br> se haga solo<span class="punto">.</span></h2>
-            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a></p>
-          </div>
-          <ol class="ventana ventana-cadena reveal" aria-label="Ejemplo de una automatización">
-            <li><small>Cuando</small>Entra un pedido</li>
-            <li><small>Entonces</small>Se anota en tu planilla</li>
-            <li><small>Y además</small>Le sale un mensaje a tu cliente</li>
-          </ol>
-        </div>
-      </section>
 
       <section class="tramo tramo-proceso" aria-labelledby="t-proceso">
         <div class="ruta-linea" aria-hidden="true"><i></i></div>
@@ -204,7 +225,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Cómo trabajamos</p>
             <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto<span class="punto">.</span></h2>
-            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a></p>
+            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
           </div>
           <ol class="ventana etapas reveal">
             <li><span>01</span><h3>Escuchamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
@@ -222,7 +243,7 @@
           <div class="tramo-copy">
             <p class="etiqueta">Quiénes somos</p>
             <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código<span class="punto">.</span></h2>
-            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a></p>
+            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a></p>
           </div>
           <div class="team reveal" data-equipo></div>
         </div>
@@ -251,11 +272,11 @@
       <div class="footer-avisos">
         <div class="footer-aviso">
           <p>¿No sabés por dónde empezar? Contanos y te orientamos.</p>
-          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a>
+          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a>
         </div>
         <div class="footer-aviso">
           <p>Lo que vamos haciendo lo mostramos en Instagram.</p>
-          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=78#flecha"/></svg></a>
+          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=79#flecha"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
@@ -291,21 +312,22 @@
       </div>
       <div class="footer-bottom">
         <span>Desde las sierras. Conectamos ideas y negocios.</span>
-        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=78#arriba"/></svg></a>
+        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=79#arriba"/></svg></a>
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=78#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=78#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=79#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=79#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=78" defer></script>
-  <script src="/js/data/equipo.js?v=78" defer></script>
-  <script src="/js/main.js?v=78" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="/js/mosaico.js?v=78" defer></script>
-  <script src="/js/cuevas.js?v=78" defer></script>
-  <script src="/js/tesoro.js?v=78" defer></script>
-  <script src="/js/tienda.js?v=78" defer></script>
+  <script src="/js/data/contacto.js?v=79" defer></script>
+  <script src="/js/data/equipo.js?v=79" defer></script>
+  <script src="/js/main.js?v=79" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/mosaico.js?v=79" defer></script>
+  <script src="/js/problemas.js?v=79" defer></script>
+  <script src="/js/cuevas.js?v=79" defer></script>
+  <script src="/js/tesoro.js?v=79" defer></script>
+  <script src="/js/tienda.js?v=79" defer></script>
 </body>
 </html>
