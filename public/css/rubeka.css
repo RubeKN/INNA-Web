@@ -88,8 +88,8 @@
 /* El arte va enmarcado: esquinas redondeadas y aire alrededor */
 .hero > .mosaico { inset: var(--nav-h) var(--marco) var(--marco); border-radius: var(--r-marco); }
 .closing > .mosaico { inset: 0 var(--marco); border-radius: var(--r-panel); }
-/* Cada recuadro es una ventana: el espesor del marco y su sombra caen sobre el paisaje, que está atrás */
-:root { --ventana-marco: inset 0 0 0 1px rgb(255 240 211 / .1), inset 0 0 0 5px rgb(6 8 14 / .5), inset 0 0 0 6px rgb(255 240 211 / .045), inset 0 26px 34px -20px rgb(4 5 10 / .85), inset 22px 0 30px -22px rgb(4 5 10 / .7), inset -22px 0 30px -22px rgb(4 5 10 / .7); }
+/* Cada recuadro es una ventana: una línea fina y la sombra del marco caen sobre el paisaje, que está atrás */
+:root { --ventana-marco: inset 0 0 0 1px rgb(255 240 211 / .1), inset 0 26px 34px -20px rgb(4 5 10 / .85), inset 22px 0 30px -22px rgb(4 5 10 / .7), inset -22px 0 30px -22px rgb(4 5 10 / .7); }
 .mosaico::after, .franja::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--ventana-marco); pointer-events: none; }
 /* El paisaje está lejos: al bajar, el marco pasa y el fondo se mueve menos. --lejos es cuánto se queda atrás.
    Con "menos movimiento", o si el navegador no lo soporta, queda quieto */
