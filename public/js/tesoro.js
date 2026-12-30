@@ -31,9 +31,9 @@
      [x, y, tamaño, semilla, forma, luz que deja en la roca] */
   const AMBARES = [
     [CX, CY, 20, 52, "tesoro", 0], [230, 401, 7, 33], [242, 402, 4, 43], [343, 387, 4, 23],
-    [430, 433, 6, 63], [184, 305, 5, 7, "gota"], [438, 322, 6, 17, "gota"]
+    [430, 433, 6, 63], [191, 305, 5, 7, "gota"], [438, 322, 6, 17, "gota"]
   ].map(([x, y, s, n, forma = "canto", f = .62]) => ({ x, y, s, n, forma, f, r: 12 + s * 2.9 }));
-  const LUCES = [{ x: CX, y: CY, r: 112, ry: 84, f: .62 }, { x: CX, y: CY + 6, r: 38, f: .4 }, { x: 526, y: 388, r: 16, f: .4 }, ...AMBARES];
+  const LUCES = [{ x: CX, y: CY, r: 112, ry: 84, f: .62 }, { x: CX, y: CY + 6, r: 38, f: .4 }, ...AMBARES];
   const luz = (x, y) => LUCES.reduce((t, l) => { const q = ((x - l.x) / l.r) ** 2 + ((y - l.y) / (l.ry || l.r)) ** 2; return q < 6 ? t + l.f * Math.exp(-q) : t; }, 0);
 
   /* La forma sale de juntar gotas de resina */
@@ -70,15 +70,21 @@
 
   const crear = () => {
     const [lienzo, g] = lona(ANCHO, ALTO), [fondo, gf] = lona(ANCHO, ALTO), datos = gf.createImageData(ANCHO, ALTO), d = datos.data;
-    const cols = partir(0, ANCHO, 0, .17), puntas = [[70, 30, 12], [124, 18, 9], [184, 34, 13], [226, 18, 9], [360, 16, 9], [438, 38, 14], [482, 20, 9], [540, 30, 12]];
+    const cols = partir(0, ANCHO, 0, .17), puntas = [[185, 27, 13], [228, 16, 10], [438, 30, 14], [358, 13, 10]];
     const punto = (x, w, y, v) => { const q = (limitar(v, 0, 1) * 255 | 0) * 3; for (let k = x; k < x + w; k++) { const o = (y * ANCHO + k) * 4; d[o] = ROCA[q]; d[o + 1] = ROCA[q + 1]; d[o + 2] = ROCA[q + 2]; d[o + 3] = 255; } };
     /* Techo en arco y piso en escalinata */
     const hueco = cols.map(([x, w], i) => {
       const u = x + w / 2, l = Math.abs(u - CX);
-      const techo = 226 + (l / 300) ** 2 * 104 + puntas.reduce((t, [px, alto, a]) => t + alto * Math.max(0, 1 - Math.abs(u - px) / a) ** 1.1, 0) + (azar(i, 10) - .5) * 3;
-      const escalon = [[25, 374], [48, 387], [76, 401], [110, 417], [154, 433], [186, 449], [214, 436], [250, 412], [999, 396]].find(([a]) => l < a)[1];
+      const techo = 244 + Math.min(l / 192, 1) ** 2 * 104 + Math.max(0, l - 192) * .14 + puntas.reduce((t, [px, alto, a]) => t + alto * Math.max(0, 1 - Math.abs(u - px) / a) ** 1.1, 0) + (azar(i, 10) - .5) * 3;
+      const escalon = [[25, 373], [50, 386], [78, 401], [114, 417], [157, 433], [204, 412], [248, 404], [999, 392]].find(([a]) => l < a)[1];
       const piso = escalon + (azar(i, 15) - .5) * 2;
       return [Math.round(techo), Math.round(piso)];
+    });
+    /* Cada ámbar se apoya en su escalón o cuelga de su punta */
+    AMBARES.forEach(a => {
+      if (a.forma === "tesoro") return;
+      const [techo, piso] = hueco[cols.findIndex(([x, w]) => a.x < x + w)];
+      a.y = Math.round(a.forma === "gota" ? techo + a.s * .1 : piso - a.s * .1);
     });
     const libre = (i, y) => hueco[i] && y >= hueco[i][0] && y < hueco[i][1];
     const filas = [0]; for (let c = 0; filas.at(-1) < ALTO; c++) filas.push(filas.at(-1) + 14 + (azar(c, 10) * 12 | 0));
@@ -99,16 +105,10 @@
       }
     });
     gf.putImageData(datos, 0, 0);
-    /* La última vagoneta, que llegó hasta acá */
-    const pieza = (x, y, w, h, v) => { gf.fillStyle = color(ROCA, v + Math.min(luz(x, y), 1) * .2); gf.fillRect(x, y, w, h); };
-    pieza(478, 393, 122, 1, .56); pieza(478, 394, 122, 1, .36); for (let x = 480; x < 600; x += 7) pieza(x, 395, 4, 2, .42);
-    for (let j = 0; j < 7; j++) pieza(506 + (j / 3 | 0), 383 + j, 18 - (j / 3 | 0) * 2, 1, j ? .5 - j * .02 : .62);
-    pieza(509, 390, 4, 3, .3); pieza(517, 390, 4, 3, .3); [[508, 381, 4], [513, 380, 4], [518, 381, 4]].forEach(([x, y, w], j) => pieza(x, y, w, 3, .42 + j * .05));
-    pieza(527, 376, 1, 17, .54); gf.fillStyle = "#ffc673"; gf.fillRect(526, 378, 3, 3);
 
     const gemas = AMBARES.map(tallar).reverse(), r = semilla(1017);
     const rayos = partir(0, ANCHO, 4, .1).filter(([x]) => Math.abs(x - CX) < 50).map(([x, w], i) => [x, w, azar(i, 9) * TAU, .3 + azar(i, 10) * .5, Math.exp(-(((x + w / 2 - CX) / 25) ** 2)) * (.45 + .55 * azar(i, 11))]);
-    const polvo = Array.from({ length: 60 }, () => { const i = r() * cols.length | 0; return [cols[i][0] + r() * cols[i][1] | 0, ...hueco[i], r(), r()]; });
+    const polvo = Array.from({ length: 46 }, () => { const i = r() * cols.length | 0; return [cols[i][0] + r() * cols[i][1] | 0, ...hueco[i], r(), r()]; });
 
     const dibujar = t => {
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
