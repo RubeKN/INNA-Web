@@ -88,20 +88,14 @@
 /* El arte va enmarcado: esquinas redondeadas y aire alrededor */
 .hero > .mosaico { inset: var(--nav-h) var(--marco) var(--marco); border-radius: var(--r-marco); }
 .closing > .mosaico { inset: 0 var(--marco); border-radius: var(--r-panel); }
-/* Cada recuadro es una ventana: sin reborde, sólo la sombra del hueco cae sobre el paisaje, que está atrás */
-:root { --ventana-marco: inset 0 26px 34px -20px rgb(4 5 10 / .85), inset 22px 0 30px -22px rgb(4 5 10 / .7), inset -22px 0 30px -22px rgb(4 5 10 / .7); }
-.mosaico::after, .franja::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--ventana-marco); pointer-events: none; }
-.mosaico[data-mosaico="valle"]::after { content: none; }      /* la portada va sin sombra */
-/* El paisaje está lejos: al bajar, el marco pasa y el fondo se mueve menos. --lejos es cuánto se queda atrás.
+/* Cada recuadro es una ventana, sin reborde ni sombra. El paisaje está lejos: al bajar, el marco pasa y el fondo se mueve menos. --lejos es cuánto se queda atrás.
    Con "menos movimiento", o si el navegador no lo soporta, queda quieto */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .mosaico, .franja { --lejos: .1; view-timeline: --ventana block; }
     .mosaico > canvas, .franja > img { animation: detras linear both; animation-timeline: --ventana; animation-range: cover; }
     /* Margen de más, para que nunca se vea dónde termina el paisaje */
-    [data-cueva] > canvas { scale: 1.18; }
     .closing > [data-mosaico] > canvas { scale: 1.06; }
-    @media (max-width: 959.98px) { .tramo > .mosaico { --lejos: .025; } .tramo > .mosaico > canvas { scale: 1.05; } }      /* texto a todo el ancho: la roca no lo pisa */
     .hero > .mosaico > canvas { animation-name: detras-portada; animation-timeline: scroll(root); animation-range: 0 200vh; }
   }
 }
@@ -364,14 +358,31 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 
 /* ---------- 13. Recorrido de Inicio ----------
-   Cada panel es una caverna que dibuja js/cuevas.js: el texto va en el hueco. La roca se entibia al bajar
-   y el cierre termina en el ámbar grande. La línea de la izquierda los une. Sin JavaScript, colores lisos. */
+   El paisaje está siempre atrás, fijo en la pantalla, y las secciones le pasan por encima como paneles lisos.
+   Cada panel toma el color siguiente de la paleta, de frío a caliente. */
 
-/* Las cavernas (js/cuevas.js). Los ámbares y la roca van a un píxel por píxel de CSS: es pixel art */
-[data-cueva] canvas { image-rendering: pixelated; }
-.galeria { position: relative; isolation: isolate; height: 400px; margin: 44px var(--marco) 0; }
-.galeria > .mosaico, .tramo > .mosaico { border-radius: var(--r-panel); }
-html:not(.js) :is(.galeria, [data-cueva], [data-tesoro]) { display: none; }
+/* Cada escena ocupa el hueco entre dos paneles y la mitad de cada uno: el cambio queda tapado.
+   clip-path recorta al hijo fijo, así cada una se ve sólo en su zona */
+.ruta { --hueco: 56svh; position: relative; isolation: isolate; display: grid; grid-template-rows: repeat(5, var(--hueco) auto auto); }
+.paisaje { position: relative; z-index: 0; grid-column: 1; clip-path: inset(0); }
+.paisaje:nth-of-type(1) { grid-row: 1 / 3; }
+.paisaje:nth-of-type(2) { grid-row: 3 / 6; }
+.paisaje:nth-of-type(3) { grid-row: 6 / 9; }
+.paisaje:nth-of-type(4) { grid-row: 9 / 12; }
+.paisaje:nth-of-type(5) { grid-row: 12 / 16; }
+.paisaje > .mosaico { position: fixed; inset: 0; }
+.paisaje canvas { --px: max(100vw / 480, 118lvh / 460); inset: 50% auto auto 50%; width: calc(480 * var(--px)); height: calc(460 * var(--px)); transform: translate(-50%, -50%); image-rendering: pixelated; }
+/* Entre escena y escena se apaga hacia el color de la página; pasa detrás de los paneles */
+.paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 150px calc(100% - 150px), var(--granito)); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .paisaje { view-timeline: --zona block; }
+    .paisaje > .mosaico > canvas { animation: bajar linear both; animation-timeline: --zona; animation-range: cover; }
+  }
+}
+@keyframes bajar { from { translate: 0 8vh; } to { translate: 0 -8vh; } }
+html:not(.js) .ruta { --hueco: var(--marco); }
+html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
 .closing-tesoro { padding-block: 84px 330px; }
@@ -379,15 +390,13 @@ html:not(.js) :is(.galeria, [data-cueva], [data-tesoro]) { display: none; }
 .closing-tesoro > .mosaico { opacity: 1 !important; border-radius: 0 0 var(--r-marco) var(--r-marco); }
 .closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
 .closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .8) 10%, rgb(11 15 24 / .36) 24%, rgb(11 15 24 / 0) 38%); }
-.closing-tesoro > .mosaico::after { content: ""; position: absolute; z-index: 1; inset: 30% 0 0; border-radius: inherit; box-shadow: var(--ventana-marco); mask-image: linear-gradient(transparent, #000 60%); }
-.ruta { --riel: 30px; --sangria: 30px; position: relative; isolation: isolate; display: grid; gap: var(--marco); margin: var(--marco) var(--marco) 0; }
-.tramo { position: relative; overflow: clip; border-radius: var(--r-panel); }
-html:not(.js) .tramo { background: var(--fondo); }
-.tramo-web { --fondo: var(--campo); }
-.tramo-sistemas { --fondo: var(--penumbra); }
-.tramo-auto { --fondo: var(--violeta); }
-.tramo-proceso { --fondo: var(--lila); }
-.tramo-equipo { --fondo: #8c4649; }           /* Terracota de la paleta (#b05957), más honda para que el texto se lea */
+.ruta { --riel: 30px; --sangria: 30px; }
+.tramo { position: relative; z-index: 1; grid-column: 1; margin-inline: var(--marco); overflow: clip; border-radius: var(--r-panel); background: var(--fondo); }
+.tramo-web { grid-row: 2 / 4; --fondo: var(--campo); }
+.tramo-sistemas { grid-row: 5 / 7; --fondo: var(--penumbra); }
+.tramo-auto { grid-row: 8 / 10; --fondo: var(--violeta); }
+.tramo-proceso { grid-row: 11 / 13; --fondo: var(--lila); }
+.tramo-equipo { grid-row: 14 / 16; --fondo: #8c4649; }           /* Terracota de la paleta (#b05957), más honda para que el texto se lea */
 .tramo > .container { padding: 64px 20px 0; }
 
 .tramo-copy { position: relative; padding-left: var(--sangria); }
@@ -400,7 +409,7 @@ html:not(.js) .tramo { background: var(--fondo); }
 .mas .icon { display: inline-block; margin-left: .2em; vertical-align: baseline; }
 @media (hover: hover) { .mas:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; } }
 
-/* La línea, una parada por panel y la franja que baja con la página */
+/* En cada panel, la línea con su parada y la franja que baja con la página */
 .ruta-linea { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(var(--riel) - 10px - 8px); width: 16px; overflow: clip; pointer-events: none; }
 .ruta-linea::before { content: ""; position: absolute; inset: 0 6px; background: rgb(255 240 211 / .13); }
 .ruta-linea i {
@@ -430,7 +439,7 @@ html:not(.js) .tramo { background: var(--fondo); }
 }
 
 /* Ventana con el ejemplo: apoya en el borde de abajo del panel y tapa la línea */
-.ventana, .tramo .team { position: relative; z-index: 1; margin-top: 64px; }
+.ventana, .tramo .team { position: relative; z-index: 1; margin-top: 44px; }
 .ventana { margin-inline: -10px; overflow: hidden; border: 1px solid var(--linea-suave); border-bottom: 0; border-radius: var(--r-tarjeta) var(--r-tarjeta) 0 0; background: var(--ventana); }
 
 /* Desarrollo web: el mismo sitio en dos pantallas. Las medidas salen del ancho de la ventana */
@@ -480,7 +489,7 @@ html:not(.js) .tramo { background: var(--fondo); }
 
 @media (min-width: 960px) {
   .ruta { --riel: calc(var(--margen) + 8 * var(--u)); --sangria: calc(92 * var(--u)); }
-  .galeria { height: calc(620 * var(--u)); margin-top: calc(56 * var(--u)); }
+  .ruta { --hueco: 68svh; }
   /* Apaisado: entra completo en una pantalla. --k acompaña el ancho de la escena */
   .closing-tesoro { --k: max(var(--u), 100vw / 1440); padding-block: calc(54 * var(--u)) calc(486 * var(--k)); }
   .closing-tesoro .closing-copy h2 { font-size: calc(47 * var(--u)); line-height: 1.1; }

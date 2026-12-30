@@ -34,13 +34,13 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=75" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=75" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=75">
+  <link rel="icon" href="/img/favicon.png?v=76" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=76" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=76">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/mosaico/franjas-tandil.png" as="image">
-  <link rel="stylesheet" href="/css/styles.css?v=75">
-  <link rel="stylesheet" href="/css/rubeka.css?v=75">
+  <link rel="stylesheet" href="/css/styles.css?v=76">
+  <link rel="stylesheet" href="/css/rubeka.css?v=76">
   <script>
     (function (d) {
       d.classList.add("js");
@@ -126,21 +126,23 @@
       <li><strong>Primera reunión</strong> Sin costo ni compromiso</li>
     </ul>
 
-    <!-- La tierra por dentro: sigue la imagen de la portada hacia abajo. La dibuja js/cuevas.js -->
-    <div class="galeria" aria-hidden="true"><div class="mosaico" data-cueva="galeria"></div></div>
 
-    <!-- Recorrido: cada sección pasa dentro de una caverna y la roca se entibia al bajar, hasta el ámbar del cierre.
-         La línea las une y la franja de color baja con la página (sólo CSS) -->
+    <!-- Recorrido: el paisaje queda fijo atrás (js/cuevas.js) y las secciones le pasan por encima.
+         Cada sección toma el color siguiente de la paleta, de frío a caliente. Sin JavaScript no hay paisaje -->
     <div class="ruta">
-      <div class="ruta-linea" aria-hidden="true"><i></i></div>
+      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="pozo"></div></div>
+      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="lago"></div></div>
+      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="abismo"></div></div>
+      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="sala"></div></div>
+      <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="terrazas"></div></div>
 
       <section class="tramo tramo-web" aria-labelledby="t-web">
-        <div class="mosaico" data-cueva="web" aria-hidden="true"></div>
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Desarrollo web</p>
             <h2 class="h2" id="t-web">Un sitio que se acomoda<br> a cada pantalla<span class="punto">.</span></h2>
-            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a></p>
+            <p>Tu negocio abierto también cuando cerrás, con un sitio que carga rápido y se entiende en el celular. Sitios, tiendas online y landing pages. <a class="mas" href="/servicios#desarrollo-web">Ver desarrollo web <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a></p>
           </div>
           <div class="ventana ventana-sitio reveal" role="img" aria-label="Un mismo sitio de ejemplo en una computadora y en un celular">
             <div class="sitio">
@@ -158,12 +160,12 @@
       </section>
 
       <section class="tramo tramo-sistemas" aria-labelledby="t-sistemas">
-        <div class="mosaico" data-cueva="sistemas" aria-hidden="true"></div>
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Sistemas de gestión</p>
             <h2 class="h2" id="t-sistemas">Toda la operación<br> en un solo lugar<span class="punto">.</span></h2>
-            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a></p>
+            <p>Pedidos, stock, clientes y turnos en un mismo sistema, al día y a mano para el equipo. <a class="mas" href="/servicios#sistemas">Ver sistemas <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a></p>
           </div>
           <div class="ventana ventana-pedidos reveal">
             <table class="orders">
@@ -181,12 +183,12 @@
       </section>
 
       <section class="tramo tramo-auto" aria-labelledby="t-auto">
-        <div class="mosaico" data-cueva="auto" aria-hidden="true"></div>
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Automatización</p>
             <h2 class="h2" id="t-auto">Que lo repetitivo<br> se haga solo<span class="punto">.</span></h2>
-            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a></p>
+            <p>Lo que hacés todos los días pasa sin que tengas que acordarte: avisos, planillas y mensajes. <a class="mas" href="/servicios#automatizacion">Ver automatización <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a></p>
           </div>
           <ol class="ventana ventana-cadena reveal" aria-label="Ejemplo de una automatización">
             <li><small>Cuando</small>Entra un pedido</li>
@@ -197,12 +199,12 @@
       </section>
 
       <section class="tramo tramo-proceso" aria-labelledby="t-proceso">
-        <div class="mosaico" data-cueva="proceso" aria-hidden="true"></div>
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Cómo trabajamos</p>
             <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto<span class="punto">.</span></h2>
-            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a></p>
+            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a></p>
           </div>
           <ol class="ventana etapas reveal">
             <li><span>01</span><h3>Escuchamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
@@ -215,12 +217,12 @@
 
       <!-- Equipo: los integrantes salen de js/data/equipo.js -->
       <section class="tramo tramo-equipo" aria-labelledby="t-equipo">
-        <div class="mosaico" data-cueva="equipo" aria-hidden="true"></div>
+        <div class="ruta-linea" aria-hidden="true"><i></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Quiénes somos</p>
             <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código<span class="punto">.</span></h2>
-            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a></p>
+            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a></p>
           </div>
           <div class="team reveal" data-equipo></div>
         </div>
@@ -249,11 +251,11 @@
       <div class="footer-avisos">
         <div class="footer-aviso">
           <p>¿No sabés por dónde empezar? Contanos y te orientamos.</p>
-          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a>
+          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a>
         </div>
         <div class="footer-aviso">
           <p>Lo que vamos haciendo lo mostramos en Instagram.</p>
-          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=75#flecha"/></svg></a>
+          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=76#flecha"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
@@ -289,21 +291,21 @@
       </div>
       <div class="footer-bottom">
         <span>Desde las sierras. Conectamos ideas y negocios.</span>
-        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=75#arriba"/></svg></a>
+        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=76#arriba"/></svg></a>
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=75#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=75#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=76#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=76#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=75" defer></script>
-  <script src="/js/data/equipo.js?v=75" defer></script>
-  <script src="/js/main.js?v=75" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="/js/mosaico.js?v=75" defer></script>
-  <script src="/js/cuevas.js?v=75" defer></script>
-  <script src="/js/tesoro.js?v=75" defer></script>
-  <script src="/js/tienda.js?v=75" defer></script>
+  <script src="/js/data/contacto.js?v=76" defer></script>
+  <script src="/js/data/equipo.js?v=76" defer></script>
+  <script src="/js/main.js?v=76" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/mosaico.js?v=76" defer></script>
+  <script src="/js/cuevas.js?v=76" defer></script>
+  <script src="/js/tesoro.js?v=76" defer></script>
+  <script src="/js/tienda.js?v=76" defer></script>
 </body>
 </html>
