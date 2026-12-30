@@ -519,6 +519,9 @@ html:not(.js) .tramo { background: var(--fondo); }
 
 .hero-home { --t: min(12px, 3.1vw); --alto: calc(51.5 * var(--t)); }
 .hero-home > .mosaico { bottom: calc(var(--alto) - 60px); }
+/* La imagen no tiene borde de abajo: llega entera hasta su límite y ahí se esfuma en un trayecto corto, detrás del recuadro */
+.hero-home:not(.hero-lost) > .mosaico { margin-bottom: calc(-6.5 * var(--t)); padding-bottom: calc(6.5 * var(--t)); border-radius: var(--r-marco) var(--r-marco) 0 0; }
+.hero-home:not(.hero-lost) > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: calc(8 * var(--t)); background: linear-gradient(rgb(11 15 24 / 0), rgb(11 15 24 / .5) 45%, rgb(11 15 24 / .9) 75%, rgb(11 15 24) 96%); }
 .demo { padding-bottom: calc(2.2 * var(--t)); }
 html:not(.js) .demo { display: none; }
 html:not(.js) .hero-home { padding-bottom: 260px; }
