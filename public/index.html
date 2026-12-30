@@ -34,13 +34,13 @@
     "sameAs": ["https://instagram.com/estudio.inna"]
   }
   </script>
-  <link rel="icon" href="/img/favicon.png?v=80" sizes="512x512" type="image/png">
-  <link rel="icon" href="/img/favicon.svg?v=80" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=80">
+  <link rel="icon" href="/img/favicon.png?v=81" sizes="512x512" type="image/png">
+  <link rel="icon" href="/img/favicon.svg?v=81" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=81">
   <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/img/mosaico/franjas-tandil.png" as="image">
-  <link rel="stylesheet" href="/css/styles.css?v=80">
-  <link rel="stylesheet" href="/css/rubeka.css?v=80">
+  <link rel="stylesheet" href="/css/styles.css?v=81">
+  <link rel="stylesheet" href="/css/rubeka.css?v=81">
   <script>
     (function (d) {
       d.classList.add("js");
@@ -132,12 +132,11 @@
     <div class="ruta">
       <!-- Qué te frena: se elige un problema y se ve la solución (js/problemas.js). Todos los datos son de muestra -->
       <section class="tramo tramo-frena" aria-labelledby="t-frena">
-        <div class="ruta-linea" aria-hidden="true"><i><u></u></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Qué hacemos</p>
             <h2 class="h2" id="t-frena">Contanos qué te frena,<br> lo resolvemos a medida</h2>
-            <p>Cada negocio trabaja distinto. Partimos de cómo lo hacés hoy y armamos lo que te falta, desde cero. <a class="mas" href="/servicios">Ver servicios <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=80#flecha"/></svg></a></p>
+            <p>Cada negocio trabaja distinto. Partimos de cómo lo hacés hoy y armamos lo que te falta, desde cero. <a class="mas" href="/servicios">Ver servicios <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=81#flecha"/></svg></a></p>
           </div>
 
           <div class="ventana frena reveal" data-problemas data-n="0">
@@ -151,25 +150,25 @@
               <div class="problemas" role="tablist" aria-label="¿Qué te está frenando?" aria-orientation="vertical">
                 <div class="problema problema-web is-activo">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.6 3.8 5.600 3.8 9s-1.200 6.400-3.8 9c-2.6-2.600-3.8-5.600-3.8-9S9.400 5.600 12 3z"/></svg>
-                  <button type="button" role="tab" id="p-web" aria-controls="s-web" aria-selected="true">No me encuentran en internet</button>
+                  <button type="button" role="tab" id="p-web" data-corto="Sitio web" aria-controls="s-web" aria-selected="true">No me encuentran en internet</button>
                   <a href="/servicios#desarrollo-web">Ver desarrollo web</a>
                   <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.200l2.800 2.800L16 9.500M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Con un sitio propio</p>
                 </div>
                 <div class="problema problema-sistema">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>
-                  <button type="button" role="tab" id="p-sistema" aria-controls="s-sistema" aria-selected="false" tabindex="-1">Anoto todo en cuadernos y planillas</button>
+                  <button type="button" role="tab" id="p-sistema" data-corto="Sistema" aria-controls="s-sistema" aria-selected="false" tabindex="-1">Anoto todo en cuadernos y planillas</button>
                   <a href="/servicios#sistemas">Ver sistemas</a>
                   <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.200l2.800 2.800L16 9.500M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Con un sistema a medida</p>
                 </div>
                 <div class="problema problema-agenda">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>
-                  <button type="button" role="tab" id="p-agenda" aria-controls="s-agenda" aria-selected="false" tabindex="-1">Se me pasan los turnos</button>
+                  <button type="button" role="tab" id="p-agenda" data-corto="Turnos" aria-controls="s-agenda" aria-selected="false" tabindex="-1">Se me pasan los turnos</button>
                   <a href="/servicios#sistemas">Ver sistemas</a>
                   <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.200l2.800 2.800L16 9.500M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Con una agenda que avisa</p>
                 </div>
                 <div class="problema problema-auto">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/></svg>
-                  <button type="button" role="tab" id="p-auto" aria-controls="s-auto" aria-selected="false" tabindex="-1">Repito lo mismo todos los días</button>
+                  <button type="button" role="tab" id="p-auto" data-corto="Automático" aria-controls="s-auto" aria-selected="false" tabindex="-1">Repito lo mismo todos los días</button>
                   <a href="/servicios#automatizacion">Ver automatización</a>
                   <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.200l2.800 2.800L16 9.500M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Con una tarea automática</p>
                 </div>
@@ -243,7 +242,12 @@
           </ul>
           <div class="frena-pie">
             <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c0-4-5-3-5-8M12 14c0-4 5-3 5-8M4 8l3-3 3 3M14 8l3-3 3 3"/></svg>¿No sabés cuál necesitás?</p>
-            <a class="btn btn-line" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos por WhatsApp</a>
+            <ul>
+              <li><a href="https://wa.me/5492494371168" data-wa="dudas" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="/img/iconos.svg?v=81#whatsapp"/></svg></a></li>
+              <li><a href="mailto:INNA.tandil@gmail.com" data-email aria-label="Mandanos un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm.4 2.600v1.900l7.600 4.700 7.600-4.700V7.600L12 12.300z"/></svg></a></li>
+              <li><a href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram aria-label="Instagram de INNA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3zM12 7.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 2a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zM17 5.800a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a></li>
+              <li><a href="/contacto" aria-label="Ir al formulario de contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8.500L20 7.500V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 9v2h8v-2zm0 4v2h5v-2zm5.500-11.500V9H19z"/></svg></a></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -252,34 +256,145 @@
       <div class="paisaje" aria-hidden="true"><div class="mosaico" data-cueva="terrazas"></div></div>
 
       <section class="tramo tramo-proceso" aria-labelledby="t-proceso">
-        <div class="ruta-linea" aria-hidden="true"><i><u></u></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Cómo trabajamos</p>
-            <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto<span class="punto">.</span></h2>
-            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=80#flecha"/></svg></a></p>
+            <h2 class="h2" id="t-proceso">Siempre sabés en qué<br> punto está tu proyecto</h2>
+            <p>Cuatro etapas, desde la primera charla hasta después de publicar. <a class="mas" href="/como-trabajamos">Ver cómo trabajamos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=81#flecha"/></svg></a></p>
           </div>
-          <ol class="ventana etapas reveal">
-            <li><span>01</span><h3>Escuchamos</h3><p>Nos contás cómo trabajás hoy y qué te frena.</p></li>
-            <li><span>02</span><h3>Diseñamos</h3><p>Ves una propuesta clara antes de decidir.</p></li>
-            <li><span>03</span><h3>Desarrollamos</h3><p>Te mostramos avances reales mientras lo construimos.</p></li>
-            <li><span>04</span><h3>Acompañamos</h3><p>Publicamos, te enseñamos a usarlo y seguimos cerca.</p></li>
-          </ol>
+          <div class="ventana frena frena-etapas reveal" data-problemas data-n="0">
+            <div class="frena-barra" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="frena-perfil"><circle cx="12" cy="12" r="12"/><path d="M12 6.200a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400zM6 18.300c.7-2.700 3-4.100 6-4.100s5.300 1.400 6 4.100z"/></svg>
+              <i>/</i><span>tu proyecto</span><i>/</i><b data-nombre>Escuchamos</b>
+              <u></u>
+            </div>
+            <div class="lienzo">
+              <div class="problemas" role="tablist" aria-label="Etapas de un proyecto">
+                <div class="problema is-activo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>
+                  <button type="button" role="tab" id="p-charla" aria-controls="s-charla" aria-selected="true">Escuchamos</button>
+                  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Una primera charla</p>
+                </div>
+                <div class="problema">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg>
+                  <button type="button" role="tab" id="p-propuesta" aria-controls="s-propuesta" aria-selected="false" tabindex="-1">Diseñamos</button>
+                  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Una propuesta clara</p>
+                </div>
+                <div class="problema">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+                  <button type="button" role="tab" id="p-avance" aria-controls="s-avance" aria-selected="false" tabindex="-1">Desarrollamos</button>
+                  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Avances para probar</p>
+                </div>
+                <div class="problema">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 2.500-6 2.500"/></svg>
+                  <button type="button" role="tab" id="p-cerca" aria-controls="s-cerca" aria-selected="false" tabindex="-1">Acompañamos</button>
+                  <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Seguimos cerca</p>
+                </div>
+              </div>
+              <div class="bajada" aria-hidden="true"></div>
+              <div class="pantallas">
+                <div class="pantalla pantalla-etapa" role="tabpanel" id="s-charla" aria-labelledby="p-charla">
+                  <div class="etapa-texto"><small>Paso 1 de 4</small><h3>Escuchamos</h3><p>Charlamos sobre tu negocio, tus objetivos y lo que necesitás, para entender bien qué vamos a construir.</p></div>
+                  <div class="etapa-ficha">
+                    <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><b>Primera charla</b><span>De muestra</span></p>
+                    <ul><li><small>Cómo trabajan hoy</small><b>Anotan los pedidos en papel</b></li><li><small>Qué los frena</small><b>Se pierden pedidos los fines de semana</b></li><li><small>Qué necesitan</small><b>Ver todos los pedidos en un solo lugar</b></li></ul>
+                  </div>
+                  <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span><b>Qué te llevás:</b> Una primera reunión sin costo y sin compromiso.</span></p>
+                </div>
+                <div class="pantalla pantalla-etapa" role="tabpanel" id="s-propuesta" aria-labelledby="p-propuesta" hidden>
+                  <div class="etapa-texto"><small>Paso 2 de 4</small><h3>Diseñamos</h3><p>Te enviamos una propuesta con alcance, tiempos y costo definidos antes de empezar. Sin sorpresas.</p></div>
+                  <div class="etapa-ficha">
+                    <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><b>Propuesta</b><span>De muestra</span></p>
+                    <ul><li><small>Alcance</small><b>Sitio y panel de pedidos</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Definido</span></li><li><small>Tiempos</small><b>Por etapas, con fechas</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Definido</span></li><li><small>Costo</small><b>Cerrado antes de empezar</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Definido</span></li></ul>
+                  </div>
+                  <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span><b>Qué te llevás:</b> Todo claro antes de decidir.</span></p>
+                </div>
+                <div class="pantalla pantalla-etapa" role="tabpanel" id="s-avance" aria-labelledby="p-avance" hidden>
+                  <div class="etapa-texto"><small>Paso 3 de 4</small><h3>Desarrollamos</h3><p>Te mostramos avances reales a medida que trabajamos, y ajustamos lo que haga falta en el camino.</p></div>
+                  <div class="etapa-ficha">
+                    <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><b>Avances</b><span>De muestra</span></p>
+                    <ul><li><small>Portada</small><b>Ya la podés probar</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo</span><i style="--n: 100%"></i></li><li><small>Pedidos</small><b>Con el cambio que pediste</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo</span><i style="--n: 100%"></i></li><li><small>Panel</small><b>Lo ves esta semana</b><span class="falta">En curso</span><i style="--n: 60%"></i></li></ul>
+                  </div>
+                  <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span><b>Qué te llevás:</b> Avances para ver, probar y opinar.</span></p>
+                </div>
+                <div class="pantalla pantalla-etapa" role="tabpanel" id="s-cerca" aria-labelledby="p-cerca" hidden>
+                  <div class="etapa-texto"><small>Paso 4 de 4</small><h3>Acompañamos</h3><p>Publicamos tu proyecto, te enseñamos a administrarlo y seguimos cerca para lo que necesites.</p></div>
+                  <div class="etapa-ficha">
+                    <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 2.500-6 2.500"/></svg><b>Después de publicar</b><span>De muestra</span></p>
+                    <ul><li><small>Tu sitio</small><b>Publicado</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>En línea</span></li><li><small>Cómo se usa</small><b>Lo vimos juntos</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hecho</span></li><li><small>Una consulta</small><b>¿Cómo cambio un precio?</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Respondida</span></li></ul>
+                  </div>
+                  <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span><b>Qué te llevás:</b> Tu proyecto funcionando y alguien a quien escribirle.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="puntos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg><h3>Sin compromiso</h3><p>La primera reunión no tiene costo.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12c2.500-4.300 5.700-6.500 9.500-6.500s7 2.200 9.500 6.500c-2.500 4.300-5.700 6.500-9.500 6.500S5 16.300 2.500 12zM12 9.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400z"/></svg><h3>Avances a la vista</h3><p>Ves tu proyecto mientras lo construimos.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 2.500-6 2.500"/></svg><h3>Seguimos después</h3><p>Publicamos, te enseñamos a usarlo y seguimos cerca.</p></li>
+          </ul>
+          <div class="frena-pie">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c0-4-5-3-5-8M12 14c0-4 5-3 5-8M4 8l3-3 3 3M14 8l3-3 3 3"/></svg>¿Tenés un proyecto en mente?</p>
+            <ul>
+              <li><a href="https://wa.me/5492494371168" data-wa="general" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="/img/iconos.svg?v=81#whatsapp"/></svg></a></li>
+              <li><a href="mailto:INNA.tandil@gmail.com" data-email aria-label="Mandanos un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm.4 2.600v1.900l7.600 4.700 7.600-4.700V7.600L12 12.300z"/></svg></a></li>
+              <li><a href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram aria-label="Instagram de INNA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3zM12 7.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 2a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zM17 5.800a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a></li>
+              <li><a href="/contacto" aria-label="Ir al formulario de contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8.500L20 7.500V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 9v2h8v-2zm0 4v2h5v-2zm5.500-11.500V9H19z"/></svg></a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- Equipo: los integrantes salen de js/data/equipo.js -->
       <section class="tramo tramo-equipo" aria-labelledby="t-equipo">
-        <div class="ruta-linea" aria-hidden="true"><i><u></u></i></div>
         <div class="container">
           <div class="tramo-copy">
             <p class="etiqueta">Quiénes somos</p>
-            <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código<span class="punto">.</span></h2>
-            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=80#flecha"/></svg></a></p>
+            <h2 class="h2" id="t-equipo">Hablás directo con quien<br> escribe el código</h2>
+            <p>Somos <strong>Nahuel y Nico</strong>, estudiantes de Ingeniería en Sistemas. Como el equipo es chico, te explicamos cada decisión sin vueltas y seguimos cerca después de la entrega. <a class="mas" href="/quienes-somos">Conocé al equipo <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=81#flecha"/></svg></a></p>
           </div>
-          <div class="team reveal" data-equipo></div>
+          <div class="ventana frena frena-equipo reveal">
+            <div class="frena-barra" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="frena-perfil"><circle cx="12" cy="12" r="12"/><path d="M12 6.200a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400zM6 18.300c.7-2.700 3-4.100 6-4.100s5.300 1.400 6 4.100z"/></svg>
+              <i>/</i><span>INNA</span><i>/</i><b>Equipo</b>
+              <u></u>
+            </div>
+            <div class="lienzo">
+              <div class="nodo">
+                <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.500-5h13L20 9M4 9v11h16V9M4 9c0 2.500 4 2.500 4 0 0 2.500 4 2.500 4 0 0 2.500 4 2.500 4 0 0 2.500 4 2.500 4 0M10 20v-5h4v5"/></svg><b>Tu negocio</b></p>
+                <p>Nos contás cómo trabajás y qué te frena.</p>
+                <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Sin intermediarios</p>
+              </div>
+              <div class="hilo" aria-hidden="true"></div>
+              <div class="team" data-equipo></div>
+              <div class="hilo" aria-hidden="true"></div>
+              <div class="nodo">
+                <p class="nodo-cabeza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><b>Tu proyecto</b></p>
+                <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lo diseñamos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lo programamos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Te enseñamos a usarlo</li></ul>
+                <p class="nodo-pie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.2l2.8 2.8L16 9.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>Seguimos cerca</p>
+              </div>
+            </div>
+          </div>
+
+          <ul class="puntos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.700.9 2.700 2.700 3 5.500"/></svg><h3>Trato directo</h3><p>Hablás con quienes diseñan y programan tu proyecto.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z"/></svg><h3>De la carrera al proyecto</h3><p>Llevamos lo que aprendemos a proyectos reales.</p></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.500-5-6.500-8.300-6.500-11a6.500 6.500 0 0 1 13 0c0 2.700-2 6-6.500 11zM12 7.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600z"/></svg><h3>Somos de Tandil</h3><p>Cercanía local, ideas sin fronteras.</p></li>
+          </ul>
+          <div class="frena-pie">
+            <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.700.9 2.700 2.700 3 5.500"/></svg>Hablá con nosotros</p>
+            <ul>
+              <li><a href="https://wa.me/5492494371168" data-wa="general" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="/img/iconos.svg?v=81#whatsapp"/></svg></a></li>
+              <li><a href="mailto:INNA.tandil@gmail.com" data-email aria-label="Mandanos un email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm.4 2.600v1.900l7.600 4.700 7.600-4.700V7.600L12 12.300z"/></svg></a></li>
+              <li><a href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram aria-label="Instagram de INNA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.500 2.500h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3zM12 7.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 2a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400zM17 5.800a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a></li>
+              <li><a href="/contacto" aria-label="Ir al formulario de contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8.500L20 7.500V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 9v2h8v-2zm0 4v2h5v-2zm5.500-11.500V9H19z"/></svg></a></li>
+            </ul>
+          </div>
         </div>
       </section>
+      <!-- Una sola soga para todo el recorrido: el farol baja por los paneles y por delante del paisaje -->
+      <div class="ruta-linea" aria-hidden="true"><i><u></u></i></div>
     </div>
 
     <!-- Cierre -->
@@ -304,11 +419,11 @@
       <div class="footer-avisos">
         <div class="footer-aviso">
           <p>¿No sabés por dónde empezar? Contanos y te orientamos.</p>
-          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=80#flecha"/></svg></a>
+          <a class="footer-boton" href="https://wa.me/5492494371168" data-wa="dudas">Escribinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=81#flecha"/></svg></a>
         </div>
         <div class="footer-aviso">
           <p>Lo que vamos haciendo lo mostramos en Instagram.</p>
-          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=80#flecha"/></svg></a>
+          <a class="footer-boton" href="https://instagram.com/estudio.inna" target="_blank" rel="noopener noreferrer" data-instagram>Seguinos <svg class="icon icon-arrow" aria-hidden="true"><use href="/img/iconos.svg?v=81#flecha"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
@@ -344,22 +459,22 @@
       </div>
       <div class="footer-bottom">
         <span>Desde las sierras. Conectamos ideas y negocios.</span>
-        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=80#arriba"/></svg></a>
+        <a class="footer-boton" href="#arriba">Volver arriba <svg class="icon icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=81#arriba"/></svg></a>
         <span>© <span id="anio">2026</span> INNA, Tandil, Buenos Aires.</span>
       </div>
     </div>
   </footer>
 
-  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=80#arriba"/></svg></a>
-  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=80#whatsapp"/></svg></a>
+  <a class="to-top-btn" href="#arriba" aria-label="Volver arriba"><svg class="icon-up" aria-hidden="true"><use href="/img/iconos.svg?v=81#arriba"/></svg></a>
+  <a class="wa-float" href="/contacto" data-wa="general" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="/img/iconos.svg?v=81#whatsapp"/></svg></a>
 
-  <script src="/js/data/contacto.js?v=80" defer></script>
-  <script src="/js/data/equipo.js?v=80" defer></script>
-  <script src="/js/main.js?v=80" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="/js/mosaico.js?v=80" defer></script>
-  <script src="/js/problemas.js?v=80" defer></script>
-  <script src="/js/cuevas.js?v=80" defer></script>
-  <script src="/js/tesoro.js?v=80" defer></script>
-  <script src="/js/tienda.js?v=80" defer></script>
+  <script src="/js/data/contacto.js?v=81" defer></script>
+  <script src="/js/data/equipo.js?v=81" defer></script>
+  <script src="/js/main.js?v=81" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="/js/mosaico.js?v=81" defer></script>
+  <script src="/js/problemas.js?v=81" defer></script>
+  <script src="/js/cuevas.js?v=81" defer></script>
+  <script src="/js/tesoro.js?v=81" defer></script>
+  <script src="/js/tienda.js?v=81" defer></script>
 </body>
 </html>

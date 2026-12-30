@@ -1,10 +1,7 @@
-/* INNA · "¿Qué te está frenando?" en Inicio
-   Se elige un problema y al lado aparece la solución. Son pestañas: con el teclado se cambia con las flechas.
+/* INNA · Ventanas de Inicio en las que se elige una tarjeta: "¿Qué te está frenando?" y las etapas de Cómo trabajamos
+   Al elegir un problema, o una etapa, aparece su detalle. Son pestañas: con el teclado se cambia con las flechas.
    Sin JavaScript se ven todas las soluciones, una debajo de la otra. */
-(() => {
-  "use strict";
-  const caja = document.querySelector("[data-problemas]");
-  if (!caja) return;
+document.querySelectorAll("[data-problemas]").forEach(caja => {
   const botones = [...caja.querySelectorAll("[role=tab]")];
 
   const nombres = [...caja.querySelectorAll(".frena-barra li")];
@@ -12,7 +9,7 @@
   const elegir = (n, foco) => {
     caja.dataset.n = n;      // de qué tarjeta sale la línea punteada
     nombres.forEach((el, i) => el.classList.toggle("is-activo", i === n));
-    caja.querySelector("[data-nombre]").textContent = nombres[n].textContent;
+    caja.querySelector("[data-nombre]").textContent = botones[n].dataset.corto || botones[n].textContent;
     botones.forEach((b, i) => {
       const si = i === n;
       b.setAttribute("aria-selected", si);
@@ -33,4 +30,4 @@
       elegir((n + botones.length) % botones.length, true);
     });
   });
-})();
+});
