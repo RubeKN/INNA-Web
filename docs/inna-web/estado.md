@@ -143,6 +143,8 @@ Después de `npx skills add`, Cursor recibió Taste y Emil en `.agents/skills/`.
 - **Portada (30/12):** la imagen llega entera hasta su límite y se esfuma en un trayecto corto, detrás del recuadro (relleno de abajo del `.mosaico`). `?v=` a 66.
 - **Estudio de cuevas (30/12), sin integrar:** `docs/inna-web/cuevas/`. Diez tramos de una misma pared que encastran; roca única y oscura, énfasis sólo en agua, vapor y piedras. Elegido el tesoro; falta el resto. Se abre con un servidor en la raíz del repo.
 - **El tesoro (30/12):** el cierre de Inicio usa la escena elegida (`js/tesoro.js`), con fundido arriba y recuadro abajo. Reemplaza al ámbar facetado de `cuevas.js`. Apaisado, entra completo en una pantalla. Botones iguales a los de la portada. Título sin punto, más chico y arriba, con una sola frase abajo. `?v=` a 70.
+- **Ventanas (30/12):** cada recuadro de imagen tiene marco con sombra (`--ventana-marco`) y el paisaje queda atrás al bajar (`--lejos`, `view-timeline`, sin JavaScript). Donde no hay soporte queda quieto. `?v=` a 72.
+- **Pie de página (30/12):** nuevo en los 6 HTML: línea fina, dos avisos con botón (WhatsApp e Instagram), cinco columnas (Servicios, Páginas, Contacto, Nicolás, Nahuel) y fila final con "Volver arriba" al medio. Los botones flotantes se esconden al llegar a esa fila. `?v=` a 71.
 - **Antes de publicar:** esta rama sale de antes de los últimos cambios de `main` (versión del recorrido). Falta decidir qué se trae, poner el dominio `inna.com.ar` en las vistas previas y rehacer las imágenes de `img/og/`.
 - **Sin comprobar:** Safari, Firefox y celulares reales.
 

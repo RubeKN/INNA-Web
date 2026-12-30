@@ -92,6 +92,10 @@
     $$("[data-sin-flotante]").forEach(el => vigia.observe(el));
   }
 
+  /* En la última fila del pie ya están "Volver arriba" y los contactos: los dos flotantes sobran */
+  const fin = $(".footer-bottom");
+  if (fin) new IntersectionObserver(([e]) => document.body.classList.toggle("en-el-pie", e.isIntersecting)).observe(fin);
+
   /* Menú del celular */
   const menuAbierto = () => nav.classList.contains("is-open");
   const abrirMenu = abrir => {
