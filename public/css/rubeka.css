@@ -309,13 +309,13 @@
 /* ---------- 11. Tira y pasos ---------- */
 
 /* Grilla de líneas finas, de borde a borde */
-.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 72px var(--marco) 0; padding: 0; overflow: hidden; border-block: 1px solid var(--linea); list-style: none; }
-.tira li { margin: 0 0 -1px -1px; padding: 22px 14px; border: solid var(--linea); border-width: 0 0 1px 1px; color: var(--ceniza); font-size: var(--t-chico); line-height: 1.4; text-align: center; text-wrap: balance; }
-.tira strong { display: block; margin-bottom: 4px; color: var(--crema); font-size: max(1.0625rem, calc(20 * var(--u))); font-weight: 500; }
+.tira { display: grid; grid-template-columns: 1fr 1fr; margin: 44px var(--marco) 0; padding: 0; overflow: hidden; border-block: 1px solid var(--linea); list-style: none; }
+.tira li { margin: 0 0 -1px -1px; padding: 16px 12px; border: solid var(--linea); border-width: 0 0 1px 1px; color: var(--ceniza); font-size: max(.8125rem, calc(13.5 * var(--u))); line-height: 1.4; text-align: center; text-wrap: balance; }
+.tira strong { display: block; margin-bottom: 2px; color: var(--crema); font-size: max(.9375rem, calc(16.5 * var(--u))); font-weight: 500; }
 
 @media (min-width: 960px) {
-  .tira { grid-template-columns: repeat(4, 1fr); margin-top: calc(120 * var(--u)); }
-  .tira li { padding: calc(40 * var(--u)) calc(24 * var(--u)); }
+  .tira { grid-template-columns: repeat(4, 1fr); margin-top: calc(56 * var(--u)); }
+  .tira li { padding: calc(24 * var(--u)) calc(20 * var(--u)); }
 
   .section .steps { gap: 0; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--r-tarjeta); background: var(--ventana); }
   .section .step { padding: calc(30 * var(--u)) calc(28 * var(--u)) calc(34 * var(--u)); }
