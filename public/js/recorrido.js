@@ -20,7 +20,7 @@
      así sigue al dibujo aunque la sección se estire. Se mueve solo con transform. */
   const hilos = datos.hilos && datos.hilos[main.dataset.recorrido];
   if (hilos && !menosMovimiento.matches) {
-    const PLACAS = ".card, .panel, .form, .member-photo, .viewer-frame, .viewer-controls, .colaborador, .option span, .piedra";
+    const PLACAS = ".card, .panel, .form, .member-photo, .viewer-frame, .viewer-controls, .colaborador, .option span, .piedra, .ventana-vidrio";
     let gotas = [], placas = [], fin = 0, cuadro = 0, antes = 0;
 
     const medir = () => {
@@ -160,6 +160,24 @@
         nombre.textContent = trabajo ? trabajo.nombre : "Lugar para un proyecto";
         texto.textContent = trabajo ? trabajo.texto : "Se enciende cuando cargues uno real.";
         ficha.append(vidrio, nombre, texto);
+        /* con enlace: la dirección del sitio y la flecha, para que se vea que se puede abrir */
+        if (trabajo && trabajo.enlace) {
+          let sitio = trabajo.enlace;
+          try { sitio = new URL(trabajo.enlace).host.replace(/^www\./, ""); } catch (e) { /* queda la dirección tal cual */ }
+          const ir = document.createElement("span"), dir = document.createElement("span"), aviso = document.createElement("span");
+          ir.className = "ventana-enlace";
+          dir.textContent = sitio;
+          aviso.className = "sr-only";
+          aviso.textContent = " (abre en otra pestaña)";
+          const ns = "http://www.w3.org/2000/svg", flecha = document.createElementNS(ns, "svg"), uso = document.createElementNS(ns, "use");
+          const molde = $('use[href*="#flecha"]');
+          flecha.setAttribute("class", "icon icon-arrow");
+          flecha.setAttribute("aria-hidden", "true");
+          uso.setAttribute("href", molde ? molde.getAttribute("href") : "/img/iconos.svg#flecha");
+          flecha.append(uso);
+          ir.append(dir, flecha, aviso);
+          ficha.append(ir);
+        }
         return ficha;
       };
       lugar.replaceChildren(...items.map(armar), ...Array.from({ length: vacias }, () => armar(null)));

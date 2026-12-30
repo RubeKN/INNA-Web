@@ -20,6 +20,15 @@
 window.INNA = window.INNA || {};
 
 window.INNA.trabajos = {
-  visible: false,
-  lista: []
+  visible: true,
+  lista: [
+    {
+      nombre: "Cumbre",
+      texto: "Proyecto propio. Plan de carrera para Ingeniería de Sistemas: marcás lo que aprobaste y te dice qué cursar, qué rendir y cuándo terminás.",
+      imagen: "/img/trabajos/cumbre.webp",
+      alt: "Pantalla de Cumbre: el título «De acá a la cumbre», un fondo térmico y las materias aprobadas encendidas.",
+      enlace: "https://cumbre.inna.com.ar",
+      publicado: true
+    }
+  ]
 };

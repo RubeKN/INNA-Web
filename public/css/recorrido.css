@@ -159,6 +159,24 @@
 .ventana strong { display: block; margin-top: 28px; color: var(--marfil); font-size: var(--t-sub); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
 .ventana small { display: block; margin-top: 6px; color: rgb(255 241 220 / .88); font-size: max(1rem, calc(18 * var(--u))); line-height: 1.4; }
 @media (min-width: 600px) { .ventanas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(90 * var(--u)) calc(64 * var(--u)); } }
+/* La dirección del sitio, con la misma línea caliente que los enlaces de sección */
+.ventana-enlace { display: inline-flex; align-items: center; gap: .6em; margin-top: 16px; color: var(--ambar); font-size: max(.9375rem, calc(17 * var(--u))); font-weight: 500; }
+.ventana-enlace > span:first-child { padding-bottom: .26em; background: linear-gradient(90deg, var(--terracota), var(--ambar)) 0 100% / 100% 2px no-repeat; }
+.ventana-vidrio { transition: box-shadow 240ms var(--ease-out); }
+.ventana-vidrio img { transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  a.ventana:hover .ventana-vidrio { box-shadow: 0 0 0 1px rgb(255 205 134 / .95), 0 0 0 9px rgb(15 18 24 / .7), 0 0 0 10px rgb(255 205 134 / .6), 0 0 120px 10px rgb(232 102 73 / .6); }
+  a.ventana:hover .ventana-vidrio img { transform: scale(1.02); }
+  a.ventana:hover .icon-arrow { transform: translate(3px, -3px); }
+}
+a.ventana:focus-visible { outline: none; }
+a.ventana:focus-visible .ventana-vidrio { outline: 2px solid var(--ambar); outline-offset: 14px; }
+/* Un solo trabajo en el celular: la ventana va a la derecha, lejos del hilo de luz del fondo */
+@media (max-width: 599.98px) {
+  .ventanas:has(> .ventana:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .ventanas > .ventana:only-child { width: 68%; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .ventana-vidrio img { transition: none; } a.ventana:hover .ventana-vidrio img { transform: none; } }
 .recorrido #lista { padding-bottom: 250px; }
 @media (min-width: 960px) { .recorrido #lista { padding-bottom: calc(300 * var(--u)); } }
 
