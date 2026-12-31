@@ -368,27 +368,22 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 
 /* ---------- 13. Recorrido de Inicio ----------
-   Se alternan paneles de color y partes lisas sobre el fondo oscuro. La bajada por la cueva se ve sólo por dentro de los paneles. */
+   Se alternan paneles de color y partes lisas. Abajo de un panel sigue siempre el fondo oscuro; el único salto es la cueva. */
 
-/* Cada panel tiene su parte de la bajada: las escenas van una abajo de la otra y se funden roca con roca. Se mueve más lento que la página,
-   así se siente atrás: --largo es lo que hace falta para llegar al final a esa velocidad. En pantallas anchas alcanza con una escena */
 .ruta { position: relative; isolation: isolate; }
-.tramo:has(> .paisaje) { view-timeline: --bajada block; }
-.tramo > .paisaje ~ * { position: relative; z-index: 1; }
-.paisaje { position: absolute; z-index: 0; inset: 0; overflow: clip; container-type: size; }
-.descenso { --largo: 100cqh; --escenas: 2; --junta: 96; --px: max(100cqw / 600, var(--largo) / (575 * var(--escenas) - var(--junta) * (var(--escenas) - 1))); }
-.descenso > .mosaico { position: relative; inset: auto; width: 100%; height: calc(575 * var(--px)); margin: 0 0 calc(var(--junta) * var(--px) * -1); }
-.descenso > .mosaico + .mosaico { mask-image: linear-gradient(transparent, #000 calc(var(--junta) * var(--px))); }
-.descenso canvas { inset: 0 auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform: translateX(-50%); image-rendering: pixelated; }
-@media (min-width: 960px) { .descenso { --escenas: 1; } .descenso > .mosaico:first-child:not(:only-child) { display: none; } .descenso > .mosaico { mask-image: none !important; } }
-/* Nace del color de la página y vuelve a él antes del cierre */
+/* El salto: después de lo oscuro aparece la cueva, se queda quieta y el panel que sigue sube y la tapa */
+.salto { position: relative; view-timeline: --salto block; }
+.cueva { position: sticky; top: var(--nav-h); height: 62svh; margin-inline: var(--marco); overflow: clip; container-type: size; }
+.cueva::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / .55) 60px, rgb(11 15 24 / 0) 160px); }
+.cueva > .mosaico { --px: max(100cqw / 600, 100cqh / 270); inset: calc(50cqh - 250 * var(--px)) auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); margin-left: calc(-300 * var(--px)); }
+.cueva canvas { image-rendering: pixelated; }
+@media (max-width: 599.98px) { .cueva > .mosaico { margin-left: calc(-333 * var(--px)); } }      /* corrida, para que entren el brote y el ámbar */
+.salto > .tramo { z-index: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .descenso { --largo: calc(60cqh + 40lvh); animation: bajar linear both; animation-timeline: --bajada; animation-range: cover; }
-  }
+  @supports (animation-timeline: view()) { .cueva > .mosaico { animation: salto linear both; animation-timeline: --salto; animation-range: cover; } }
 }
-@keyframes bajar { from { translate: 0 -40lvh; } to { translate: 0 40cqh; } }
-html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
+@keyframes salto { from { translate: 0 calc(-12 * var(--px)); } to { translate: 0 calc(12 * var(--px)); } }
+html:not(.js) :is(.cueva, [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
 .closing-tesoro { padding-block: 84px 330px; }
@@ -396,14 +391,11 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro > .mosaico { opacity: 1 !important; border-radius: 0 0 var(--r-marco) var(--r-marco); }
 .closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
 .closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .8) 10%, rgb(11 15 24 / .36) 24%, rgb(11 15 24 / 0) 38%); }
-.tramo { position: relative; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); }
-/* El cuerpo de la sección tapa más; el pie, de la línea para abajo, deja ver mejor la cueva */
-.tramo > .container { background: rgb(from var(--fondo) r g b / .9); }
+.tramo { position: relative; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); background: var(--fondo); }
 .tramo-frena { margin-top: 44px; --fondo: var(--campo); }
-.tramo-proceso { --fondo: #3a2c42; }           /* Con la cueva atrás se ve #372a3f */
+.tramo-proceso { --fondo: #3a2c42; }           
 /* Las partes lisas van sobre el fondo oscuro de la página, de lado a lado, sin bordes */
 .tramo-liso { --fondo: var(--granito); margin-inline: 0; padding-inline: var(--marco); border: 0; border-radius: 0; }
-.tramo-liso > :is(.container, .frena-pie) { background: none; }
 .tramo > .container { padding: 64px 20px 0; }
 
 .tramo-copy { position: relative; z-index: 2; }
@@ -560,7 +552,7 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
 .puntos svg, .frena-pie p svg { width: 23px; height: 23px; fill: none; stroke: #f7f7f8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .puntos h3 { margin-top: 14px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
 .puntos p { max-width: 21em; margin-top: 4px; font-size: 1rem; color: var(--gris-panel); line-height: 1.5; text-wrap: pretty; }
-.frena-pie { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 20px 20px 48px; border-top: 1px solid rgb(255 255 255 / .15); background: rgb(from var(--fondo) r g b / .84); }
+.frena-pie { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 20px 20px 48px; border-top: 1px solid rgb(255 255 255 / .15); }
 .frena-pie p { display: flex; gap: 14px; align-items: center; font-size: 1.0625rem; font-weight: 500; }
 .frena-pie ul { display: flex; margin: 0 0 0 -10px; padding: 0; list-style: none; }
 .frena-pie a { display: grid; place-items: center; width: 46px; height: 46px; color: var(--gris-panel); transition: color .2s; }

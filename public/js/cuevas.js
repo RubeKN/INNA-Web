@@ -1,13 +1,11 @@
-/* INNA · el paisaje de fondo de Inicio
-   Detrás de las secciones está siempre la sierra por dentro, cada vez más hondo, hasta el tesoro del cierre (js/tesoro.js).
-   Es una sola bajada: las escenas van una abajo de la otra y se funden roca con roca (lo hace el CSS). Las secciones la tiñen y la opacan.
+/* INNA · la cueva del recorrido de Inicio
+   El único intermedio entre la portada y el tesoro del cierre (js/tesoro.js): se ve entre Todo conectado y Cómo trabajamos.
    Mismas reglas que la portada: columnas desparejas, franjas ordenadas y aire en recuadros (window.MOSAICO).
-   - La roca es siempre la misma y se oscurece hacia abajo.
-   - El color va sólo en el agua, el vapor y la luz que dejan cerca. El ámbar es la excepción: uno chico, y no en todas.
-   Las escenas se ven de lejos: mucho lugar y cosas chicas. Cada una mide 600 x 575 y el CSS la agranda sin suavizar. Lo importante va al medio: arriba y abajo hay roca
-   de más para las pantallas altas, y a los costados para las anchas.
+   - La roca es siempre la misma.
+   - El color va sólo en el agua y en la luz que deja cerca. El ámbar es la excepción: chico y a medio encender.
+   La escena mide 600 x 575 y el CSS la agranda sin suavizar. Lo importante va al medio: alrededor hay roca de más para cualquier pantalla.
    Se dibuja al acercarse, se mueve sólo a la vista y queda quieta con "menos movimiento".
-   Sale del estudio de docs/inna-web/cuevas/. */
+   Las escenas anteriores (pozo, lago, abismo, sala, terrazas y la bajada larga) están en la rama rubeka-propuestas. */
 (() => {
   "use strict";
   const M = window.MOSAICO;
@@ -262,64 +260,26 @@
     document.addEventListener("visibilitychange", decidir); quieto.addEventListener("change", decidir);
   };
 
-  /* ---------- Los ambientes, de arriba hacia abajo ---------- */
+  /* ---------- El brote ----------
+     Casi todo es tierra. Una cueva baja y despareja: el agua brota de la pared, baja por dos escalones y llega a un charco.
+     De ahí sigue una grieta hacia abajo, donde ya asoma el primer brillo del ámbar del cierre. Va centrada en y = 150 */
+  const grieta = pts => pts.slice(1).map(([x2, y2, w2], n) => {
+    const [x1, y1, w1] = pts[n], en = u => { let a = null, b = null; for (let y = y1; y <= y2 + 3; y += 2) { const q = lim((y - y1) / (y2 - y1), 0, 1), c = mez(x1, x2, q) + Math.sin(y * .09 + x1) * 2.5; if (Math.abs(u - c) < mez(w1, w2, q) / 2) { a ??= y; b = y + 2; } } return a === null ? [0, 0] : [a, b]; };
+    return { x0: Math.min(x1 - w1, x2 - w2) - 4, x1: Math.max(x1 + w1, x2 + w2) + 4, t: u => en(u)[0], p: u => en(u)[1], rug: 3 };
+  });
+  /* Hueco suelto, con el piso más plano que el techo */
+  const bolsa = (x, y, rx, ry, k = 1) => ({ x0: x - rx, x1: x + rx, rug: 4, t: u => y - ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * (.82 + .3 * Math.sin(u * .09 + k * 3)), p: u => y + ry * .55 * Math.max(0, 1 - ((u - x) / rx) ** 2) ** .3 });
   const A = (x, y, s, o = {}) => ({ x, y, s, ...o });
-  const FAROL = (x, y) => ({ x, y, r: 16, f: .42 });
-  const escalera = (x, y0, y1) => [[x, y0, 1, y1 - y0, .8, .5], [x + 5, y0, 1, y1 - y0, .8, .5], ...Array.from({ length: (y1 - y0) / 5 | 0 }, (_, k) => [x, y0 + 3 + k * 5, 6, 1, .62, .5])];
-  const entre = (x, l, si, no) => l.some(([a, b]) => x > a && x < b) ? si : no;
-  const loma = (x, c, a) => Math.exp(-(((x - c) / a) ** 2));
   const ESCENAS = {
-    /* La boca: entra la última luz de la portada, cae la cascada y a los costados asoman galerías viejas */
-    pozo: { tono: "campo", prof: 1.1,
-      huecos: [
-        { t: x => x > 238 && x < 366 ? -200 : 128 + ((x - 300) / 250) ** 2 * 50, p: x => x < 36 || x > 568 ? 0 : x < 84 ? 232 : x < 132 ? 250 : x < 172 ? 270 : x < 452 ? 340 : x < 508 ? 264 : 244, rug: 9, puntas: [[120, 18, 9], [186, 26, 11], [212, 14, 8], [396, 30, 12], [430, 16, 8], [500, 22, 9]] },
-        { x0: 446, x1: 600, t: 62, p: 98, rug: 5 }, { x0: 0, x1: 142, t: 84, p: 114, rug: 5 }],
-      lejos: [{ p: x => 256 - 30 * loma(x, 214, 26) - 20 * loma(x, 404, 34) - 8 * loma(x, 300, 60), luz: 1 }],
-      aire: [{ x: 300, y: -30, r: 92, ry: 136, f: .52 }], airefrio: [{ x: 306, y: 226, r: 170, ry: 60, f: .52 }],
-      luces: [{ x: 300, y: -30, r: 112, ry: 112, f: .7 }, FAROL(462, 76), FAROL(116, 98)], frias: [{ x: 312, y: 278, r: 170, ry: 36, f: .5 }],
-      rieles: [{ y: 94, x0: 440, x1: W, postes: [[474, 26], [536, 26]] }, { y: 110, x0: 0, x1: 142, postes: [[24, 22], [84, 22]] }], faroles: [[462, 72], [116, 94]],
-      maderas: [...escalera(488, 98, 262), ...escalera(100, 114, 250), [172, 272, 40, 1, .8, .5], [180, 273, 2, 12, .5, .5], [204, 273, 2, 12, .5, .5]],
-      cascadas: [{ x0: 304, x1: 320, y0: -DY, y1: 278, v: 190, espuma: true }, { x0: 438, x1: 442, y0: 98, y1: 278, v: 120, a: .6, delante: true }], agua: [{ y: 278 }],
-      vapores: [{ x: 312, y: 280, alto: 34, ancho: 74, a: .45 }] },
-    /* El lago: islas, columnas que bajan hasta el agua, y un muelle con su bote */
-    lago: { tono: "campo", prof: .95,
-      huecos: [{ t: [[0, 92], [140, 62], [300, 26], [460, 54], [600, 96]], p: x => x < 26 ? 176 : x < 58 ? 204 : x < 92 ? 222 : x < 470 ? 292 : x < 520 ? 276 : x < 556 ? 216 : 190, rug: 6, puntas: [[64, 26, 9], [104, 18, 8], [138, 42, 12], [178, 16, 8], [232, 26, 9], [262, 14, 7], [322, 16, 8], [384, 36, 11], [424, 18, 8], [500, 40, 12], [544, 20, 9]] },
-        { x0: 214, x1: 600, t: 324, p: 354, rug: 4 }],
-      lejos: [{ p: x => entre(x, [[206, 216], [446, 458], [484, 491]], 30, 186 - 34 * loma(x, 100, 50) - 28 * loma(x, 520, 60) - 14 * loma(x, 330, 80)), luz: 1.1, frio: .16 }, { p: x => 216 - 30 * loma(x, 366, 18) - 16 * loma(x, 398, 20) - 20 * loma(x, 278, 20) - 14 * loma(x, 444, 16), luz: 1.6 }],
-      airefrio: [{ x: 310, y: 158, r: 220, ry: 64, f: .62 }], frias: [{ x: 300, y: 224, r: 300, ry: 40, f: .36 }], agua: [{ y: 212, espejo: .7 }],
-      rieles: [{ y: 350, x0: 214, x1: W, postes: [[240, 22], [330, 22], [420, 22], [510, 22]] }],
-      luces: [FAROL(166, 202), FAROL(400, 336)], faroles: [[166, 200], [396, 332]], maderas: [[56, 208, 114, 1, .95, .6], [56, 209, 114, 1, .5, .6], ...[70, 92, 114, 136, 160].map(x => [x, 206, 2, 9, .7, .6]), [166, 198, 1, 10, .8, .6],
-        [222, 207, 26, 1, 1, .8], [223, 208, 24, 2, .7, .8], [226, 210, 18, 2, .5, .8], [234, 199, 1, 8, .8, .6]],
-      ambares: [A(366, 188, 4, { r: 20, n: 6 })],
-      gotas: [{ x: 232, y0: 64, y1: 244, cada: 2.4 }, { x: 138, y0: 104, y1: 250, cada: 3.4 }, { x: 384, y0: 78, y1: 256, cada: 2.8 }, { x: 500, y0: 102, y1: 246, cada: 4 }] },
-    /* El abismo: dos puentes, uno cerca y otro lejos, sobre la niebla */
-    abismo: { tono: "penumbra", prof: .86,
-      huecos: [{ t: [[0, 84], [140, 48], [300, 22], [470, 48], [600, 90]], p: x => x < 66 ? 150 : entre(x, [[166, 186], [296, 312], [424, 442]], 152, x > 540 ? 150 : 600), rug: 5, puntas: [[104, 24, 10], [150, 14, 8], [236, 26, 10], [350, 18, 9], [404, 32, 11], [500, 22, 10]] }],
-      lejos: [{ p: x => [[84, 100, 196], [128, 140, 214], [206, 226, 190], [252, 266, 212], [334, 352, 196], [386, 400, 206], [464, 484, 188], [508, 522, 214]].reduce((m, [a, b, y]) => x > a && x < b ? y : m, 600), luz: .8, frio: .12 }, { p: x => [[110, 124, 262], [232, 256, 250], [356, 380, 268], [486, 508, 256]].reduce((m, [a, b, y]) => x > a && x < b ? y : m, 600), luz: 1, frio: .06 }],
-      airefrio: [{ x: 304, y: 262, r: 290, ry: 104, f: .72 }], frias: [{ x: 304, y: 286, r: 290, ry: 84, f: .42 }],
-      rieles: [{ y: 146, x0: 0, x1: W }, { y: 216, x0: 0, x1: W, postes: [[60, 24], [280, 24], [530, 24]] }], tren: { y: 146, e: .9, v: 24, x0: 0, x1: W, vagones: 4, desde: 300 },
-      maderas: [...[84, 106, 128, 150, 204, 226, 248, 270, 330, 352, 374, 396, 460, 482, 504, 526].map(x => [x, 150, 2, 14, .55, .5]), [66, 158, 100, 1, .6, .5], [186, 158, 110, 1, .6, .5], [312, 158, 112, 1, .6, .5], [442, 158, 98, 1, .6, .5]],
-      cascadas: [{ x0: 368, x1: 374, y0: 20, y1: 330, v: 120, a: .5 }],
-      vapores: [{ x: 116, y: 336, alto: 74, ancho: 100, a: .4 }, { x: 242, y: 336, alto: 92, ancho: 104, a: .42 }, { x: 370, y: 336, alto: 80, ancho: 104, a: .42 }, { x: 490, y: 336, alto: 66, ancho: 88, a: .4 }] },
-    /* La sala: filas de pilares y, en la roca, el caparazón de un gliptodonte que hay que descubrir */
-    sala: { tono: "violeta", prof: .95,
-      huecos: [{ t: [[0, 84], [160, 50], [330, 28], [600, 88]], p: x => entre(x, [[60, 76], [150, 164], [236, 245], [394, 405], [472, 488], [546, 560]], -300, x < 150 ? 236 : x < 236 ? 258 : x < 268 ? 232 : x < 356 ? 208 : x < 380 ? 230 : x < 472 ? 250 : 238), rug: 5, puntas: [[38, 22, 9], [112, 30, 10], [196, 36, 11], [266, 20, 8], [300, 34, 10], [366, 26, 9], [440, 34, 11], [516, 28, 10], [112, 18, 9, 1], [438, 20, 9, 1], [518, 14, 8, 1]] },
-        { x0: 0, x1: 252, t: 290, p: 322, rug: 4 }, { x0: 372, x1: 600, t: 312, p: 344, rug: 4 }],
-      lejos: [{ t: [[0, 90], [300, 52], [600, 94]], p: x => entre(x, [[104, 111], [186, 193], [272, 278], [316, 323], [358, 364], [430, 438], [512, 519]], 30, 222), luz: 1 }],
-      airefrio: [{ x: 306, y: 144, r: 150, ry: 78, f: .8 }, { x: 526, y: 166, r: 46, ry: 60, f: .55 }, { x: 114, y: 166, r: 46, ry: 60, f: .5 }], frias: [{ x: 306, y: 160, r: 170, ry: 80, f: .56 }, { x: 526, y: 190, r: 50, f: .4 }, { x: 114, y: 190, r: 50, f: .4 }], luces: [{ x: 316, y: 220, r: 66, f: .14 }, FAROL(212, 304), FAROL(414, 326)],
-      rieles: [{ y: 318, x0: 0, x1: 252, postes: [[26, 24], [106, 24], [186, 24]] }, { y: 340, x0: 372, x1: W, postes: [[430, 24], [520, 24]] }], faroles: [[208, 300], [414, 322]], maderas: escalera(384, 234, 338),
-      agua: [{ y: 248, x0: 164, x1: 236, espejo: .5 }], fosil: { x: 314, y: 256, s: 36 }, vapores: [{ x: 430, y: 252, alto: 26, ancho: 56, a: .3 }],
-      gotas: [{ x: 196, y0: 88, y1: 250, cada: 2.6 }, { x: 300, y0: 66, y1: 206, cada: 3.4, seco: true }], ambares: [A(462, 248, 4, { n: 14, f: .4 })] },
-    /* Las terrazas: agua caliente que baja de los dos lados, de pileta en pileta. Ya se siente el calor del tesoro */
-    terrazas: { tono: "ciruela", prof: .92,
-      huecos: [{ t: [[0, 72], [180, 38], [390, 26], [600, 84]], p: x => x < 34 ? 126 : x < 102 ? 152 : x < 174 ? 178 : x < 248 ? 204 : x < 322 ? 230 : x < 426 ? 260 : x < 488 ? 226 : x < 548 ? 194 : 154, rug: 0, puntas: [[70, 20, 9], [132, 28, 10], [206, 18, 8], [270, 32, 11], [350, 20, 9], [420, 28, 10], [500, 24, 9]] },
-        { x0: 118, x1: 520, t: x => 306 + ((x - 320) / 200) ** 2 * 14, p: 356, rug: 6 }],
-      airefrio: [{ x: 320, y: 182, r: 240, ry: 84, f: .78 }, { x: 320, y: 336, r: 170, ry: 24, f: .7 }],
-      frias: [{ x: 320, y: 340, r: 170, ry: 26, f: .5 }, { x: 68, y: 152, r: 40, f: .70 }, { x: 138, y: 178, r: 40, f: .70 }, { x: 212, y: 204, r: 42, f: .72 }, { x: 286, y: 230, r: 42, f: .75 }, { x: 374, y: 260, r: 56, f: .82 }, { x: 456, y: 228, r: 38, f: .72 }, { x: 518, y: 194, r: 36, f: .70 }],
-      agua: [[34, 102, 145], [102, 174, 171], [174, 248, 197], [248, 322, 223], [322, 426, 251], [426, 488, 219], [488, 548, 187]].map(([x0, x1, y]) => ({ x0, x1, y, espejo: .2 })).concat({ x0: 118, x1: 520, y: 340, espejo: .4 }),
-      cascadas: [[103, 113, 145, 172], [175, 186, 171, 198], [249, 260, 197, 224], [323, 335, 223, 252], [414, 425, 219, 252], [477, 487, 187, 220]].map(([x0, x1, y0, y1]) => ({ x0, x1, y0, y1, v: 80, a: .9, delante: true })),
-      vapores: [{ x: 230, y: 340, alto: 28, ancho: 60, a: .4 }, { x: 420, y: 340, alto: 28, ancho: 60, a: .4 }, { x: 68, y: 145, alto: 36, ancho: 36, a: .4 }, { x: 142, y: 171, alto: 46, ancho: 42, a: .42 }, { x: 218, y: 197, alto: 60, ancho: 44, a: .45 }, { x: 292, y: 223, alto: 74, ancho: 44, a: .45 }, { x: 374, y: 251, alto: 92, ancho: 60, a: .45 }, { x: 456, y: 219, alto: 56, ancho: 40, a: .42 }, { x: 518, y: 187, alto: 40, ancho: 36, a: .4 }],
-      ambares: [A(578, 159, 5, { n: 18, f: .36 })] }
+    brote: { tono: "campo", prof: 1.16,
+      huecos: [{ x0: 160, x1: 492, rug: 6, t: [[160, 152], [214, 130], [262, 116], [326, 94], [388, 78], [440, 88], [492, 128]], p: x => x > 432 ? 122 : x > 402 ? 147 : perfil([[160, 156], [214, 166], [250, 174], [296, 190], [402, 194]], x), puntas: [[236, 12, 9], [300, 18, 10], [352, 12, 8]] },
+        ...grieta([[262, 172, 24], [244, 200, 19], [258, 226, 22]]), bolsa(262, 236, 42, 15, 2), ...grieta([[276, 240, 20], [292, 290, 19], [280, 380, 19]]), bolsa(96, 92, 24, 8, 2), bolsa(536, 214, 28, 10, 4), bolsa(446, 268, 20, 7, 5), bolsa(120, 286, 30, 9, 3)],
+      lejos: [{ p: x => 158 - 26 * Math.exp(-(((x - 300) / 40) ** 2)) - 14 * Math.exp(-(((x - 390) / 30) ** 2)), luz: 1.1, frio: .1 }],
+      airefrio: [{ x: 366, y: 124, r: 96, ry: 44, f: .6 }], frias: [{ x: 360, y: 172, r: 110, ry: 32, f: .42 }, { x: 436, y: 122, r: 30, f: .4 }],
+      luces: [{ x: 264, y: 244, r: 46, ry: 26, f: .42 }, { x: 288, y: 330, r: 44, ry: 60, f: .4 }], aire: [{ x: 264, y: 236, r: 34, ry: 16, f: .34 }],
+      agua: [{ y: 119, x0: 432, x1: 466, espejo: .2 }, { y: 144, x0: 402, x1: 432, espejo: .2 }, { y: 174, x0: 262, x1: 402, espejo: .6 }],
+      cascadas: [{ x0: 456, x1: 460, y0: 101, y1: 119, v: 70, a: .8, delante: true }, { x0: 430, x1: 435, y0: 119, y1: 145, v: 80, a: .85, delante: true }, { x0: 399, x1: 405, y0: 144, y1: 175, v: 90, a: .9, delante: true }],
+      ambares: [A(246, 240, 4.5, { n: 6, f: .5 }), A(280, 242, 3, { n: 14, f: .4 })], gotas: [{ x: 300, y0: 114, y1: 174, cada: 3.4 }] }
   };
 
   /* De a una: la siguiente espera a que termine la anterior */
