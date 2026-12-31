@@ -368,27 +368,26 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
 
 
 /* ---------- 13. Recorrido de Inicio ----------
-   El paisaje está siempre atrás, fijo en la pantalla, y las secciones le pasan por encima como paneles lisos.
-   Cada panel toma el color siguiente de la paleta, de frío a caliente. */
+   Se alternan paneles de color y partes lisas sobre el fondo oscuro. La bajada por la cueva se ve sólo por dentro de los paneles. */
 
-/* Una sola bajada detrás de todo: las escenas van una abajo de la otra y se funden roca con roca. Se mueve más lento que la página, así
-   se siente atrás: --largo es lo que hace falta para llegar al final a esa velocidad. En pantallas anchas alcanza con tres escenas */
-.ruta { --hueco: 56svh; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--hueco) auto auto var(--hueco) auto; view-timeline: --bajada block; }
+/* Cada panel tiene su parte de la bajada: las escenas van una abajo de la otra y se funden roca con roca. Se mueve más lento que la página,
+   así se siente atrás: --largo es lo que hace falta para llegar al final a esa velocidad. En pantallas anchas alcanza con una escena */
+.ruta { position: relative; isolation: isolate; }
+.tramo:has(> .paisaje) { view-timeline: --bajada block; }
+.tramo > .paisaje ~ * { position: relative; z-index: 1; }
 .paisaje { position: absolute; z-index: 0; inset: 0; overflow: clip; container-type: size; }
-.descenso { --largo: 100cqh; --escenas: 5; --junta: 96; --px: max(100cqw / 600, var(--largo) / (575 * var(--escenas) - var(--junta) * (var(--escenas) - 1))); }
+.descenso { --largo: 100cqh; --escenas: 2; --junta: 96; --px: max(100cqw / 600, var(--largo) / (575 * var(--escenas) - var(--junta) * (var(--escenas) - 1))); }
 .descenso > .mosaico { position: relative; inset: auto; width: 100%; height: calc(575 * var(--px)); margin: 0 0 calc(var(--junta) * var(--px) * -1); }
 .descenso > .mosaico + .mosaico { mask-image: linear-gradient(transparent, #000 calc(var(--junta) * var(--px))); }
 .descenso canvas { inset: 0 auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform: translateX(-50%); image-rendering: pixelated; }
-@media (min-width: 960px) { .descenso { --escenas: 3; } .descenso > :is([data-cueva="abismo"], [data-cueva="sala"]) { display: none; } }
+@media (min-width: 960px) { .descenso { --escenas: 1; } .descenso > .mosaico:first-child:not(:only-child) { display: none; } .descenso > .mosaico { mask-image: none !important; } }
 /* Nace del color de la página y vuelve a él antes del cierre */
-.paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 220px calc(100% - 360px), var(--granito)); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .descenso { --largo: calc(60cqh + 40lvh); animation: bajar linear both; animation-timeline: --bajada; animation-range: cover; }
   }
 }
 @keyframes bajar { from { translate: 0 -40lvh; } to { translate: 0 40cqh; } }
-html:not(.js) .ruta { --hueco: var(--marco); }
 html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
@@ -397,14 +396,14 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
 .closing-tesoro > .mosaico { opacity: 1 !important; border-radius: 0 0 var(--r-marco) var(--r-marco); }
 .closing-tesoro > .mosaico canvas { inset: auto auto -26px 50%; width: 960px; height: auto; transform: translateX(-50%); image-rendering: pixelated; }
 .closing-tesoro > .mosaico::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(11 15 24), rgb(11 15 24 / .8) 10%, rgb(11 15 24 / .36) 24%, rgb(11 15 24 / 0) 38%); }
-.tramo { position: relative; grid-column: 1; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); }
+.tramo { position: relative; margin-inline: var(--marco); overflow: clip; border: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel); }
 /* El cuerpo de la sección tapa más; el pie, de la línea para abajo, deja ver mejor la cueva */
-.tramo > .container { background: rgb(from var(--fondo) r g b / .94); }
-.tramo-frena { grid-row: 1; margin-top: 44px; --fondo: var(--campo); }
-.tramo-proceso { grid-row: 3 / 5; --fondo: #3a2c42; }           /* Con la cueva atrás se ve #372a3f */
-/* Quiénes somos no es un panel: va sobre el fondo oscuro, de lado a lado, sin bordes */
-.tramo-equipo { grid-row: 6; --fondo: var(--granito); margin-inline: 0; border: 0; border-radius: 0; }
-.tramo-equipo > .container { background: linear-gradient(rgb(11 15 24 / 0), rgb(11 15 24 / .9) 200px); }
+.tramo > .container { background: rgb(from var(--fondo) r g b / .9); }
+.tramo-frena { margin-top: 44px; --fondo: var(--campo); }
+.tramo-proceso { --fondo: #3a2c42; }           /* Con la cueva atrás se ve #372a3f */
+/* Las partes lisas van sobre el fondo oscuro de la página, de lado a lado, sin bordes */
+.tramo-liso { --fondo: var(--granito); margin-inline: 0; padding-inline: var(--marco); border: 0; border-radius: 0; }
+.tramo-liso > :is(.container, .frena-pie) { background: none; }
 .tramo > .container { padding: 64px 20px 0; }
 
 .tramo-copy { position: relative; z-index: 2; }
@@ -425,7 +424,7 @@ html:not(.js) :is(.paisaje, [data-tesoro]) { display: none; }
    Neutros casi negros, lila para lo elegido y los enlaces, verde para lo resuelto */
 .tramo-frena { --gris-panel: #a3a7b1; }
 .tramo-proceso { --gris-panel: #b3aabb; }
-.tramo-equipo { --gris-panel: #a3a7b1; }
+.tramo-liso { --gris-panel: #a3a7b1; }
 .tramo > .container { max-width: none; padding-bottom: 44px; }
 .frena {
   --n-borde: rgb(255 255 255 / .09); --n-gris: #8f8d99; --n-texto: #eeedf2; --n-lila: #b294cc; --n-verde: #5fae8d; --n-tarjeta: #171620;
@@ -525,12 +524,43 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
 .pantalla-auto li svg { color: var(--n-verde); }
 .pantalla-auto li + li::before { content: ""; position: absolute; bottom: calc(100% + 1px); left: 1.7em; height: 21px; border-left: 1px dashed rgb(255 255 255 / .28); }
 
+/* Todo conectado: a la izquierda el texto y una lista con líneas; a la derecha, un pedido que pasa de la tienda al panel */
+.tramo-conecta > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 72px 84px; }
+.lista { margin: 40px 0 0; padding: 0; list-style: none; }
+.lista li { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; padding: 20px 0; border-top: 1px solid rgb(255 255 255 / .09); }
+.lista svg { grid-row: 1 / 3; width: 23px; height: 23px; fill: none; stroke: #5fae8d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lista h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
+.lista p { grid-column: 2; margin-top: 2px; color: var(--gris-panel); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.conexion { --n-gris: #97959f; --n-verde: #5fae8d; position: relative; display: flex; flex-direction: column; align-items: center; padding: 36px 16px; overflow: hidden; border-radius: 10px; background: linear-gradient(#141722, #1f2030 40%, #413149); color: #eeedf2; font-size: 15px; line-height: 1.4; }
+.conexion > * { flex: none; }
+.conexion-ficha { width: min(100%, 21em); padding: 1.35em 1.4em; border: 1px solid rgb(255 255 255 / .13); border-radius: 12px; background: #262430; }
+.conexion-ficha p { display: grid; grid-template-columns: 1.7em 1fr auto; gap: .15em .8em; align-items: center; margin: 0; }
+.conexion-ficha p + p { margin-top: 1.5em; color: var(--n-gris); }
+.conexion-ficha b { font-size: 1.1em; white-space: nowrap; font-weight: 500; }
+.conexion-ficha small { grid-column: 2 / -1; color: var(--n-gris); font-size: 1em; }
+@media (max-width: 359.98px) { .conexion { padding-inline: 12px; font-size: 13px; } }
+.conexion-ficha em { color: var(--n-gris); font-size: .8em; font-style: normal; }
+.conexion svg { width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.conexion-ficha p + p svg { width: 1.35em; height: 1.35em; margin-inline: auto; color: var(--n-verde); }
+.conexion-tienda b { color: #fff; }
+.conexion-tienda p:first-child svg { color: #e0b06c; }
+.conexion-panel p:first-child svg { color: #b294cc; }
+.conexion-aviso { display: flex; align-items: center; margin: 0; padding: .4em 1.1em .4em .4em; border: 1px solid rgb(255 255 255 / .1); border-radius: 99px; background: #276a50; color: #dff0e7; font-size: .92em; white-space: nowrap; }
+.conexion-aviso svg { width: 1.9em; height: 1.9em; margin-right: .75em; padding: .35em; border-radius: 50%; background: rgb(255 255 255 / .22); stroke-width: 2.4; }
+.conexion-aviso span + span { margin-left: .8em; padding-left: .8em; border-left: 1px solid rgb(255 255 255 / .22); }
+.conexion-aviso b { font-weight: 600; }
+/* Los cuadraditos bajan de la tienda al panel, en la misma grilla de píxeles que el arte */
+.conexion-paso { position: relative; width: 112px; height: 54px; overflow: hidden; }
+.conexion-paso::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - 1px); border-left: 2px dashed #3f9270; }
+.conexion-paso::after { content: ""; position: absolute; inset: -72px 0 0; background: linear-gradient(#4aa680 0 0) 12px 8px / 5px 5px no-repeat, linear-gradient(#3f9270 0 0) 32px 40px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 44px 20px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 68px 12px / 5px 5px no-repeat, linear-gradient(#4aa680 0 0) 84px 48px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 72px 60px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 20px 60px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 98px 28px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 12px 80px / 5px 5px no-repeat, linear-gradient(#3f9270 0 0) 32px 112px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 44px 92px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 68px 84px / 5px 5px no-repeat, linear-gradient(#4aa680 0 0) 84px 120px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 72px 132px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 20px 132px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 98px 100px / 3px 3px no-repeat; }
+@media (prefers-reduced-motion: no-preference) { .conexion-paso::after { animation: conexion-baja 2.4s steps(24) infinite; } }
+@keyframes conexion-baja { to { transform: translateY(72px); } }
+
 .puntos { display: grid; gap: 30px; margin: 48px 0 0; padding: 0; list-style: none; }
 .puntos svg, .frena-pie p svg { width: 23px; height: 23px; fill: none; stroke: #f7f7f8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .puntos h3 { margin-top: 14px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
 .puntos p { max-width: 21em; margin-top: 4px; font-size: 1rem; color: var(--gris-panel); line-height: 1.5; text-wrap: pretty; }
 .frena-pie { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 20px 20px 48px; border-top: 1px solid rgb(255 255 255 / .15); background: rgb(from var(--fondo) r g b / .84); }
-.tramo-equipo .frena-pie { background: rgb(11 15 24 / .74); }
 .frena-pie p { display: flex; gap: 14px; align-items: center; font-size: 1.0625rem; font-weight: 500; }
 .frena-pie ul { display: flex; margin: 0 0 0 -10px; padding: 0; list-style: none; }
 .frena-pie a { display: grid; place-items: center; width: 46px; height: 46px; color: var(--gris-panel); transition: color .2s; }
@@ -586,7 +616,7 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
 .frena .member figcaption small { color: var(--n-gris); font-size: .86em; }
 
 @media (min-width: 960px) {
-  .ruta { --hueco: 68svh; --ancho: max(1010 * var(--u), min(880px, 100vw - 112px)); }
+  .ruta { --ancho: max(1010 * var(--u), min(880px, 100vw - 112px)); }
   /* Apaisado: entra completo en una pantalla. --k acompaña el ancho de la escena */
   .closing-tesoro { --k: max(var(--u), 100vw / 1440); padding-block: calc(54 * var(--u)) calc(486 * var(--k)); }
   .closing-tesoro .closing-copy h2 { font-size: calc(47 * var(--u)); line-height: 1.1; }
@@ -638,6 +668,11 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
   .pantalla-auto .nodo-cuerpo { padding-inline: calc(56 * var(--u)); }
   .pantalla-auto ol { gap: calc(28 * var(--u)); }
   .pantalla-auto li + li::before { height: calc(27 * var(--u)); }
+  .tramo-conecta > .container { grid-template-columns: minmax(0, 1fr) calc(410 * var(--u)); gap: calc(68 * var(--u)); align-items: start; padding-block: calc(100 * var(--u)) calc(124 * var(--u)); }
+  .tramo-conecta .etiqueta { margin-top: 0; }
+  .lista { margin-top: calc(46 * var(--u)); }
+  .lista li { padding-block: max(18px, calc(21 * var(--u))); }
+  .conexion { height: max(500 * var(--u), 440px); margin-top: calc(30 * var(--u)); padding-block: calc(58 * var(--u)) 0; font-size: max(13px, calc(14.5 * var(--u))); }
   .puntos { grid-template-columns: repeat(3, 1fr); gap: calc(36 * var(--u)); margin-top: calc(80 * var(--u)); padding-right: calc(20 * var(--u)); }
   .puntos h3 { margin-top: calc(18 * var(--u)); }
   .frena-pie { padding: calc(18 * var(--u)) calc((100% - var(--ancho)) / 2) calc(76 * var(--u)); }
