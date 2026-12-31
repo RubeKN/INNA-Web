@@ -322,8 +322,45 @@
       ambares: [A(578, 159, 5, { n: 18, f: .36 })] }
   };
 
+  /* ---------- La tierra: casi todo es roca. Una grieta baja serpenteando, se abre en huecos chicos, se cierra y una sola vez llega a una cueva ----------
+     Donde termina una pieza empieza la que sigue: la grieta entra y sale siempre por el mismo lugar */
+  const onda = (x, k) => Math.sin(x * .023 + k) * 5 + Math.sin(x * .061 + k * 2.3) * 3 + Math.sin(x * .011 + k * .7) * 6;
+  /* Grieta: puntos [x, y, ancho]. Cada tramo es un hueco */
+  const grieta = pts => pts.slice(1).map(([x2, y2, w2], n) => {
+    const [x1, y1, w1] = pts[n], en = u => { let a = null, b = null; for (let y = y1; y <= y2 + 3; y += 2) { const q = lim((y - y1) / (y2 - y1), 0, 1), c = mez(x1, x2, q) + Math.sin(y * .09 + x1) * 2.5, w = Math.max(mez(w1, w2, q) + Math.sin(y * .17 + y1) * 1.5, w2 < 5 ? 0 : 19); if (Math.abs(u - c) < w / 2) { a ??= y; b = y + 2; } } return a === null ? [0, 0] : [a, b]; };
+    return { x0: Math.min(x1 - w1, x2 - w2) - 4, x1: Math.max(x1 + w1, x2 + w2) + 4, t: u => en(u)[0], p: u => en(u)[1], rug: 3 };
+  });
+  /* Hueco suelto, desparejo, con el piso más plano que el techo */
+  const bolsa = (x, y, rx, ry, k = 1) => ({ x0: x - rx, x1: x + rx, rug: 4, t: u => y - ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * (.82 + .3 * Math.sin(u * .09 + k * 3)), p: u => y + ry * .55 * Math.max(0, 1 - ((u - x) / rx) ** 2) ** .3 });
+  /* Pasadizo en pendiente, que se afina en las puntas */
+  const paso = (x0, y0, x1, y1, a, b, k) => { const m = x => { const q = (x - x0) / (x1 - x0); return [mez(y0, y1, sua(q)), mez(a, b, q) * Math.min(1, q * 7, (1 - q) * 7) ** .6]; }; return { x0, x1, rug: 5, t: x => { const [y, h] = m(x); return y - h * .6 + onda(x, k) * Math.min(1, h / 30); }, p: x => { const [y, h] = m(x); return y + h * .4 + onda(x, k + 4) * .4; } }; };
+  Object.assign(ESCENAS, {
+    /* Recién abajo del pasto: tierra firme y la primera grieta */
+    tierra: { tono: "campo", prof: 1.3,
+      huecos: [...grieta([[446, 6, 2], [432, 70, 9], [396, 128, 15], [348, 176, 24]]), bolsa(286, 208, 84, 36, 1), ...grieta([[238, 214, 16], [214, 290, 10], [208, 380, 11], [200, 480, 14]]), bolsa(98, 82, 24, 8, 2), bolsa(524, 262, 34, 12, 4), bolsa(414, 356, 17, 6, 5)],
+      airefrio: [{ x: 290, y: 206, r: 70, ry: 34, f: .5 }], frias: [{ x: 288, y: 214, r: 84, ry: 40, f: .3 }], gotas: [{ x: 300, y0: 178, y1: 226, cada: 3.2, seco: true }] },
+    /* La grieta se vuelve pasadizo, en pendiente, con un charquito al fondo */
+    grieta: { tono: "campo", prof: 1.2,
+      huecos: [...grieta([[200, -110, 14], [194, -30, 11], [214, 40, 14], [240, 104, 22]]), paso(150, 116, 520, 236, 30, 66, 1), ...grieta([[492, 236, 16], [500, 300, 9], [480, 390, 10], [470, 480, 14]]), bolsa(92, 266, 30, 10, 3), bolsa(332, 344, 44, 13, 6), bolsa(424, 26, 18, 7, 2)],
+      airefrio: [{ x: 420, y: 206, r: 110, ry: 40, f: .5 }], frias: [{ x: 440, y: 236, r: 90, ry: 30, f: .34 }], agua: [{ y: 251, x0: 398, x1: 484, espejo: .5 }], gotas: [{ x: 446, y0: 190, y1: 251, cada: 2.8 }] },
+    /* La única cueva grande: baja de un lado, alta del otro, y el agua cae por la misma grieta */
+    hondo: { tono: "campo", prof: 1.12,
+      huecos: [{ x0: 62, x1: 566, rug: 8, t: [[62, 190], [120, 158], [206, 132], [292, 96], [372, 44], [440, 14], [506, 40], [566, 156]], p: x => perfil([[62, 196], [112, 214], [190, 236], [252, 262], [300, 300], [430, 316], [518, 300], [548, 236], [566, 166]], x), puntas: [[176, 16, 9], [262, 30, 11], [338, 20, 10], [398, 38, 12], [520, 22, 9]] }, ...grieta([[470, -110, 14], [476, -40, 13], [466, 40, 26]]), ...grieta([[168, 222, 16], [138, 290, 11], [134, 380, 9], [150, 480, 12]]), bolsa(372, 398, 38, 11, 2), bolsa(38, 60, 20, 8, 5)],
+      lejos: [{ t: x => 60 + 90 * loma(x, 90, 160), p: x => 214 - 46 * loma(x, 300, 60) - 26 * loma(x, 540, 50) - 14 * loma(x, 400, 40), luz: 1.1, frio: .1 }],
+      airefrio: [{ x: 420, y: 150, r: 150, ry: 84, f: .66 }], frias: [{ x: 420, y: 252, r: 170, ry: 44, f: .44 }], agua: [{ y: 250, x0: 230, x1: 552, espejo: .6 }],
+      cascadas: [{ x0: 465, x1: 475, y0: -DY, y1: 250, v: 170, a: .85, espuma: true }], vapores: [{ x: 470, y: 252, alto: 30, ancho: 54, a: .4 }], ambares: [A(206, 236, 4, { n: 6, f: .42 })] },
+    /* Roca maciza: la grieta se pierde. Quedan unos huecos sueltos y, apenas, un caparazón */
+    maciza: { tono: "penumbra", prof: 1.12,
+      huecos: [...grieta([[150, -110, 12], [168, -30, 9], [156, 40, 6], [162, 96, 2]]), bolsa(404, 104, 52, 18, 3), bolsa(226, 246, 28, 9, 1), bolsa(486, 276, 66, 26, 5), bolsa(82, 372, 24, 9, 2), ...grieta([[524, 282, 14], [536, 340, 9], [512, 410, 10], [500, 480, 14]])],
+      airefrio: [{ x: 486, y: 270, r: 64, ry: 28, f: .52 }], frias: [{ x: 486, y: 280, r: 78, ry: 34, f: .34 }], fosil: { x: 306, y: 372, s: 30 }, ambares: [A(388, 112, 3.4, { n: 14, f: .36 })] },
+    /* La veta: un túnel viejo, una vía y el primer calor del tesoro */
+    veta: { tono: "ciruela", prof: 1.08,
+      huecos: [...grieta([[500, -110, 14], [494, -30, 12], [462, 40, 18], [420, 96, 26]]), { x0: 0, x1: 446, rug: 5, t: x => mez(92, 74, x / 446) + onda(x, 2) * .7 + (x > 390 ? (x - 390) * .5 : 0), p: 128 }, bolsa(318, 288, 92, 26, 4), bolsa(120, 236, 26, 9, 2), bolsa(540, 214, 22, 8, 1), ...grieta([[262, 126, 8], [276, 190, 7], [298, 272, 12]])],
+      airefrio: [{ x: 318, y: 284, r: 84, ry: 26, f: .6 }], frias: [{ x: 318, y: 294, r: 100, ry: 34, f: .4 }], rieles: [{ y: 124, x0: 0, x1: 384, postes: [[70, 30], [226, 30]] }], luces: [FAROL(150, 108)], faroles: [[150, 104]] }
+  });
+
   /* De a una: la siguiente espera a que termine la anterior */
-  const TRAMOS = [...document.querySelectorAll(".tramo")];
+  const TRAMOS = [...document.querySelectorAll(".ruta:not(.ruta-clara) .tramo")];
   let turno = Promise.resolve();
   Object.keys(ESCENAS).forEach((nombre, i) => {
     const lugar = document.querySelector(`[data-cueva="${nombre}"]`);

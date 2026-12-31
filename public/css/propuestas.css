@@ -1,0 +1,74 @@
+/* Tres propuestas para el recorrido de Inicio. Sólo cambian .ruta; el resto de la página es el mismo. */
+
+/* Las piezas se funden siempre, también en pantallas anchas */
+.ruta-clara .descenso > .mosaico.mosaico:first-child, .ruta-descansos .descenso > .mosaico.mosaico:first-child { display: block; }
+:is(.ruta-clara, .ruta-descansos) .descenso > .mosaico + .mosaico { mask-image: linear-gradient(transparent, #000 calc(var(--junta) * var(--px))) !important; }
+
+/* ---------- 1. La cueva al pie ---------- El panel empieza liso, con su color, y se abre a la cueva al final */
+.ruta-pie .tramo:not(.tramo-liso) { background: var(--fondo); }
+.ruta-pie .tramo:not(.tramo-liso) > .container { padding-bottom: 400px; background: none; }
+.ruta-pie .frena-pie { background: rgb(from var(--fondo) r g b / .8); }
+.ruta-pie .tramo-liso .frena-pie { background: none; }
+.ruta-pie .paisaje { inset: auto 0 0; height: 760px; mask-image: linear-gradient(transparent 24%, #000 50%); }
+.ruta-pie .descenso { --px: max(100cqw / 600, 1.5px); }
+.ruta-pie .descenso { margin-top: calc(var(--sube) * var(--px)); }
+.ruta-pie .tramo-frena { --sube: -420; }
+.ruta-pie .tramo-proceso { --sube: -56; }
+
+/* ---------- 2. Descansos ---------- Entre secciones lisas, la cueva a pleno. Queda quieta y la sección que sigue sube y la tapa */
+.ruta-descansos .tapa { position: relative; view-timeline: --bajada block; }
+.ruta-descansos .descanso { position: sticky; z-index: 0; top: var(--nav-h); height: 62svh; margin: 0 var(--marco); overflow: clip; container-type: size; }
+.ruta-descansos .descanso::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / .55) 60px, rgb(11 15 24 / 0) 170px); }
+.ruta-descansos .descenso { --px: max(100cqw / 600, 100cqh / 360); }
+.ruta-descansos .descenso { margin-top: calc(var(--sube) * var(--px)); }
+.descanso-conecta { --sube: -230; }
+.descanso-proceso { --sube: -84; }
+.descanso-equipo { --sube: -560; }
+.ruta-descansos .tapa > .tramo { z-index: 1; background: var(--fondo); }
+.ruta-descansos .tapa > .tramo-liso { border-top: 1px solid rgb(255 255 255 / .09); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+.ruta-descansos .tramo-frena { background: var(--fondo); }
+.ruta-descansos .tramo > :is(.container, .frena-pie) { background: none; }
+
+/* ---------- 3. El pozo ---------- La bajada se ve siempre a los costados y entera entre secciones; la información va por el medio, sobre lo oscuro */
+.ruta-pozo { view-timeline: --bajada block; padding-block: 90px 60px; }
+.ruta-pozo > .paisaje::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / 0) 200px calc(100% - 340px), var(--granito)); }
+.ruta-pozo .descenso { --escenas: 5; }
+.ruta-pozo .tramo { --fondo: var(--granito); --gris-panel: #a3a7b1; margin: 0; padding: 0; border: 0; border-radius: 0; }
+.ruta-pozo .tramo + .tramo { margin-top: 46svh; }
+.ruta-pozo .tramo-proceso.tramo { margin-top: 74svh; }
+.ruta-pozo .tramo::before { content: ""; position: absolute; inset: 0; background: rgb(11 15 24 / .95); mask-image: linear-gradient(transparent, #000 110px calc(100% - 110px), transparent); }
+.ruta-pozo .tramo > * { position: relative; background: none; }
+.ruta-pozo .tramo > .container { padding-top: 110px; }
+.ruta-pozo .frena-pie { padding-bottom: 110px; }
+
+@media (min-width: 960px) {
+  .ruta-pie .tramo:not(.tramo-liso) > .container { padding-bottom: calc(590 * var(--u)); }
+  .ruta-pie .paisaje { height: calc(1040 * var(--u)); mask-image: linear-gradient(transparent 20%, #000 46%); }
+  .ruta-pie .descenso { --px: max(100cqw / 600, 1.5px); }
+  .ruta-pie .tramo-frena { --sube: -478; }
+  .ruta-pie .tramo-proceso { --sube: -52; }
+
+  .ruta-descansos .descanso { height: 62svh; }
+  .ruta-descansos .descanso-proceso { height: calc(100svh - var(--nav-h) - 40px); }
+  .ruta-descansos .tapa { margin-top: calc(20 * var(--u)); }
+
+  .ruta-pozo .descenso { --escenas: 5; }
+  .ruta-pozo .tramo + .tramo { margin-top: 40svh; }
+  .ruta-pozo .tramo-proceso.tramo { margin-top: 56vw; }
+  .ruta-pozo .tramo::before {
+    --borde: calc((100% - var(--ancho)) / 2);
+    mask-image: linear-gradient(90deg, transparent calc(var(--borde) - 150 * var(--u)), #000 calc(var(--borde) - 24 * var(--u)) calc(100% - var(--borde) + 24 * var(--u)), transparent calc(100% - var(--borde) + 150 * var(--u))), linear-gradient(transparent, #000 140px calc(100% - 140px), transparent);
+    mask-composite: intersect;
+  }
+  .ruta-pozo .frena-pie { margin-inline: calc((100% - var(--ancho)) / 2); padding-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ruta-pie .descenso, .ruta-descansos .descenso { animation-name: asomar; }
+  }
+}
+/* En pantallas anchas el pozo baja casi a la par de la página. En el celular va mucho más lento: así la escena no se agranda */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .ruta-pozo .descenso { --atras: .58; --largo: calc((1 - var(--atras)) * 100cqh + var(--atras) * 100lvh); animation-name: pozo; } @media (min-width: 960px) { .ruta-pozo .descenso { --atras: .12; } } } }
+@keyframes pozo { from { translate: 0 calc(var(--atras) * -100lvh); } to { translate: 0 calc(var(--atras) * 100cqh); } }
+@keyframes asomar { from { translate: 0 calc(-26 * var(--px)); } to { translate: 0 calc(26 * var(--px)); } }
+html:not(.js) .descanso { display: none; }
