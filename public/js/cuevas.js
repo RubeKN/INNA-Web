@@ -1,11 +1,11 @@
-/* INNA · la cueva del recorrido de Inicio
-   El único intermedio entre la portada y el tesoro del cierre (js/tesoro.js): se ve entre Todo conectado y Cómo trabajamos.
+/* INNA · las cuevas
+   Cada capítulo de Inicio termina en una cueva, que es la puerta de una página: agua (Servicios), camino (Cómo trabajamos) y
+   refugio (Quiénes somos). La misma cueva está arriba de la página a la que lleva.
    Mismas reglas que la portada: columnas desparejas, franjas ordenadas y aire en recuadros (window.MOSAICO).
-   - La roca es siempre la misma.
-   - El color va sólo en el agua y en la luz que deja cerca. El ámbar es la excepción: chico y a medio encender.
-   La escena mide 600 x 575 y el CSS la agranda sin suavizar. Lo importante va al medio: alrededor hay roca de más para cualquier pantalla.
+   - La roca es siempre la misma. El color va sólo en el agua y en la luz que deja cerca.
+   La escena mide 600 x 575 y el CSS la agranda sin suavizar.
    Se dibuja al acercarse, se mueve sólo a la vista y queda quieta con "menos movimiento".
-   Las escenas anteriores (pozo, lago, abismo, sala, terrazas y la bajada larga) están en la rama rubeka-propuestas. */
+   Las escenas anteriores están en la rama rubeka-propuestas. */
 (() => {
   "use strict";
   const M = window.MOSAICO;
@@ -133,6 +133,8 @@
     }
     ga.putImageData(da, 0, 0);
 
+    /* Lo que se enciende para invitar a tocar: una copia iluminada, por columnas [x, ancho, turno] */
+    const [viva, gv] = lona(W, H), dv = gv.createImageData(W, H), brillan = [], escalones = P.puerta?.escalones || [];
     /* La roca de adelante: continua de un tramo al otro porque depende de la altura total */
     for (const [i, [x, w]] of COLS.entries()) {
       await respiro();
@@ -143,13 +145,31 @@
         for (const [t, p] of vacio[i]) { if (y >= p && y - p < d) { d = y - p; piso = true; } if (y < t && t - 1 - y < d) { d = t - 1 - y; piso = false; } }
         for (let j = 1; j < 5; j++) { if (enHueco(i - j, y)) d = Math.min(d, x - COLS[i - j][0] - COLS[i - j][1] + 4); if (enHueco(i + j, y)) d = Math.min(d, COLS[i + j][0] - x - w + 4); }
         const f = franja((i * 4) % 27, (y + arriba) * 1.9), l = suma(luces, u, (y >> 1) * 2), z = suma(frias, u, (y >> 1) * 2);
+        const esc = escalones.findIndex(([a, c, q]) => u >= a && u < c && y >= q + DY - 6 && y < q + DY + 44);
         const borde = Math.exp(-d / (2 + 5 * e));
         const v = (.12 + .27 * f + (piso ? .27 : .17) * borde) * prof + l * (.1 + .38 * f + (.18 + .3 * e) * Math.exp(-d / (6 + 16 * b)));
         for (let k = 0; k < w; k++) punto(df, x + k, y, Math.min(v, .88), z * (.35 + .6 * f + .3 * borde));
+        /* El mismo escalón, encendido: la luz se apoya arriba y baja por las franjas */
+        if (esc >= 0) { const a = Math.exp(-d / (5 + 15 * b)); for (let k = 0; k < w; k++) punto(dv, x + k, y, Math.min(v + a * (.08 + .42 * f), .7 + .2 * f)); if (!brillan.some(q => q[0] === x)) brillan.push([x, w, esc]); }
       }
     }
     if (P.fosil) { const F = P.fosil; for (let x = F.x - F.s * 1.4 | 0; x < F.x + F.s * 1.4; x++) for (let y = F.y - F.s | 0; y < F.y + 4; y++) { const k = caparazon(x, y, F), o = (y * W + x) * 4; if (k) [118, 100, 96].forEach((c, n) => df.data[o + n] = mez(df.data[o + n], c * (.6 + .5 * franja(40, x * 5)), k * .5)); } }
-    gf.putImageData(df, 0, 0);
+    gf.putImageData(df, 0, 0); gv.putImageData(dv, 0, 0);
+
+    /* ---------- Piedra que deja el agua: columnas angostas que crecen de la roca y se deshacen en ella ---------- */
+    (P.minerales || []).forEach((o, n) => partir(o.x0, o.x1, n * 6 + 11, .062).forEach(([x, w], i, l) => {
+      const u = x + w / 2, c = COLS.findIndex(([a, b]) => u >= a && u < a + b), hueco = vacio[c]?.at(0) && vacio[c].reduce((m, q) => q[1] - q[0] > m[1] - m[0] ? q : m), a = h2(i, n + 60);
+      const alto = Math.round(Math.max(...o.picos.map(([px, h, r]) => h * Math.max(0, 1 - Math.abs(u - px) / r) ** .7)) * (.86 + a * .22));
+      if (!hueco || alto < 2) return;
+      const pie = 9 + a * 8 | 0, base = o.cuelga ? hueco[0] : hueco[1];
+      for (let k = 0; k < alto + pie; k++) {      // k: desde la punta hacia la roca
+        const y = o.cuelga ? base + alto - 1 - k : base - alto + k, p = k / alto, f = franja((i * 5 + n) % 27, k * 9 + i * 40), hund = lim((k - alto + 5) / (pie + 5), 0, 1);
+        const z = .3 + .3 * f + .2 * Math.exp(-k / 5) - .1 * p + (a - .5) * .14, alfa = 1 - Math.round(sua(hund) * (.6 + .6 * f) * 6) / 6;
+        gf.fillStyle = tono(k ? z : z + .14, alfa); gf.fillRect(x, y, w, 1);
+        if (o.puerta) { gv.fillStyle = tono(z + .2 + .12 * f + (k ? 0 : .2), alfa); gv.fillRect(x, y, w, 1); }
+      }
+      if (o.puerta) brillan.push([x, w, i / l.length * 2.4]);
+    }));
 
     /* ---------- Madera, rieles y tren ---------- */
     const caja = (c, x, y, w, h, v, cal = 0) => { const l = suma(luces, x + w / 2, y + h / 2); c.fillStyle = tono((v * .62 + cal * .06) * (.6 + .4 * prof) + l * .24, 1, ROCA); c.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
@@ -208,15 +228,18 @@
     const gotas = (P.gotas || []).map(o => ({ ...o, espera: az() * o.cada, y: o.y0, v: 0 })), ondas = [], salpica = [];
     const polvo = Array.from({ length: P.polvo || 0 }, () => { const i = az() * COLS.length | 0, h = vacio[i][0]; return h && [COLS[i][0] + az() * COLS[i][1], h, az(), az()]; }).filter(Boolean);
 
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     /* Lo quieto va junto en una sola imagen. Encima se vuelve a apoyar la roca sólo donde algo se mueve por detrás */
     const [base, gb] = lona(W, H); gb.drawImage(atras, 0, 0); gb.drawImage(frente, 0, 0);
     /* Lo que refleja el agua: la escena quieta, con sus piedras */
     const [espejo, ge] = lona(W, H); ge.drawImage(base, 0, 0); gemas.forEach(a => { ge.drawImage(a.capas[0], Math.round(a.x) - a.m, Math.round(a.y) - a.m); ge.globalAlpha = .4; ge.drawImage(a.capas[1], Math.round(a.x) - a.m, Math.round(a.y) - a.m); ge.globalAlpha = 1; });
     const tapas = caidas.filter(c => !c.delante).map(c => [c.x0 - 1, Math.max(0, c.y0), c.x1 - c.x0 + 2, c.y1 - Math.max(0, c.y0)]);
     if (P.tren) tapas.push([0, P.tren.y - 74, W, 84]);
-    let previo = 0;
+    /* Cada tanto la luz pasa de una punta a la otra. Con el mouse encima queda encendida */
+    const boton = lugar.parentElement.querySelector(".puerta"); let previo = 0, encima = 0, toca = 0;
+    const encendido = (t, turno) => { const q = quieto.matches ? .5 : (t / 5 - turno * .075) % 1, s = q < .5 ? 0 : Math.sin((q - .5) * TAU); return Math.round(lim(Math.max(.16 + .84 * s, encima), 0, 1) * 6) / 6; };
     const cuadro = t => {
-      const dt = lim(t - previo, 0, .1); previo = t;
+      const dt = lim(t - previo, 0, .1); previo = t; encima = quieto.matches ? toca : lim(encima + (toca ? dt : -dt) * 5, 0, 1);
       g.save(); g.beginPath(); g.rect(vista[0], 0, vista[1] - vista[0], H); g.clip();      // en el celular se ve menos de la mitad
       g.drawImage(base, 0, 0);
       if (P.tren) tren(g, t, dt);
@@ -226,7 +249,8 @@
       caidas.filter(c => !c.delante).forEach(caer);
       tapas.forEach(([x, y, w, h]) => g.drawImage(frente, x, y, w, h, x, y, w, h));
       caidas.filter(c => c.delante).forEach(caer);
-      gemas.forEach(a => poner(a, t));
+      brillan.forEach(([x, w, n]) => { if (afuera(x, w)) return; g.globalAlpha = encendido(t, n); g.drawImage(viva, x, 0, w, H, x, 0, w, H); }); g.globalAlpha = 1;
+      gemas.forEach(a => poner(a.puerta === undefined ? a : { ...a, vivo: encendido(t, a.puerta) }, t));
       charcos.forEach(o => agua(o, t));
       caidas.filter(c => c.espuma).forEach(c => { for (let k = 0; k < 7; k++) { g.fillStyle = tono(.95, .3 + .3 * h2(k, t * 9)); g.fillRect(c.x0 - 6 + h2(k, t * 7 + 40) * (c.x1 - c.x0 + 8) | 0, c.y1 - 1 + (k & 1) * 2, 3 + h2(k, 6) * 6 | 0, 1); } if (Math.random() < dt * 1.2) ondas.push({ x: (c.x0 + c.x1) / 2, y: c.y1 + 3, r: 12, v: 0, max: 60 }); });
       plumas.forEach((o, n) => o.k.pintar((i, y) => {
@@ -246,23 +270,25 @@
       g.restore();
     };
 
-    const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     let marca = 0, reloj = 0, ped = 0, visto = false;
     /* Detrás de una sección se ve apagado: alcanza con la mitad de los cuadros */
     const tapado = () => TRAMOS.some(t => { const c = t.getBoundingClientRect(); return c.top < 80 && c.bottom > innerHeight - 8; });
     const paso = ms => { ped = requestAnimationFrame(paso); if (ms - marca < (innerWidth < 960 ? 100 : 60)) return; if (ms - marca < 160 && tapado()) return; reloj += Math.min((ms - marca) / 1000, .2); marca = ms; cuadro(reloj); };
     const decidir = () => { const si = visto && !document.hidden && !quieto.matches; if (si && !ped) { marca = performance.now(); ped = requestAnimationFrame(paso); } if (!si && ped) { cancelAnimationFrame(ped); ped = 0; } };
+    for (const [ev, si] of [["pointerenter", 1], ["focus", 1], ["pointerleave", 0], ["blur", 0]]) boton?.addEventListener(ev, () => { toca = si; if (quieto.matches) cuadro(reloj); });
     await respiro();
     cuadro(reloj = 3);
     lugar.append(lienzo);
-    new ResizeObserver(() => { const m = lugar.clientWidth / (lienzo.clientHeight / H || 1) / 2 + 3; vista[0] = Math.max(0, Math.floor(W / 2 - m)); vista[1] = Math.min(W, Math.ceil(W / 2 + m)); cuadro(reloj); }).observe(lugar);
+    const marco = lugar.parentElement.parentElement;      // lo que se ve de la escena
+    new ResizeObserver(() => { const px = lugar.clientWidth / W || 1, x0 = -lugar.parentElement.offsetLeft / px; vista[0] = Math.max(0, Math.floor(x0 - 3)); vista[1] = Math.min(W, Math.ceil(x0 + marco.clientWidth / px + 3)); cuadro(reloj); }).observe(marco);
     new IntersectionObserver(([e]) => { visto = e.isIntersecting; decidir(); }).observe(lugar);
     document.addEventListener("visibilitychange", decidir); quieto.addEventListener("change", decidir);
   };
 
-  /* ---------- El brote ----------
-     Casi todo es tierra. Una cueva baja y despareja: el agua brota de la pared, baja por dos escalones y llega a un charco.
-     De ahí sigue una grieta hacia abajo, donde ya asoma el primer brillo del ámbar del cierre. Va centrada en y = 150 */
+  /* ---------- Las tres cuevas ----------
+     Casi todo es tierra. Cada una es la puerta de una página. Lo que invita a tocar es parte de la roca y no se mueve, sólo se enciende:
+     piedra que fue dejando el agua, escalones con faroles, ámbar */
+  const onda = (x, k) => Math.sin(x * .023 + k) * 5 + Math.sin(x * .061 + k * 2.3) * 3 + Math.sin(x * .011 + k * .7) * 6;
   const grieta = pts => pts.slice(1).map(([x2, y2, w2], n) => {
     const [x1, y1, w1] = pts[n], en = u => { let a = null, b = null; for (let y = y1; y <= y2 + 3; y += 2) { const q = lim((y - y1) / (y2 - y1), 0, 1), c = mez(x1, x2, q) + Math.sin(y * .09 + x1) * 2.5; if (Math.abs(u - c) < mez(w1, w2, q) / 2) { a ??= y; b = y + 2; } } return a === null ? [0, 0] : [a, b]; };
     return { x0: Math.min(x1 - w1, x2 - w2) - 4, x1: Math.max(x1 + w1, x2 + w2) + 4, t: u => en(u)[0], p: u => en(u)[1], rug: 3 };
@@ -270,16 +296,31 @@
   /* Hueco suelto, con el piso más plano que el techo */
   const bolsa = (x, y, rx, ry, k = 1) => ({ x0: x - rx, x1: x + rx, rug: 4, t: u => y - ry * Math.sqrt(Math.max(0, 1 - ((u - x) / rx) ** 2)) * (.82 + .3 * Math.sin(u * .09 + k * 3)), p: u => y + ry * .55 * Math.max(0, 1 - ((u - x) / rx) ** 2) ** .3 });
   const A = (x, y, s, o = {}) => ({ x, y, s, ...o });
+  const FAROL = (x, y) => ({ x, y, r: 26, f: .46 });
   const ESCENAS = {
-    brote: { tono: "campo", prof: 1.16,
-      huecos: [{ x0: 160, x1: 492, rug: 6, t: [[160, 152], [214, 130], [262, 116], [326, 94], [388, 78], [440, 88], [492, 128]], p: x => x > 432 ? 122 : x > 402 ? 147 : perfil([[160, 156], [214, 166], [250, 174], [296, 190], [402, 194]], x), puntas: [[236, 12, 9], [300, 18, 10], [352, 12, 8]] },
-        ...grieta([[262, 172, 24], [244, 200, 19], [258, 226, 22]]), bolsa(262, 236, 42, 15, 2), ...grieta([[276, 240, 20], [292, 290, 19], [280, 380, 19]]), bolsa(96, 92, 24, 8, 2), bolsa(536, 214, 28, 10, 4), bolsa(446, 268, 20, 7, 5), bolsa(120, 286, 30, 9, 3)],
-      lejos: [{ p: x => 158 - 26 * Math.exp(-(((x - 300) / 40) ** 2)) - 14 * Math.exp(-(((x - 390) / 30) ** 2)), luz: 1.1, frio: .1 }],
-      airefrio: [{ x: 366, y: 124, r: 96, ry: 44, f: .6 }], frias: [{ x: 360, y: 172, r: 110, ry: 32, f: .42 }, { x: 436, y: 122, r: 30, f: .4 }],
-      luces: [{ x: 264, y: 244, r: 46, ry: 26, f: .42 }, { x: 288, y: 330, r: 44, ry: 60, f: .4 }], aire: [{ x: 264, y: 236, r: 34, ry: 16, f: .34 }],
-      agua: [{ y: 119, x0: 432, x1: 466, espejo: .2 }, { y: 144, x0: 402, x1: 432, espejo: .2 }, { y: 174, x0: 262, x1: 402, espejo: .6 }],
-      cascadas: [{ x0: 456, x1: 460, y0: 101, y1: 119, v: 70, a: .8, delante: true }, { x0: 430, x1: 435, y0: 119, y1: 145, v: 80, a: .85, delante: true }, { x0: 399, x1: 405, y0: 144, y1: 175, v: 90, a: .9, delante: true }],
-      ambares: [A(246, 240, 4.5, { n: 6, f: .5 }), A(280, 242, 3, { n: 14, f: .4 })], gotas: [{ x: 300, y0: 114, y1: 174, cada: 3.4 }] }
+    /* El agua, puerta de Servicios. Un hilo baja por la grieta, se ve todo el camino, y abre en una cueva con su charco */
+    agua: { tono: "campo", prof: 1.16,
+      /* Donde gotea el techo, el agua va dejando piedra: por eso las columnas están justo abajo de las que cuelgan */
+      minerales: [{ x0: 238, x1: 302, puerta: true, picos: [[246, 13, 8], [262, 40, 10], [276, 25, 9], [291, 12, 8]] }, { x0: 248, x1: 288, cuelga: true, picos: [[262, 20, 9], [277, 12, 8]] }, { x0: 150, x1: 186, picos: [[160, 8, 8], [174, 13, 9]] }, { x0: 498, x1: 520, picos: [[509, 9, 9]] }],
+      huecos: [...grieta([[396, -112, 30], [408, -40, 26], [398, 40, 30], [408, 120, 28], [404, 214, 40]]),
+        { x0: 116, x1: 548, rug: 6, t: [[116, 324], [176, 300], [240, 276], [316, 240], [392, 204], [452, 212], [508, 252], [548, 318]], p: x => x > 486 && x < 520 ? 318 : x >= 520 ? 300 : perfil([[116, 328], [180, 340], [262, 345], [292, 347], [306, 384], [470, 396], [486, 388]], x), puntas: [[212, 14, 9], [340, 16, 9], [448, 24, 10], [496, 14, 8]] },
+        ...grieta([[190, 334, 24], [206, 400, 20], [196, 480, 20]]), bolsa(112, 40, 34, 11, 2), bolsa(226, 150, 26, 9, 3), bolsa(540, 92, 30, 10, 5), bolsa(286, 20, 18, 6, 1)],
+      lejos: [{ p: x => 322 - 34 * Math.exp(-(((x - 322) / 44) ** 2)) - 22 * Math.exp(-(((x - 478) / 34) ** 2)), luz: 1.1, frio: .1 }],
+      airefrio: [{ x: 404, y: 282, r: 118, ry: 66, f: .82 }, { x: 404, y: 40, r: 30, ry: 190, f: .4 }], frias: [{ x: 396, y: 346, r: 130, ry: 40, f: .56 }, { x: 404, y: 60, r: 40, ry: 200, f: .34 }, { x: 268, y: 338, r: 42, ry: 26, f: .5 }],
+      agua: [{ y: 350, x0: 290, x1: 486, espejo: .7 }, { y: 315, x0: 486, x1: 520, espejo: .2 }],
+      cascadas: [{ x0: 398, x1: 412, y0: -DY, y1: 350, v: 170, a: 1, delante: true, espuma: true }, { x0: 414, x1: 417, y0: 212, y1: 350, v: 130, a: .6, delante: true }, { x0: 484, x1: 490, y0: 315, y1: 351, v: 90, a: .85, delante: true }],
+      vapores: [{ x: 405, y: 352, alto: 36, ancho: 76, a: .5 }], gotas: [{ x: 262, y0: 289, y1: 306, cada: 1.9, seco: true }, { x: 277, y0: 280, y1: 322, cada: 2.9, seco: true }, { x: 342, y0: 252, y1: 350, cada: 2.8 }, { x: 450, y0: 238, y1: 350, cada: 3.6 }] },
+    /* El camino, puerta de Cómo trabajamos: cuatro escalones, cuatro faroles */
+    camino: { tono: "penumbra", prof: 1.16,
+      huecos: [{ x0: 128, x1: 520, rug: 5, t: x => perfil([[128, 112], [176, 84], [300, 88], [420, 104], [486, 132], [520, 178]], x) + onda(x, 1) * .6, p: x => x < 216 ? 128 : x < 300 ? 152 : x < 384 ? 176 : x < 500 ? 200 : 190, puntas: [[252, 12, 8], [344, 16, 9], [432, 14, 9]] }, ...grieta([[470, 198, 22], [486, 260, 19], [474, 380, 19]]), ...grieta([[150, -110, 20], [168, 0, 19], [164, 96, 22]]), bolsa(92, 226, 30, 10, 2), bolsa(296, 262, 34, 11, 4), bolsa(548, 70, 24, 8, 3)],
+      lejos: [{ p: x => 168 - 22 * Math.exp(-(((x - 260) / 50) ** 2)) - 16 * Math.exp(-(((x - 440) / 40) ** 2)), luz: 1, frio: .1 }],
+      airefrio: [{ x: 346, y: 136, r: 130, ry: 46, f: .62 }], frias: [{ x: 350, y: 180, r: 130, ry: 36, f: .34 }],
+      luces: [FAROL(170, 118), FAROL(254, 142), FAROL(444, 190), { x: 340, y: 160, r: 44, ry: 34, f: .5 }], faroles: [[170, 117], [254, 141], [340, 165], [444, 189]], puerta: { escalones: [[128, 216, 128], [216, 300, 152], [300, 384, 176], [384, 500, 200]] }, maderas: [[341, 168, 1, 8, .8, .6], [171, 120, 1, 8, .8, .6], [255, 144, 1, 8, .8, .6], [445, 192, 1, 8, .8, .6]] },
+    /* El refugio, puerta de Quiénes somos: un hueco chico y tibio con dos ámbares, uno al lado del otro */
+    refugio: { tono: "ciruela", prof: 1.16,
+      huecos: [{ x0: 196, x1: 486, rug: 5, t: x => perfil([[196, 168], [246, 122], [326, 92], [404, 98], [456, 130], [486, 172]], x) + onda(x, 3) * .5, p: x => perfil([[196, 172], [246, 186], [420, 190], [486, 176]], x), puntas: [[292, 12, 9], [386, 14, 9]] }, ...grieta([[474, -110, 20], [458, -10, 19], [428, 104, 24]]), ...grieta([[226, 178, 22], [212, 250, 19], [224, 380, 19]]), bolsa(108, 110, 32, 10, 2), bolsa(398, 254, 36, 11, 5), bolsa(546, 232, 24, 8, 1)],
+      airefrio: [{ x: 340, y: 150, r: 110, ry: 46, f: .5 }], aire: [{ x: 340, y: 168, r: 54, ry: 26, f: .44 }], luces: [{ x: 340, y: 178, r: 84, ry: 48, f: .62 }], frias: [{ x: 340, y: 180, r: 130, ry: 50, f: .3 }], polvo: 10,
+      ambares: [A(327, 186, 12, { n: 3, f: .5, r: 34, puerta: 0 }), A(353, 188, 8, { n: 8, f: .4, r: 26, puerta: 1 })] }
   };
 
   /* De a una: la siguiente espera a que termine la anterior */
@@ -289,4 +330,15 @@
     const lugar = document.querySelector(`[data-cueva="${nombre}"]`);
     if (lugar) new IntersectionObserver(([e], ojo) => { if (e.isIntersecting) { ojo.disconnect(); M.alCargar(() => { turno = turno.then(() => crear(lugar, ESCENAS[nombre], i + 1)); }); } }, { rootMargin: "700px 0px" }).observe(lugar);
   });
+
+  /* ---------- Las puertas: al tocar, la cueva se acerca hasta quedar adentro y recién ahí se cambia de página ---------- */
+  document.querySelectorAll(".puerta").forEach(puerta => puerta.addEventListener("click", e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    const cueva = puerta.closest(".cueva"); if (cueva.classList.contains("entrando")) return;
+    cueva.classList.add("entrando"); document.documentElement.classList.add("entrando");
+    setTimeout(() => { location.href = puerta.href; }, 780);
+  }));
+  /* Al volver con el botón de atrás, la cueva está otra vez en su lugar */
+  addEventListener("pageshow", () => document.querySelectorAll(".entrando").forEach(x => x.classList.remove("entrando")));
 })();

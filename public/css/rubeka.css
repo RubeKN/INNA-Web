@@ -371,19 +371,74 @@ input[type="range"]::-moz-range-thumb { background: var(--crema); box-shadow: no
    Se alternan paneles de color y partes lisas. Abajo de un panel sigue siempre el fondo oscuro; el único salto es la cueva. */
 
 .ruta { position: relative; isolation: isolate; }
-/* El salto: después de lo oscuro aparece la cueva, se queda quieta y el panel que sigue sube y la tapa */
-.salto { position: relative; view-timeline: --salto block; }
-.cueva { position: sticky; top: var(--nav-h); height: 62svh; margin-inline: var(--marco); overflow: clip; container-type: size; }
-.cueva::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / .55) 60px, rgb(11 15 24 / 0) 160px); }
-.cueva > .mosaico { --px: max(100cqw / 600, 100cqh / 270); inset: calc(50cqh - 250 * var(--px)) auto auto 50%; width: calc(600 * var(--px)); height: calc(575 * var(--px)); margin-left: calc(-300 * var(--px)); }
-.cueva canvas { image-rendering: pixelated; }
-@media (max-width: 599.98px) { .cueva > .mosaico { margin-left: calc(-333 * var(--px)); } }      /* corrida, para que entren el brote y el ámbar */
-.salto > .tramo { z-index: 1; }
+/* La cueva: después de lo oscuro aparece, se queda quieta y lo que sigue sube y la tapa. Es la puerta de una página:
+   --px es un píxel de la escena. El objeto que se toca (.puerta) va en las medidas de la escena, así queda apoyado en la roca */
+.salto { --alto-cueva: 52svh; position: relative; view-timeline: --salto block; }
+.cueva { position: sticky; top: var(--nav-h); height: var(--alto-cueva); margin-inline: var(--marco); overflow: clip; container-type: size; }
+.cueva::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--granito), rgb(11 15 24 / .55) 60px, rgb(11 15 24 / 0) 160px); pointer-events: none; }
+.escena { --px: max(100cqw / 600, 100cqh / 270); --cx: 300; position: absolute; top: calc(50cqh - 250 * var(--px)); left: calc(50% - var(--cx) * var(--px)); width: calc(600 * var(--px)); height: calc(575 * var(--px)); transform-origin: calc(var(--x) * var(--px)) calc(var(--y) * var(--px)); }
+.escena > .mosaico { z-index: 0; }
+.escena canvas { image-rendering: pixelated; animation: none !important; scale: none !important; }
+@media (max-width: 767.98px) { .escena { --cx: 330; } .cueva-agua > .escena { --cx: 322; } }
+@media (max-width: 359.98px) { .cueva-agua > .escena { --cx: 314; } }
+.salto > :is(.tramo, .closing) { z-index: 1; }
+.cueva-agua { --x: 268; --y: 448; }
+.cueva-camino { --x: 340; --y: 298; }
+.cueva-refugio { --x: 340; --y: 290; }
+
+/* En la del agua la cámara acompaña el hilo mientras la cueva aparece */
+.salto:has(> .cueva-agua) { --alto-cueva: 60svh; }
+.cueva-agua > .escena { top: calc(100cqh - 512 * var(--px)); }
+
+/* Lo que se toca es parte de la cueva y se dibuja en la misma escena (P.puerta en js/cuevas.js). Acá van sólo su área y el cartel */
+.puerta { --w: 64; --h: 52; position: absolute; z-index: 1; left: calc((var(--x) - var(--w) / 2) * var(--px)); top: calc((var(--y) - var(--h)) * var(--px)); width: calc(var(--w) * var(--px)); height: calc(var(--h) * var(--px) + 62px); color: #f7f7f8; text-decoration: none; }
+.cueva-camino .puerta { --w: 170; --h: 83; }
+.puerta-texto { --e: 3px; position: absolute; isolation: isolate; top: calc(var(--h) * var(--px) + 14px); left: 50%; transform: translateX(-50%); display: flex; gap: .5em; align-items: center; padding: 12px 18px; background: rgb(var(--brillo) / .5); clip-path: polygon(var(--e) 0, calc(100% - var(--e)) 0, calc(100% - var(--e)) var(--e), 100% var(--e), 100% calc(100% - var(--e)), calc(100% - var(--e)) calc(100% - var(--e)), calc(100% - var(--e)) 100%, var(--e) 100%, var(--e) calc(100% - var(--e)), 0 calc(100% - var(--e)), 0 var(--e), var(--e) var(--e)); font-size: 1rem; font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background-color .2s, color .2s; }
+.puerta-texto::before { content: ""; position: absolute; z-index: -1; inset: 2px; background: #0c131c; clip-path: inherit; transition: background-color .2s; }
+.puerta:focus-visible { outline: none; }
+.puerta:focus-visible .puerta-texto { background: #fff; }
+.cueva-agua { --brillo: 143 203 212; }
+.cueva-camino, .cueva-refugio { --brillo: 248 169 80; }
+@media (hover: hover) { .puerta:hover .puerta-texto { background: rgb(var(--brillo)); color: #0c131c; } .puerta:hover .puerta-texto::before { background: rgb(var(--brillo)); } }
+
+.cueva-frase { position: absolute; z-index: 1; top: 84px; left: 20px; max-width: 15em; color: var(--crema); font-size: 1.625rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.25; pointer-events: none; }
+.cueva-frase br { display: none; }
+
+/* Al tocar: la escena se acerca al objeto y se hace de noche */
+.escena { transition: scale .78s cubic-bezier(.55, 0, .85, .3); }
+.cueva.entrando .escena { scale: 5.5; }
+.cueva.entrando > .cueva-frase { animation: none; }
+.cueva.entrando :is(.cueva-frase, .puerta-texto) { opacity: 0; transition: opacity .2s; }
+html::after { content: ""; position: fixed; z-index: 999; inset: 0; background: var(--granito); opacity: 0; pointer-events: none; }
+html.entrando::after { opacity: 1; transition: opacity .38s ease-in .38s; }
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) { .cueva > .mosaico { animation: salto linear both; animation-timeline: --salto; animation-range: cover; } }
+  @supports (animation-timeline: view()) {
+    .cueva > .escena { animation: salto linear both; animation-timeline: --salto; animation-range: cover; }
+    .cueva-agua > .escena { animation-name: bajar; animation-range: cover 8svh cover 88svh; }
+    .cueva-agua > .cueva-frase { animation: llegar linear both; animation-timeline: --salto; animation-range: cover 50svh cover 78svh; }
+  }
 }
 @keyframes salto { from { translate: 0 calc(-12 * var(--px)); } to { translate: 0 calc(12 * var(--px)); } }
-html:not(.js) :is(.cueva, [data-tesoro]) { display: none; }
+@keyframes bajar { from { translate: 0 calc(150 * var(--px)); } to { translate: 0 0; } }
+@keyframes llegar { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+
+/* La misma cueva, arriba de la página a la que lleva. Al entrar termina de acercarse */
+.hero-cueva { position: relative; isolation: isolate; }
+.cueva-fondo { position: absolute; z-index: -1; inset: var(--nav-h) var(--marco) auto; height: 620px; overflow: clip; border-radius: var(--r-marco); container-type: size; }
+.cueva-fondo .mosaico { opacity: 1 !important; }
+.cueva-fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(11 15 24 / .5), rgb(11 15 24 / .62) 50%, var(--granito)); }
+.cueva-fondo-agua .escena { --px: max(100cqw / 600, 1.7px); --cx: 360; top: calc(-250 * var(--px)); }
+@media (prefers-reduced-motion: no-preference) { .cueva-fondo canvas { animation: entrar 1.3s var(--ease-out) both !important; } }
+@keyframes entrar { from { opacity: 0; transform: scale(1.5); } }
+html:not(.js) :is(.cueva, .cueva-fondo, .hilo-agua, [data-tesoro]) { display: none; }
+
+/* Servicios es la página del agua: lo que en el resto es ámbar, acá es agua */
+.pagina-agua { --agua: #7dbccb; }
+.pagina-agua .punto { color: var(--agua); }
+.pagina-agua .closing > .mosaico canvas { filter: hue-rotate(160deg) saturate(.5) brightness(.85); }
+.salto-cierre { background: var(--granito); }
+.salto-cierre > .closing { background: var(--granito); border-radius: var(--r-panel) var(--r-panel) 0 0; border-top: 1px solid rgb(255 255 255 / .09); isolation: isolate; }
 .closing-tesoro { margin-top: var(--marco); }
 /* El tesoro (js/tesoro.js): arriba nace del fondo de la página, abajo termina en recuadro. La escena se apoya en el piso */
 .closing-tesoro { padding-block: 84px 330px; }
@@ -417,6 +472,30 @@ html:not(.js) :is(.cueva, [data-tesoro]) { display: none; }
 .tramo-frena { --gris-panel: #a3a7b1; }
 .tramo-proceso { --gris-panel: #b3aabb; }
 .tramo-liso { --gris-panel: #a3a7b1; }
+.tramo-equipo { --fondo: #3b292c; --gris-panel: #bfaeb0; }          /* tibio: después viene el ámbar */
+.tramo-raices .h2 { margin-top: 0; }
+/* Cada capítulo lleva el color de la cueva a la que baja: agua, faroles, ámbar. El verde queda para lo confirmado */
+.tramo { --acento: #7dbccb; --acento-fuerte: #4a95a9; }
+:is(.tramo-proceso, .tramo-avances) { --acento: #d9a765; --acento-fuerte: #a8743f; }
+:is(.tramo-equipo, .tramo-raices) { --acento: #dd946c; --acento-fuerte: #a8604a; }
+.tramo .etiqueta { background: rgb(from var(--acento) r g b / .14); color: color-mix(in srgb, var(--acento) 55%, var(--crema)); }
+.tramo .mas .icon { color: var(--acento); }
+
+/* El hilo de agua nace en esta sección, pasa por detrás del recuadro y cae justo donde sigue adentro de la cueva */
+.hilo-agua { --px: max((100vw - 2 * var(--marco)) / 600, 60svh / 270); position: absolute; z-index: 0; top: 0; bottom: -170px; left: calc(50% + (405 - var(--cx-agua, 300)) * var(--px) - 7 * var(--px)); width: calc(14 * var(--px)); overflow: clip; mask: linear-gradient(transparent, rgb(0 0 0 / .5) 45%, #000 78%, #000 calc(100% - 130px), transparent); }
+.hilo-agua::before { content: ""; position: absolute; inset: -240px 0 0; background:
+  repeating-linear-gradient(#8fcbd4 0 6px, #2f6c82 6px 22px, #4a95a9 22px 34px, #1a3b4b 34px 52px, #64a5b5 52px 60px) 36% 0 / 22% 100% no-repeat,
+  repeating-linear-gradient(#2f6c82 0 18px, #1a3b4b 18px 30px, #bfe3e4 30px 34px, #2f6c82 34px 48px, #4a95a9 48px 60px) 74% 0 / 28% 100% no-repeat,
+  repeating-linear-gradient(#1a3b4b 0 26px, #2f6c82 26px 40px, #0f1f2a 40px 60px) 0 0 / 100% 100%; }
+.tramo-conecta:has(.hilo-agua) { z-index: 1; overflow: visible; background: none; }
+.tramo-conecta > .container { position: relative; }
+@media (max-width: 767.98px) { .hilo-agua { --cx-agua: 322; mask: linear-gradient(transparent calc(100% - 262px), #000 0, #000 calc(100% - 130px), transparent); } }
+@media (max-width: 359.98px) { .hilo-agua { --cx-agua: 314; } }
+@media (prefers-reduced-motion: no-preference) { .hilo-agua::before { animation: correr 1.5s steps(20) infinite; } }
+@keyframes correr { to { transform: translateY(240px); } }
+.tramo-avances { --pie-conexion: #413149; }
+.nodo > .nodo-grande { padding: 0 16px 6px; }
+.nodo .nodo-grande { color: var(--n-texto); font-size: 1.35em; letter-spacing: -.02em; }
 .tramo > .container { max-width: none; padding-bottom: 44px; }
 .frena {
   --n-borde: rgb(255 255 255 / .09); --n-gris: #8f8d99; --n-texto: #eeedf2; --n-lila: #b294cc; --n-verde: #5fae8d; --n-tarjeta: #171620;
@@ -520,10 +599,10 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
 .tramo-conecta > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 72px 84px; }
 .lista { margin: 40px 0 0; padding: 0; list-style: none; }
 .lista li { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; padding: 20px 0; border-top: 1px solid rgb(255 255 255 / .09); }
-.lista svg { grid-row: 1 / 3; width: 23px; height: 23px; fill: none; stroke: #5fae8d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lista svg { grid-row: 1 / 3; width: 23px; height: 23px; fill: none; stroke: var(--acento); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .lista h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
 .lista p { grid-column: 2; margin-top: 2px; color: var(--gris-panel); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
-.conexion { --n-gris: #97959f; --n-verde: #5fae8d; position: relative; display: flex; flex-direction: column; align-items: center; padding: 36px 16px; overflow: hidden; border-radius: 10px; background: linear-gradient(#141722, #1f2030 40%, #413149); color: #eeedf2; font-size: 15px; line-height: 1.4; }
+.conexion { --n-gris: #97959f; --n-verde: #5fae8d; position: relative; display: flex; flex-direction: column; align-items: center; padding: 36px 16px; overflow: hidden; border-radius: 10px; background: linear-gradient(#141722, #1f2030 40%, var(--pie-conexion, #24414e)); color: #eeedf2; font-size: 15px; line-height: 1.4; }
 .conexion > * { flex: none; }
 .conexion-ficha { width: min(100%, 21em); padding: 1.35em 1.4em; border: 1px solid rgb(255 255 255 / .13); border-radius: 12px; background: #262430; }
 .conexion-ficha p { display: grid; grid-template-columns: 1.7em 1fr auto; gap: .15em .8em; align-items: center; margin: 0; }
@@ -543,13 +622,13 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
 .conexion-aviso b { font-weight: 600; }
 /* Los cuadraditos bajan de la tienda al panel, en la misma grilla de píxeles que el arte */
 .conexion-paso { position: relative; width: 112px; height: 54px; overflow: hidden; }
-.conexion-paso::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - 1px); border-left: 2px dashed #3f9270; }
-.conexion-paso::after { content: ""; position: absolute; inset: -72px 0 0; background: linear-gradient(#4aa680 0 0) 12px 8px / 5px 5px no-repeat, linear-gradient(#3f9270 0 0) 32px 40px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 44px 20px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 68px 12px / 5px 5px no-repeat, linear-gradient(#4aa680 0 0) 84px 48px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 72px 60px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 20px 60px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 98px 28px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 12px 80px / 5px 5px no-repeat, linear-gradient(#3f9270 0 0) 32px 112px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 44px 92px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 68px 84px / 5px 5px no-repeat, linear-gradient(#4aa680 0 0) 84px 120px / 5px 5px no-repeat, linear-gradient(#7cc9a7 0 0) 72px 132px / 3px 3px no-repeat, linear-gradient(#3f9270 0 0) 20px 132px / 3px 3px no-repeat, linear-gradient(#4aa680 0 0) 98px 100px / 3px 3px no-repeat; }
+.conexion-paso::before { content: ""; position: absolute; inset: 0 auto 0 calc(50% - 1px); border-left: 2px dashed var(--acento-fuerte); }
+.conexion-paso::after { content: ""; position: absolute; inset: -72px 0 0; background: linear-gradient(var(--acento) 0 0) 12px 8px / 5px 5px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 32px 40px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 44px 20px / 3px 3px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 68px 12px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 84px 48px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 72px 60px / 3px 3px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 20px 60px / 3px 3px no-repeat, linear-gradient(var(--acento) 0 0) 98px 28px / 3px 3px no-repeat, linear-gradient(var(--acento) 0 0) 12px 80px / 5px 5px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 32px 112px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 44px 92px / 3px 3px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 68px 84px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 84px 120px / 5px 5px no-repeat, linear-gradient(var(--acento) 0 0) 72px 132px / 3px 3px no-repeat, linear-gradient(var(--acento-fuerte) 0 0) 20px 132px / 3px 3px no-repeat, linear-gradient(var(--acento) 0 0) 98px 100px / 3px 3px no-repeat; }
 @media (prefers-reduced-motion: no-preference) { .conexion-paso::after { animation: conexion-baja 2.4s steps(24) infinite; } }
 @keyframes conexion-baja { to { transform: translateY(72px); } }
 
 .puntos { display: grid; gap: 30px; margin: 48px 0 0; padding: 0; list-style: none; }
-.puntos svg, .frena-pie p svg { width: 23px; height: 23px; fill: none; stroke: #f7f7f8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.puntos svg, .frena-pie p svg { width: 23px; height: 23px; fill: none; stroke: var(--acento); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .puntos h3 { margin-top: 14px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; }
 .puntos p { max-width: 21em; margin-top: 4px; font-size: 1rem; color: var(--gris-panel); line-height: 1.5; text-wrap: pretty; }
 .frena-pie { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 20px 20px 48px; border-top: 1px solid rgb(255 255 255 / .15); }
@@ -617,6 +696,15 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
   .closing-tesoro .closing-copy p { margin-top: calc(6 * var(--u)); font-size: max(1.0625rem, calc(25 * var(--u))); line-height: 1.3; }
   .closing-tesoro .closing-actions { margin-top: calc(34 * var(--u)); }
   .closing-tesoro > .mosaico canvas { bottom: calc(-48 * var(--k)); width: calc(1440 * var(--k)); }
+  .cueva-frase { top: calc(150 * var(--u)); left: calc(var(--margen) - var(--marco)); font-size: calc(40 * var(--u)); }
+  .cueva-frase br { display: inline; }
+  .cueva-agua > .cueva-frase { top: 13cqh; }
+  .cueva-camino > .cueva-frase { top: auto; bottom: calc(44 * var(--u)); }
+  .cueva-refugio > .cueva-frase { top: 42cqh; }
+  .cueva-frase { max-width: none; }
+  .cueva-fondo { height: calc(700 * var(--u)); }
+  .cueva-fondo::after { background: linear-gradient(90deg, rgb(11 15 24 / .84), rgb(11 15 24 / .56) 50%, rgb(11 15 24 / .1) 72%), linear-gradient(rgb(11 15 24 / 0) 40%, var(--granito) 96%); }
+  .cueva-fondo-agua .escena { --px: max(100cqw / 600, 1.7px); --cx: 300; top: calc(-285 * var(--px)); }
   .tramo > .container { max-width: none; padding: calc(116 * var(--u)) calc(var(--margen) - var(--marco)) 0; }
   .tramo .h2 { margin-top: calc(32 * var(--u)); font-size: max(2rem, calc(39 * var(--u))); line-height: 1.32; }
   .tramo .h2 br { display: inline; }
@@ -654,6 +742,7 @@ html:not(.js) .pantalla { grid-area: auto; visibility: visible; }
   html:not(.js) .cable { visibility: hidden; }
   html:not(.js) .ventana-sitio { height: 420px; }
   .nodo-cabeza { padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)); }
+  .nodo > .nodo-grande { padding: 0 calc(20 * var(--u)) calc(6 * var(--u)); }
   .nodo-cuerpo { padding: 0 calc(20 * var(--u)) calc(20 * var(--u)); }
   .nodo-pie { padding: calc(13 * var(--u)) calc(20 * var(--u)); }
   .pantalla-sistema .nodo-cuerpo { grid-template-columns: 1fr 1fr; gap: calc(30 * var(--u)); }

@@ -375,6 +375,6 @@
     quieto.addEventListener("change", () => { decidir(); mostrar(); });
   };
 
-  if (document.querySelector("[data-mosaico=valle]")) cargar();
+  if (document.querySelector("[data-mosaico=valle], [data-cueva]")) cargar();
   document.querySelectorAll("[data-mosaico]").forEach(crear);
 })();
